@@ -41,6 +41,43 @@ it("finds advance notices on later news pages and does not starve them behind pr
   } finally { sqlite.close(); }
 });
 
+it("re-reads the notice of every coming event on each run, beyond the rotation limit", async () => {
+  const { db, sqlite } = createTestD1();
+  try {
+    const now = new Date("2026-10-30T04:00:00Z"), stamp = now.toISOString();
+    sqlite.prepare("INSERT INTO official_sync_runs (id,status,created_at,updated_at) VALUES ('run','starting',?,?)").run(stamp, stamp);
+    // Twenty coming events whose notices left the news index long ago, and thirty recent notices.
+    const coming = Array.from({ length: 20 }, (_, i) => `https://fripside.net/contents/${1000000 + i}`);
+    coming.forEach((url, i) => {
+      sqlite.prepare(`INSERT INTO events (id,slug,title,start_date,category,location_mode,published,created_at,updated_at)
+        VALUES (?,?,?,?,'MEDIA','online',1,?,?)`).run(`evt${i}`, `evt-${i}`, `第${i}回`, `2026-11-${String(i + 1).padStart(2, "0")}`, stamp, stamp);
+      sqlite.prepare("INSERT INTO event_sources (id,event_id,url,created_at,created_by) VALUES (?,?,?,?,'test')").run(`src${i}`, `evt${i}`, url, stamp);
+    });
+    const recent = Array.from({ length: 30 }, (_, i) => `<a href="/contents/${1200000 + i}">2026.10.29 notice</a>`).join("");
+    const edited = new Set<string>();
+    const request = vi.fn<typeof fetch>().mockImplementation(async (url) => {
+      const address = String(url);
+      return new Response(address.endsWith("/news") ? recent
+        : `<article class="corner-content"><h2>公告</h2><time datetime="2026-09-01"></time><div class="corner-content-body"><p>2026年11月24日 ${edited.has(address) ? "21:00" : "20:30"}開始</p></div></article>`,
+        { headers: { "content-type": "text/html" } });
+    });
+    // Work through the backlog until nothing is left to hand to the model.
+    for (let round = 0; round < 6; round++) {
+      if (!(await discover(db, "run", now, false, request)).articles.length) break;
+      sqlite.prepare("UPDATE official_sync_sources SET processed_hash=content_hash").run();
+    }
+    // The coming events' notices were read most recently, so a rotation by age alone would reach them last.
+    sqlite.prepare("UPDATE official_sync_sources SET fetched_at='2026-10-30T03:59:00.000Z' WHERE url LIKE '%/10000%'").run();
+    edited.add(coming[3]!); edited.add(coming[19]!);
+    request.mockClear();
+    const found = await discover(db, "run", now, false, request);
+    expect(found.articles.map((article) => article.source_url).sort()).toEqual([coming[3], coming[19]]);
+    const read = request.mock.calls.map(([url]) => String(url));
+    expect(coming.every((url) => read.includes(url))).toBe(true);
+    expect(read.filter((url) => url.includes("/contents/12")).length).toBe(24);
+  } finally { sqlite.close(); }
+});
+
 describe("official source health", () => {
   const now = new Date("2026-11-09T04:00:00Z");
   const html = (body: string, status = 200, type = "text/html") => new Response(body, { status, headers: { "content-type": type } });

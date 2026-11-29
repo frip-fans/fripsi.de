@@ -32,6 +32,15 @@ it("publishes using server-verified paragraph IDs without making the model copy 
   expect(sqlite.prepare("SELECT classification FROM events").get()).toMatchObject({ classification: "生放送" });
 });
 
+it("turns line breaks the model escaped twice back into real ones", async () => {
+  const { service, actor, action, sqlite } = await setup();
+  if (action.operation !== "create") throw new Error("fixture is a create action");
+  const proposed = await service.propose({ ...action, event: { ...action.event, remark: "会员限定配信。\\n\\n## 收看\\n- 有存档" } }, actor);
+  const preview = await service.preview(proposed.change_set_id!, actor);
+  await service.publish(proposed.change_set_id!, preview.preview_digest, actor);
+  expect(sqlite.prepare("SELECT remark FROM events").get()).toMatchObject({ remark: "会员限定配信。\n\n## 收看\n- 有存档" });
+});
+
 it("repairs evidence on the same proposal and invalidates the previous preview", async () => {
   const { service, actor, action, source, sqlite } = await setup();
   const first = await service.propose({ ...action, evidence_refs: [source.paragraphs[0].id, ...action.evidence_refs] }, actor);

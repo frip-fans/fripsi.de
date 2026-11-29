@@ -57,6 +57,9 @@ export class AutomationService {
   }
 
   private async prepareAction(action: SyncAction, actor: Actor, refresh: boolean): Promise<{ action: SyncAction; verifiedRefs: boolean; excluded: string | null; reviewReason?: string }> {
+    // A model sometimes escapes its line breaks twice, which would show as a literal "\n" on the event page.
+    const written = action.operation === "create" ? action.event : action.operation === "update" ? action.patch : null;
+    if (written && typeof written.remark === "string") written.remark = written.remark.replace(/(?:\\r)?\\n/g, "\n");
     const run = await this.db.prepare("SELECT policy_version FROM official_sync_runs WHERE id=?").bind(actor.automation_run_id!).first<{ policy_version: string }>();
     if (run?.policy_version === "official-sync-v2" && !action.evidence_refs.length) {
       throw new ServiceError("source_evidence_required", "先 sources.read，再使用返回的 source_revision 与 evidence_refs；不要自行拼接引文", 400,

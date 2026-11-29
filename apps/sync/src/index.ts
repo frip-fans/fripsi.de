@@ -169,7 +169,8 @@ export async function tick(env: SyncEnv, now = new Date(), trial?: TrialOptions)
         await env.DB.prepare("UPDATE official_sync_runs SET input_json=? WHERE id=?").bind(run.input_json, run.id).run();
       }
       const manifest = JSON.parse(run.input_json) as Manifest;
-      if (!await budget.reserve(`${run.id}:primary`, manifest.model, 0.2)) throw new Error("soft_budget_exhausted");
+      // Held against the day's budget until real usage is recorded; Luna costs a tenth of the other models.
+      if (!await budget.reserve(`${run.id}:primary`, manifest.model, manifest.model === "gpt-6-luna" ? 0.2 : 0.6)) throw new Error("soft_budget_exhausted");
       step = "start_agent";
       const session = await startSession(client, env, run, manifest, "primary"); await budget.attach(`${run.id}:primary`, session);
       await env.DB.prepare("UPDATE official_sync_runs SET session_id=?,status='running',updated_at=? WHERE id=?")

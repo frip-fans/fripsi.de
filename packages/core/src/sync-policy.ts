@@ -2,7 +2,8 @@ import type { EventRecord } from "./types";
 import { normalizeForDuplicate } from "./utils";
 
 export const SYNC_POLICY_VERSION = "official-sync-v2";
-export const SYNC_TOOL_LIMIT = 80;
+/** Tool calls one run may make. A run that writes event descriptions reads each notice and each matching event, so a day with several notices needs well over a hundred. */
+export const SYNC_TOOL_LIMIT = 240;
 /** Runs that collect setlists for shows that just ended carry this policy instead of the event one. */
 export const SETLIST_SYNC_POLICY_VERSION = "setlist-sync-v1";
 

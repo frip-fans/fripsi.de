@@ -1,8 +1,10 @@
 import type { SessionProgress, Usage } from "./agents-client";
 
-// Standard, short-context API rates verified 2026-10-30. These estimates are not billing guarantees.
+// Standard, short-context API rates in USD per million tokens, verified 2026-10-30 (Terra: 2026-11-29).
+// These estimates are not billing guarantees.
 const rates: Record<string, { input: number; cached: number; output: number }> = {
   "gpt-6-luna": { input: 0.1, cached: 0.01, output: 0.5 },
+  "gpt-6.1-terra": { input: 1, cached: 0.05, output: 5 },
   "gpt-6.1-sol": { input: 2, cached: 0.1, output: 10 },
 };
 export function estimateUsage(model: string, usage: Usage, searches = 0): number {

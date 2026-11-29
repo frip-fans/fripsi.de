@@ -5,6 +5,7 @@ import { createTestD1 } from "./test-d1";
 import { AutomationService } from "./automation-service";
 import { parseOfficialArticle } from "./official-source";
 import { actionSchema } from "./official-sync-schema";
+import { SYNC_TOOL_LIMIT } from "./sync-policy";
 import type { Actor } from "./types";
 const databases: DatabaseSync[] = [];
 afterEach(() => { for (const db of databases.splice(0)) db.close(); });
@@ -88,7 +89,7 @@ it("routes unresolved items through one automatic review, with no recursive upgr
 
 it("bounds read and write tool use, not only publication count", async () => {
   const { service, actor, sqlite } = await setup();
-  for (let i = 0; i < 80; i++) await service.countTool(actor);
+  for (let i = 0; i < SYNC_TOOL_LIMIT; i++) await service.countTool(actor);
   await expect(service.countTool(actor)).rejects.toMatchObject({ code: "tool_budget_exceeded" });
   expect(sqlite.prepare("SELECT stop_requested FROM official_sync_runs").get()).toMatchObject({ stop_requested: 1 });
 });

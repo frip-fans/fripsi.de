@@ -22,6 +22,24 @@ it("permits separately identified parts despite sharing a source, venue and cale
   } finally { sqlite.close(); }
 });
 
+it("lets an edit through when the overlap it shows was already there, and still flags one the edit creates", async () => {
+  const { db, sqlite } = createTestD1();
+  try {
+    const source = "https://fripside.net/contents/1112012";
+    const editor: Actor = { id: "editor", type: "human", channel: "admin", scopes: ["events:publish"] };
+    const admin = new ContentAdminService(db);
+    const live = await admin.saveEvent({ event: { title: "Concert Tour 愛知", start_date: "2026-12-26", category: "LIVE", location_mode: "physical", venues: [{ canonical_name: "一宮市民会館" }], sources: [{ url: source }] }, published: true, idempotency_key: "tour-live" }, editor);
+    await admin.saveEvent({ event: { title: "会場CD購入者特典会", start_date: "2026-12-26", category: "EVENT", location_mode: "physical", venues: [{ canonical_name: "一宮市民会館" }], sources: [{ url: source }] }, published: true, idempotency_key: "tour-signing" }, editor);
+    const later = await admin.saveEvent({ event: { title: "会場CD購入者特典会", start_date: "2027-01-11", category: "EVENT", location_mode: "physical", venues: [{ canonical_name: "一宮市民会館" }], sources: [{ url: source }] }, published: true, idempotency_key: "tour-signing-later" }, editor);
+    const actor: Actor = { id: "agent", type: "ai", channel: "mcp", scopes: ["events:read", "events:draft"] };
+    const service = new ChangeService(db);
+    const body = await service.proposeUpdate({ target_event_id: live.id, expected_version: live.version, patch: { remark: "## 会场特典\n\n- 购买CD可参加特典会" }, source_url: source, reason: "notice adds venue bonus", idempotency_key: "body-only" }, actor);
+    expect(await service.preview(body.id, actor)).toMatchObject({ duplicate_candidates: [], warnings: [] });
+    const moved = await service.proposeUpdate({ target_event_id: later.id, expected_version: later.version, patch: { start_date: "2026-12-26" }, source_url: source, reason: "moved onto the other session", idempotency_key: "moved-date" }, actor);
+    expect((await service.preview(moved.id, actor)).duplicate_candidates.length).toBeGreaterThan(0);
+  } finally { sqlite.close(); }
+});
+
 it("distinguishes an audience event from a media stream, without assuming every different time is a new event", () => {
   expect(canonicalClassification("LIVE", "ワンマン")).toBe("专场");
   expect(occurrenceLabel("【第２部】イベント")).toBe("part:2");

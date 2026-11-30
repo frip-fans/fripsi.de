@@ -231,7 +231,17 @@ export class ChangeService {
           category: after.category, location_mode: after.location_mode
         })
       : [];
-    const filtered = candidates.filter((candidate) => candidate.event.id !== before?.id);
+    // An edit to an existing event cannot create the overlaps that event already had, such as a
+    // concert and its same-day signing session announced in one notice. Only overlaps the edit adds count.
+    const known = new Set(before ? [before.id, ...(candidates.length ? await findDuplicates(this.db, {
+      title: before.title,
+      start_date: before.start_date,
+      end_date: before.end_date,
+      venue_id: before.venues[0]?.id,
+      source_url: change.source_url ?? undefined,
+      category: before.category, location_mode: before.location_mode
+    }) : []).map((candidate) => candidate.event.id)] : []);
+    const filtered = candidates.filter((candidate) => !known.has(candidate.event.id));
     if (filtered.length) warnings.push(`发现 ${filtered.length} 个可能重复的活动`);
     if (change.status !== "proposed") warnings.push(`提案当前状态为 ${change.status}，不能再次发布`);
     return {

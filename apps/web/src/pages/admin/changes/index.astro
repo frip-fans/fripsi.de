@@ -142,10 +142,10 @@ const staleCount = rows.filter((row) => row.stale).length;
   .meta { white-space: nowrap; font-size: .82rem; }
   .flags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
   .flag { padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); font-size: .68rem; }
-  .flag.warn { color: #ffd39a; border-color: rgba(255, 190, 110, .45); background: rgba(255, 170, 70, .08); }
-  .tag.status-proposed { color: var(--accent); border-color: rgba(var(--accent-rgb), .45); }
-  .tag.status-published { color: #9ee6bd; border-color: rgba(120, 220, 160, .4); }
-  .tag.status-failed { color: #ffb0b0; border-color: rgba(255, 120, 120, .45); }
+  .flag.warn { color: var(--state-postponed); border-color: rgba(255, 190, 110, .45); background: rgba(255, 170, 70, .08); }
+  .tag.status-proposed { color: var(--cheer-ink); background: var(--cheer); }
+  .tag.status-published { color: #1d5a3a; background: var(--paper); }
+  .tag.status-failed { color: var(--state-cancelled); background: var(--paper); }
   tr.selected td { background: rgba(var(--accent-rgb), .06); }
   .mobile-meta { display: none !important; }
   @media (max-width: 760px) {

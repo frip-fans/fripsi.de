@@ -559,12 +559,12 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   h1, h2, h3, p { margin-top: 0; }
   h1 { font-family: var(--font-display); font-size: var(--heading-1-size); font-weight: 700; line-height: .95; letter-spacing: 0; }
   h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; letter-spacing: 0; }
-  .eyebrow { color: var(--stage-muted); font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; letter-spacing: 0; }
-  .lede { color: var(--stage-muted); font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.75; max-width: 43rem; }
+  .eyebrow { color: var(--muted); font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; letter-spacing: 0; }
+  .lede { color: var(--muted); font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.75; max-width: 43rem; }
   .panel { border: 0; background: var(--stage-raised); border-radius: var(--radius-paper); padding: clamp(1rem, 3vw, 1.6rem); }
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 3.5rem 0 1.2rem; padding-top: .75rem; border-top: var(--rule-heavy) solid var(--stage-text); }
   .section-heading h2, .section-heading p { margin: 0; }
-  .muted { color: var(--stage-muted); }
+  .muted { color: var(--muted); }
   .button, button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .65rem 1.1rem; color: var(--cheer-ink); background: var(--cheer); border: 0; border-radius: var(--radius-paper); text-decoration: none; font-weight: 700; }
   .button.secondary, button.secondary { color: var(--stage-text); background: transparent; border: var(--rule-heavy) solid var(--stage-text); }
   .button.danger, button.danger { color: #310812; background: var(--danger); }
@@ -575,16 +575,16 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   .tag.event { color: var(--paper); background: var(--ink); }
   .tag.cancelled { color: var(--state-cancelled); background: var(--paper); }
   .tag.postponed { color: var(--state-postponed); background: var(--paper); }
-  .empty { text-align: center; padding: 4rem 1rem; color: var(--stage-muted); }
+  .empty { text-align: center; padding: 4rem 1rem; color: var(--muted); }
   .stack { display: grid; gap: 1rem; }
   .actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
   table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-  th { text-align: left; color: var(--stage-muted); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; }
+  th { text-align: left; color: var(--muted); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; }
   th, td { padding: .8rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr:last-child td { border-bottom: 0; }
-  td a { color: var(--cheer); }
+  td a { color: var(--accent); }
   .table-wrap { overflow-x: auto; }
-  label { display: grid; gap: .4rem; color: var(--stage-muted); font-size: .8125rem; }
+  label { display: grid; gap: .4rem; color: var(--muted); font-size: .8125rem; }
   /* Fields sit on the raised surface with a single underline, the paper-form version of an input. */
   input, select, textarea { width: 100%; color: var(--stage-text); background: var(--stage-raised); border: 0; border-bottom: var(--rule-heavy) solid var(--stage-muted); border-radius: var(--radius-paper) var(--radius-paper) 0 0; padding: .72rem .8rem; outline: 0; }
   input:focus, select:focus, textarea:focus { border-bottom-color: var(--cheer); }

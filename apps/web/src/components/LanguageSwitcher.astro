@@ -4,11 +4,28 @@ import { getLocale, localeNames, supportedLocales, t } from "../lib/i18n";
 
 interface Props {
   context?: "header" | "site-gate";
+  /** "tabs" prints the four languages as short text tabs, as in the site header. */
+  layout?: "select" | "tabs";
 }
 
-const { context = "header" } = Astro.props;
+const { context = "header", layout = "select" } = Astro.props;
 const locale = getLocale(Astro.request);
+const shortNames: Record<string, string> = { "zh-CN": "简", "zh-TW": "繁", ja: "日", en: "EN" };
+const tabHref = (value: string) => {
+  const url = new URL(Astro.url);
+  url.searchParams.set("lang", value);
+  return `${url.pathname}${url.search}${url.hash}`;
+};
 ---
+{layout === "tabs" ? (
+<nav class="language-tabs" aria-label={t(locale, "language.label")} data-language-tabs data-current-locale={locale}>
+  {supportedLocales.map((value) => (
+    <a href={tabHref(value)} hreflang={value} lang={value} aria-current={value === locale ? "true" : undefined} title={localeNames[value]} data-language-tab={value}>
+      <span aria-hidden="true">{shortNames[value]}</span><span class="language-tab-name">{localeNames[value]}</span>
+    </a>
+  ))}
+</nav>
+) : (
 <label class="language-switcher">
   <span>{t(locale, "language.label")}</span>
   <Icon name="globe" class="language-icon" />
@@ -22,6 +39,7 @@ const locale = getLocale(Astro.request);
   </select>
   <Icon name="chevron-down" class="language-caret" />
 </label>
+)}
 
 <script>
   import { navigate } from "astro:transitions/client";
@@ -54,8 +72,22 @@ const locale = getLocale(Astro.request);
       });
     });
   };
+  // Header tabs: remember the choice like the select does; the link itself carries ?lang=.
+  const setupLanguageTabs = () => {
+    document.querySelectorAll<HTMLElement>("[data-language-tabs]").forEach((tabs) => {
+      if (tabs.dataset.bound === "true") return;
+      tabs.dataset.bound = "true";
+      const secure = location.protocol === "https:" ? "; Secure" : "";
+      tabs.addEventListener("click", (event) => {
+        const tab = (event.target as Element | null)?.closest<HTMLAnchorElement>("[data-language-tab]");
+        if (tab) document.cookie = `${LOCALE_COOKIE}=${encodeURIComponent(tab.dataset.languageTab!)}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+      });
+    });
+  };
   document.addEventListener("astro:page-load", setupLanguageSwitchers);
+  document.addEventListener("astro:page-load", setupLanguageTabs);
   setupLanguageSwitchers();
+  setupLanguageTabs();
 </script>
 
 <style>
@@ -67,4 +99,10 @@ const locale = getLocale(Astro.request);
   .language-switcher select[data-current-locale^="zh-"] { width: 6.8rem; min-width: 6.8rem; }
   .language-switcher select:hover, .language-switcher select:focus { color: var(--text); }
   @media (max-width: 760px) { .language-switcher { flex: 0 0 auto; } }
+  /* Header tabs: mono letters with the flat cheer underline of the other tabs. */
+  .language-tabs { display: flex; gap: .25rem; }
+  .language-tabs a { display: inline-grid; place-items: center; min-width: 2rem; min-height: 44px; padding: 0 .25rem; color: var(--stage-muted); border-bottom: var(--rule-tab) solid transparent; font-family: var(--font-mono); font-size: .75rem; text-decoration: none; }
+  .language-tabs a:hover { color: var(--stage-text); }
+  .language-tabs a[aria-current="true"] { color: var(--stage-text); border-bottom-color: var(--cheer); }
+  .language-tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

@@ -1,5 +1,5 @@
 ---
-import { listSetlistYears } from "@frip-fan/core";
+import { getSetlistById, listSetlistYears, listSetlists } from "@frip-fan/core";
 import Icon from "./Icon.astro";
 import MusicListState from "./MusicListState.astro";
 import MusicNav from "./MusicNav.astro";
@@ -8,7 +8,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { getEnv } from "../lib/env";
 import { getLocale, t, type TranslationKey } from "../lib/i18n";
 import { liveClassifications, parseMusicBrowse, musicSorts, songPhaseValues, type MusicBrowseKind } from "../lib/music-browse";
-import { releaseTypeLabel, releaseTypeLabels, setlistEventTypeLabel } from "../lib/music";
+import { releaseTypeLabel, releaseTypeLabels, setlistDisplayTitle, setlistEventTypeLabel, ticketDateParts } from "../lib/music";
 import "../styles/music.css";
 import "../styles/music-browser.css";
 import "../styles/release-cover.css";
@@ -49,11 +49,29 @@ const chipGroups = filterGroups.map(group => {
   return { ...group, recent: group.options.slice(0, limit), older, expanded: older.some(option => group.selected.includes(option.value)) };
 });
 const filterCount = input.years.length + input.classifications.length + input.types.length + input.phases.length;
+// Big condensed Latin, CJK one size down: "LIVE 歌单".
+const titleRuns = t(locale, titles[kind]).split(/([\u3040-\u30ff\u3400-\u9fff]+)/).filter(Boolean)
+  .map((text) => ({ text, cjk: /[\u3040-\u30ff\u3400-\u9fff]/.test(text) }));
+const mixedTitle = titleRuns.some((run) => run.cjk) && titleRuns.some((run) => !run.cjk && run.text.trim());
+// Beside the title: shows in the newest year.
+const headlineYear = kind === "lives" ? yearOptions.find((item) => item.count > 0) : undefined;
+// The default live view pins the newest festival set list as a sheet beside the tickets. Festival
+// sets are already printed in full in the list, so the sheet gives nothing of a running tour away.
+const unfiltered = kind === "lives" && !input.query && filterCount === 0;
+const festival = unfiltered
+  ? (await listSetlists(getEnv().DB, { order: "desc", limit: 30 })).find((item) => item.event_classification === "拼盘" && item.entry_count > 0)
+  : undefined;
+const sheet = festival ? await getSetlistById(getEnv().DB, festival.id) : null;
+const sheetDate = sheet ? ticketDateParts(sheet.start_date) : null;
+const sheetLabel = (index: number) => `M${String(index + 1).padStart(2, "0")}`;
 ---
 <SiteLayout title={t(locale, titles[kind])}>
   <div class="music-page music-browser" data-music-browser data-kind={kind} data-locale={locale} data-loading={t(locale, "search.loading")}>
     <MusicListState storageKey={`music:list:${kind}`} detailPrefix={`/music/${kind}/`} />
-    <h1 class="music-page-title">{t(locale, titles[kind])}</h1>
+    <div class="music-page-head">
+      <h1 class="music-page-title">{mixedTitle ? titleRuns.map((run) => run.cjk ? <span class="music-page-title-cjk">{run.text}</span> : run.text) : t(locale, titles[kind])}</h1>
+      {headlineYear && <p class="music-page-count"><strong>{headlineYear.count}</strong><span>{t(locale, "music.showsCount", { count: "" }).trim()} / {headlineYear.year}</span></p>}
+    </div>
     <MusicNav />
     <section class="music-section music-list-section" aria-label={t(locale, titles[kind])}>
       <form class="music-browser-form" method="get" action={`/music/${kind}`} data-music-form data-page-entry>
@@ -112,7 +130,20 @@ const filterCount = input.years.length + input.classifications.length + input.ty
       </form>
       <p class="music-browse-error" role="alert" data-music-error hidden>{t(locale, "music.browseError")} <button type="button" class="music-clear-control" data-music-retry>{t(locale, "search.retry")}</button></p>
       <p class="visually-hidden" role="status" data-music-status></p>
-      <MusicBrowseResults kind={kind} />
+      {sheet ? (
+        <div class="lives-layout">
+          <div class="lives-layout-main"><MusicBrowseResults kind={kind} /></div>
+          <aside class="lives-sheet setlist-sheet" aria-labelledby="lives-sheet-title">
+            <h2 id="lives-sheet-title" class="setlist-sheet-title">SET LIST</h2>
+            <p class="lives-sheet-meta">{sheetDate ? `${sheetDate.year}.${sheetDate.date} ${sheetDate.weekday}` : sheet.start_date}{sheet.venue && <span lang="ja">{" / "}{sheet.venue}</span>}</p>
+            <a class="lives-sheet-title" href={`/music/lives/${encodeURIComponent(sheet.id)}`} lang="ja">{setlistDisplayTitle(sheet)}</a>
+            <ol class="lives-sheet-rows">
+              {sheet.entries.map((entry, index) => <li><span>{sheetLabel(index)}</span><a href={`/music/songs/${encodeURIComponent(entry.song_slug)}`} translate="no" lang="ja">{entry.display_title}</a></li>)}
+            </ol>
+            <p class="lives-sheet-foot"><span>{t(locale, "music.songsCount", { count: sheet.entry_count })} / {setlistEventTypeLabel(sheet.event_classification, locale)}</span><span translate="no">fripsi.de</span></p>
+          </aside>
+        </div>
+      ) : <MusicBrowseResults kind={kind} />}
     </section>
   </div>
 </SiteLayout>

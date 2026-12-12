@@ -167,6 +167,7 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
         {admin && <a class="nav-external" href="/" target="_blank">查看网站 <Icon name="box-arrow-up-right" /></a>}
       </nav>
       <span class="menu-loading-status" data-menu-loading-status role="status" aria-live="polite"></span>
+      {!admin && <LanguageSwitcher layout="tabs" />}
       </div>
       {showQuizLauncher && (
         <span class="quiz-header-slot">

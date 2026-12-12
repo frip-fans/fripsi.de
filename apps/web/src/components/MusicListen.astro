@@ -73,17 +73,17 @@ const frameAttributes = initial === "apple_music"
   .music-listen-head h2 { margin: 0; }
   .music-listen-sources { display: flex; flex-wrap: wrap; gap: .4rem; }
   /* Segmented control, a lighter take on the music section tabs. */
-  .music-listen-providers { display: inline-flex; gap: .2rem; padding: .22rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(5, 13, 23, .45); backdrop-filter: blur(14px); }
-  .music-listen .music-listen-providers button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2rem; padding: .35rem .7rem; border: 1px solid transparent; border-radius: 9px; font-weight: 600; transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
+  .music-listen-providers { display: inline-flex; gap: .2rem; padding: .22rem; border: 1px solid var(--line); border-radius: 2px; background: rgba(13, 12, 11, .45); }
+  .music-listen .music-listen-providers button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2rem; padding: .35rem .7rem; border: 1px solid transparent; border-radius: 2px; font-weight: 600; transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
   .music-listen .music-listen-providers button :global(.icon) { font-size: 1rem; opacity: .85; }
   .music-listen .music-listen-providers button[aria-pressed="true"] { color: var(--accent); border-color: rgba(var(--accent-rgb), .32); background: rgba(var(--accent-rgb), .13); }
   .music-listen .music-listen-providers button:disabled { opacity: .4; cursor: not-allowed; }
   @media (hover: hover) and (pointer: fine) { .music-listen .music-listen-providers button:not([aria-pressed="true"]):not(:disabled):hover { color: var(--text); background: rgba(255, 255, 255, .05); } }
   .music-listen-sources { margin-bottom: .8rem; }
-  .music-listen button { min-height: 2.25rem; padding: .4rem .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; background: transparent; font: inherit; font-size: .8125rem; cursor: pointer; }
+  .music-listen button { min-height: 2.25rem; padding: .4rem .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; background: transparent; font: inherit; font-size: .8125rem; cursor: pointer; }
   .music-listen button[aria-pressed="true"] { color: var(--text); border-color: rgba(var(--accent-rgb), .6); background: rgba(var(--accent-rgb), .14); }
   .music-listen button:focus-visible, .music-listen-load:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .music-listen-stage { --listen-height: 175px; position: relative; max-width: 660px; min-height: var(--listen-height); border: 1px solid var(--line); border-radius: 14px; background: var(--music-panel); overflow: hidden; }
+  .music-listen-stage { --listen-height: 175px; position: relative; max-width: 660px; min-height: var(--listen-height); border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); overflow: hidden; }
   .music-listen[data-provider="youtube"] .music-listen-stage { --listen-height: auto; aspect-ratio: 16 / 9; min-height: 200px; }
   /* The iframe is created by script, so it carries no scoped-style attribute. */
   .music-listen-stage :global(iframe) { display: block; width: 100%; height: var(--listen-height); border: 0; }
@@ -91,7 +91,7 @@ const frameAttributes = initial === "apple_music"
   .music-listen-load[hidden] { display: none; }
   .music-listen-load strong { display: block; font-size: .95rem; }
   .music-listen-load small { display: block; margin-top: .2rem; color: var(--muted); font-size: .75rem; }
-  .music-listen-play { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; color: #07101c; background: var(--accent); font-size: 1.5rem; }
+  .music-listen-play { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border-radius: 50%; color: var(--stage); background: var(--accent); font-size: 1.5rem; }
   .music-listen-caption { margin: .6rem 0 0; font-size: .8125rem; }
   .music-listen-caption a { color: var(--muted); }
   .music-listen-caption a:hover { color: var(--accent); }

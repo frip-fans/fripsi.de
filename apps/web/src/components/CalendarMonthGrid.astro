@@ -54,16 +54,16 @@ const cells = Array.from({ length: Math.ceil((offset + days) / 7) * 7 }, (_, ind
 </section>
 
 <style>
-  .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid rgba(159,180,211,.3); border-radius: var(--radius); overflow: hidden; background: rgba(7,16,28,.55); }
-  .weekday { padding: .7rem; color: var(--muted); text-align: center; font-size: .68rem; border-right: 1px solid rgba(159,180,211,.25); border-bottom: 1px solid rgba(159,180,211,.3); background: rgba(7,16,28,.18); }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid rgba(185, 177, 166, .3); border-radius: var(--radius); overflow: hidden; background: rgba(17, 15, 14, .55); }
+  .weekday { padding: .7rem; color: var(--muted); text-align: center; font-size: .68rem; border-right: 1px solid rgba(185, 177, 166, .25); border-bottom: 1px solid rgba(185, 177, 166, .3); background: rgba(17, 15, 14, .18); }
   .weekday:nth-child(7) { border-right: 0; }
-  .day { min-height: 132px; padding: .55rem; border-right: 1px solid rgba(159,180,211,.25); border-bottom: 1px solid rgba(159,180,211,.25); overflow: hidden; }
+  .day { min-height: 132px; padding: .55rem; border-right: 1px solid rgba(185, 177, 166, .25); border-bottom: 1px solid rgba(185, 177, 166, .25); overflow: hidden; }
   .day:nth-child(7n + 7) { border-right: 0; }
   .day.outside { background: rgba(0,0,0,.24); }
-  .day.current .day-number { color: #07101c; background: var(--accent); }
+  .day.current .day-number { color: var(--stage); background: var(--accent); }
   .day-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
   .day-events { display: grid; gap: .3rem; margin-top: .45rem; }
-  .calendar-event { display: block; padding: .38rem .42rem; overflow-wrap: anywhere; color: #dceaf3; background: rgba(156,134,255,.1); border-left: 2px solid var(--purple); border-radius: 4px; text-decoration: none; font-size: .8rem; line-height: 1.5; }
+  .calendar-event { display: block; padding: .38rem .42rem; overflow-wrap: anywhere; color: #f1e7d8; background: rgba(207,200,184,.1); border-left: 2px solid var(--purple); border-radius: 2px; text-decoration: none; font-size: .8rem; line-height: 1.5; }
   .calendar-event:hover, .calendar-event:focus-visible { background: rgba(var(--accent-rgb), .2); }
   .calendar-event.live { border-color: var(--accent); background: rgba(var(--accent-rgb), .08); }
   .calendar-event.release { border-color: #70a7ff; }
@@ -74,19 +74,19 @@ const cells = Array.from({ length: Math.ceil((offset + days) / 7) * 7 }, (_, ind
   .compact .weekday { padding: .5rem 0; font-size: .75rem; border: 0; background: none; }
   .compact .day { min-height: 0; padding: 0; border: 0; overflow: visible; }
   .compact .day.outside { background: transparent; }
-  .day-select, .empty-date { display: grid; align-content: center; justify-items: center; gap: .3rem; min-height: 48px; color: var(--text); border: 1px solid transparent; border-radius: 10px; text-decoration: none; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .day-select, .empty-date { display: grid; align-content: center; justify-items: center; gap: .3rem; min-height: 48px; color: var(--text); border: 1px solid transparent; border-radius: 2px; text-decoration: none; font-size: .875rem; font-variant-numeric: tabular-nums; }
   .empty-date { color: var(--muted); }
   .day-select { touch-action: manipulation; background: rgba(255,255,255,.035); }
   .day-select:hover { background: rgba(var(--accent-rgb), .15); }
   .current .day-select > span:first-child, .current .empty-date { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-  .day-select[aria-current="location"] { background: var(--accent); color: #07101c; font-weight: 800; }
-  .current .day-select[aria-current="location"] > span:first-child { color: #07101c; }
+  .day-select[aria-current="location"] { background: var(--accent); color: var(--stage); font-weight: 800; }
+  .current .day-select[aria-current="location"] > span:first-child { color: var(--stage); }
   .day-markers { display: flex; align-items: center; justify-content: center; gap: 3px; height: 5px; }
   .day-markers i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
   .day-markers .live { background: var(--accent); }
   .day-markers .event { background: var(--purple); }
   .day-markers .release { background: #70a7ff; }
   .day-markers .media { background: #7ad8c0; }
-  .day-select[aria-current="location"] .day-markers i { background: #07101c; }
+  .day-select[aria-current="location"] .day-markers i { background: var(--stage); }
   .day-markers b { font-size: .625rem; line-height: 1; }
 </style>

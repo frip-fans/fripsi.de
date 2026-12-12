@@ -17,14 +17,14 @@ body.admin .background-rotator, body.admin .ambient { display: none; }
 body.admin .site-header {
   position: sticky; top: var(--safe-area-top); z-index: 50;
   width: 100%; min-height: 60px; padding: 0 var(--admin-gutter);
-  background: rgba(7, 16, 28, .92); backdrop-filter: blur(14px);
+  background: rgba(17, 15, 14, .92);
 }
 body.admin .brand-logo { width: 2.1rem; height: 2.1rem; }
 body.admin .brand b { font-size: .98rem; }
 body.admin .brand small { margin-top: .1rem; font-size: .68rem; letter-spacing: .08em; text-transform: none; }
 body.admin .header-actions nav { flex-wrap: nowrap; }
 body.admin .header-actions nav a { padding: .45rem .65rem; font-size: .88rem; white-space: nowrap; }
-body.admin .header-actions nav .nav-external { margin-left: .4rem; padding-left: .9rem; border-left: 1px solid var(--line); border-radius: 0 9px 9px 0; }
+body.admin .header-actions nav .nav-external { margin-left: .4rem; padding-left: .9rem; border-left: 1px solid var(--line); border-radius: 0 2px 2px 0; }
 body.admin main { width: auto; margin: 0 var(--admin-gutter); padding: 1.5rem 0 4rem; min-height: calc(100vh - 150px); }
 body.admin footer { width: auto; margin: 0 var(--admin-gutter); padding: 1rem 0 1.5rem; font-size: .72rem; }
 body.admin [id] { scroll-margin-top: 76px; }
@@ -44,12 +44,12 @@ body.admin main h2 { font-size: 1.05rem; letter-spacing: -.01em; }
 body.admin .eyebrow { margin-bottom: .3rem; font-size: .68rem; letter-spacing: .12em; }
 
 /* Controls */
-body.admin .button, body.admin button { min-height: 38px; padding: .5rem .85rem; border-radius: 9px; font-size: .88rem; font-weight: 700; white-space: nowrap; }
+body.admin .button, body.admin button { min-height: 38px; padding: .5rem .85rem; border-radius: 2px; font-size: .88rem; font-weight: 700; white-space: nowrap; }
 body.admin .button.disabled, body.admin .button[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 body.admin button:disabled { opacity: .45; cursor: not-allowed; }
-body.admin input, body.admin select, body.admin textarea { padding: .55rem .7rem; border-radius: 9px; font-size: .9rem; }
+body.admin input, body.admin select, body.admin textarea { padding: .55rem .7rem; border-radius: 2px; font-size: .9rem; }
 body.admin input[type="checkbox"], body.admin input[type="radio"] { padding: 0; accent-color: var(--accent); }
-body.admin .panel { padding: 1rem 1.15rem; background: var(--panel-solid); backdrop-filter: none; }
+body.admin .panel { padding: 1rem 1.15rem; background: var(--panel-solid); }
 body.admin .notice { margin: 0 0 1rem; font-size: .88rem; }
 body.admin .notice.success { border-left-color: #79d9a6; color: #c9f8dc; background: rgba(78,190,127,.08); }
 
@@ -57,7 +57,7 @@ body.admin .notice.success { border-left-color: #79d9a6; color: #c9f8dc; backgro
 body.admin .admin-error {
   position: fixed; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 950; transform: translateX(-50%);
   display: flex; align-items: flex-start; gap: .75rem; width: min(34rem, calc(100vw - 2rem)); padding: .8rem .9rem .8rem 1rem;
-  border: 1px solid rgba(255,120,120,.55); border-radius: 12px; background: #2a1319; color: #ffd9d9;
+  border: 1px solid rgba(255,120,120,.55); border-radius: 2px; background: #2a1319; color: #ffd9d9;
   box-shadow: 0 14px 40px rgba(0,0,0,.45); font-size: .88rem; line-height: 1.5;
 }
 body.admin .admin-error p { margin: 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }

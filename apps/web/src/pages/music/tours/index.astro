@@ -142,7 +142,7 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
     bottom: 0;
     width: 1px;
     transform: translateX(-50%);
-    background: rgba(173, 206, 231, .2);
+    background: rgba(209, 201, 188, .2);
     pointer-events: none;
   }
   .tour-timeline-item:first-child::before {
@@ -181,8 +181,8 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
     height: .6rem;
     margin-top: 1.2rem;
     border-radius: 50%;
-    border: 1.5px solid #6b7d99;
-    background: #6b7d99;
+    border: 1.5px solid #817b73;
+    background: #817b73;
     box-sizing: border-box;
     transition: transform .18s, border-color .18s, background-color .18s, box-shadow .18s;
   }
@@ -209,22 +209,21 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
     gap: .4rem 1.75rem;
     align-items: center;
     padding: 1rem 1.25rem;
-    background: rgba(9, 20, 36, .84);
-    backdrop-filter: blur(14px);
+    background: rgba(21, 20, 18, .84);
   }
-  .tour-card:hover { background: rgba(14, 29, 49, .92); }
+  .tour-card:hover { background: rgba(30, 28, 26, .92); }
   .tour-card.is-live {
     border-color: rgba(var(--accent-rgb), .42);
     background:
       linear-gradient(135deg, rgba(var(--accent-rgb), .08), transparent 58%),
-      rgba(9, 20, 36, .88);
+      rgba(21, 20, 18, .88);
     box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), .18);
   }
   .tour-card.is-live:hover {
     border-color: rgba(var(--accent-rgb), .6);
     background:
       linear-gradient(135deg, rgba(var(--accent-rgb), .11), transparent 58%),
-      rgba(14, 29, 49, .94);
+      rgba(30, 28, 26, .94);
   }
   .tour-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -243,7 +242,7 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
     align-items: center;
     gap: .4rem;
     padding: .22rem .55rem;
-    border-radius: 999px;
+    border-radius: 2px;
     font-size: .75rem;
     font-weight: 600;
     line-height: 1.2;
@@ -268,8 +267,8 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
   }
   .tour-card-badge.is-upcoming {
     color: var(--muted);
-    background: rgba(173, 206, 231, .07);
-    border: 1px solid rgba(173, 206, 231, .2);
+    background: rgba(209, 201, 188, .07);
+    border: 1px solid rgba(209, 201, 188, .2);
   }
   .tour-card-badge.is-upcoming i {
     border: 1.5px solid var(--muted);
@@ -303,8 +302,8 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
   .tour-progress-seg {
     flex: 1;
     height: 4px;
-    border-radius: 999px;
-    background: rgba(173, 206, 231, .16);
+    border-radius: 2px;
+    background: var(--line);
   }
   .tour-progress-seg.is-done {
     background: rgba(var(--accent-rgb), .48);
@@ -318,13 +317,13 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
     min-width: 0;
     height: 4px;
     overflow: hidden;
-    border-radius: 999px;
-    background: rgba(173, 206, 231, .16);
+    border-radius: 2px;
+    background: var(--line);
   }
   .tour-progress-fill {
     display: block;
     height: 100%;
-    border-radius: 999px;
+    border-radius: 2px;
     background: var(--accent);
   }
   .tour-progress-count {

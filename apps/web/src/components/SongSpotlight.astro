@@ -135,7 +135,7 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
   .spotlight-body { display: grid; gap: .75rem; min-width: 0; }
   .spotlight-head { display: flex; align-items: center; gap: .85rem; min-width: 0; }
   .spotlight-cover { position: relative; flex: 0 0 auto; width: 4rem; }
-  .spotlight-cover-link { display: block; border-radius: 10px; }
+  .spotlight-cover-link { display: block; border-radius: 2px; }
   .spotlight-cover-play {
     position: absolute;
     inset: 50% auto auto 50%;
@@ -147,7 +147,7 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
     border: 1px solid rgba(255, 255, 255, .35);
     border-radius: 50%;
     color: #fff;
-    background: rgba(7, 16, 28, .88);
+    background: rgba(17, 15, 14, .88);
     font-size: 1.15rem;
     opacity: 0;
     pointer-events: none;
@@ -168,21 +168,21 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
   .spotlight-meta { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: .28rem 0 0; color: var(--muted); font-size: .75rem; }
   .spotlight-meta span + span::before { content: "·"; margin-right: .6rem; opacity: .6; }
   .spotlight-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin: 0; }
-  .spotlight-stat { min-width: 0; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(7, 16, 28, .52); container-type: inline-size; }
+  .spotlight-stat { min-width: 0; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 2px; background: rgba(17, 15, 14, .52); container-type: inline-size; }
   .spotlight-stat dt { color: var(--muted); font-size: .68rem; font-weight: 650; }
   .spotlight-stat dd { display: grid; gap: .15rem; min-width: 0; margin: .2rem 0 0; }
   /* Dates are the longest value here, so the number scales down to its box before it overflows. */
   .spotlight-stat strong { color: var(--accent); font-size: min(1.08rem, 11.2cqi); line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .spotlight-stat span, .spotlight-stat a { overflow: hidden; color: var(--muted); font-size: .68rem; line-height: 1.38; text-overflow: ellipsis; white-space: nowrap; }
   .spotlight-stat span.is-gap { color: #e8c88a; }
-  .spotlight-stat a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(159, 180, 211, .35); text-underline-offset: 3px; }
+  .spotlight-stat a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(185, 177, 166, .35); text-underline-offset: 3px; }
   .spotlight-stat a:hover { color: var(--accent); }
-  .spotlight-chart-figure { display: flex; flex-direction: column; justify-content: flex-end; margin: .05rem 0 0; padding-top: .65rem; border-top: 1px solid rgba(159, 180, 211, .12); }
+  .spotlight-chart-figure { display: flex; flex-direction: column; justify-content: flex-end; margin: .05rem 0 0; padding-top: .65rem; border-top: 1px solid rgba(185, 177, 166, .12); }
   .spotlight-chart-figure figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; margin-bottom: .45rem; color: var(--muted); font-size: .71rem; }
   .spotlight-chart-title { font-weight: 650; }
   .spotlight-legend { display: flex; gap: .75rem; }
   .spotlight-legend span::before { content: ""; display: inline-block; width: .65rem; height: .5rem; margin-right: .32rem; border-radius: 2px; }
-  .spotlight-legend .is-total::before { background: rgba(159, 180, 211, .3); }
+  .spotlight-legend .is-total::before { background: rgba(185, 177, 166, .3); }
   .spotlight-legend .is-sung::before { background: var(--accent); }
   /* Stretch bars across the full card width so the timeline uses the whole panel. */
   .spotlight-chart { display: grid; grid-template-columns: repeat(var(--years), minmax(0, 1fr)); gap: 3px; height: 3.1rem; border-bottom: 1px solid var(--line); }
@@ -197,8 +197,8 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
     padding: .2rem .45rem;
     color: var(--text);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    background: rgba(7, 16, 28, .95);
+    border-radius: 2px;
+    background: rgba(17, 15, 14, .95);
     font-size: .6875rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -216,9 +216,9 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
   .spotlight-chart:has(.spotlight-bar:hover) + .spotlight-axis { opacity: 0; }
   .spotlight-axis { transition: opacity .12s; }
   @media (hover: none) { .spotlight-bar::after { content: none; } }
-  .spotlight-bar-total, .spotlight-bar-sung { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px 4px 1px 1px; }
-  .spotlight-bar-total { height: var(--total); background: rgba(159, 180, 211, .22); }
-  .spotlight-bar-total.is-gap { height: 100%; background: repeating-linear-gradient(135deg, rgba(159, 180, 211, .09) 0 5px, transparent 5px 10px); }
+  .spotlight-bar-total, .spotlight-bar-sung { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 2px 2px 1px 1px; }
+  .spotlight-bar-total { height: var(--total); background: rgba(185, 177, 166, .22); }
+  .spotlight-bar-total.is-gap { height: 100%; background: repeating-linear-gradient(135deg, rgba(185, 177, 166, .09) 0 5px, transparent 5px 10px); }
   .spotlight-bar-sung { height: var(--sung); background: var(--accent); }
   .spotlight-axis { display: grid; grid-template-columns: repeat(var(--years), minmax(0, 1fr)); gap: 4px; margin-top: .3rem; white-space: nowrap; color: var(--muted); font-size: .6875rem; font-variant-numeric: tabular-nums; }
   .spotlight-axis span:last-child { text-align: right; }

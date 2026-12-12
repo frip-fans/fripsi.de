@@ -1,9 +1,6 @@
 /*
- * fripSi.de 物料风设计 tokens（规范值）。
- *
- * 这是设计系统的取值来源，还没有被应用引用。迁移基础层时把它移到
- * apps/web/src/styles/ 并从全局样式引入，之后本文件只保留指向那份文件的说明。
- * 修改取值时同步更新 docs/design-system/README.md 中的表格。
+ * fripSi.de 物料风设计 tokens。设计说明见 docs/design-system/README.md。
+ * 修改取值时同步更新那份文档里的表格。
  */
 :root {
   color-scheme: dark;
@@ -31,13 +28,13 @@
 
   /* 字体家族：按角色，不按语言 */
   --font-display: "Barlow Condensed", var(--font-cjk-display), sans-serif;
-  --font-title: "Barlow Condensed", "M PLUS 1", var(--font-cjk-body), sans-serif;
+  --font-title: "Barlow Condensed", "M PLUS 1 Variable", var(--font-cjk-body), sans-serif;
   --font-body: var(--font-cjk-body), sans-serif;
   --font-mono: "IBM Plex Mono", var(--font-cjk-body), monospace;
 
   /* 各语言的 CJK 家族，由 <html lang> 切换 */
-  --font-cjk-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei";
-  --font-cjk-display: "Noto Sans SC";
+  --font-cjk-body: "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei";
+  --font-cjk-display: "Noto Sans SC Variable";
 
   /* 字号 */
   --text-display: 136px;     /* 页面大标题，如 LIVE；手机上见 README */
@@ -73,13 +70,13 @@
 }
 
 :root:lang(zh-TW) {
-  --font-cjk-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
-  --font-cjk-display: "Noto Sans TC";
+  --font-cjk-body: "Noto Sans TC Variable", "PingFang TC", "Microsoft JhengHei";
+  --font-cjk-display: "Noto Sans TC Variable";
 }
 
 :root:lang(ja) {
-  --font-cjk-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic";
-  --font-cjk-display: "M PLUS 1";
+  --font-cjk-body: "Noto Sans JP Variable", "Hiragino Sans", "Yu Gothic";
+  --font-cjk-display: "M PLUS 1 Variable";
 }
 
 :root:lang(en) {

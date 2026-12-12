@@ -89,9 +89,9 @@ const headingId = `comments-title-${thread.replace(/[^A-Za-z0-9_-]/g, "-")}`;
   .comments .section-heading > p { max-width: 34rem; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.65; text-align: right; }
   .comments-title { display: flex; align-items: center; gap: .6rem; }
   .comments-count[hidden] { display: none; }
-  .comments-count { padding: .12rem .5rem; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .3); border-radius: 999px; font-size: .75rem; font-variant-numeric: tabular-nums; }
+  .comments-count { padding: .12rem .5rem; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .3); border-radius: 2px; font-size: .75rem; font-variant-numeric: tabular-nums; }
 
-  .comment-form { background: rgba(6, 14, 25, .76); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(18px); transition: border-color .15s; }
+  .comment-form { background: rgba(15, 13, 12, .76); border: 1px solid var(--line); border-radius: 2px; transition: border-color .15s; }
   /* The rounded box carries the focus ring for the fields inside it, so they draw none of their own. */
   .comment-form:has(textarea:focus, .comment-name-field:focus) { border-color: rgba(var(--accent-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12); }
   .comment-form textarea:focus, .comment-form .comment-name-field:focus { outline: none; box-shadow: none; }
@@ -121,12 +121,12 @@ const headingId = `comments-title-${thread.replace(/[^A-Za-z0-9_-]/g, "-")}`;
   .comment-list > .comment:last-child { border-bottom: 0; }
   .comment.is-new > article .comment-name { color: var(--accent); }
   .comment article { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .7rem; row-gap: .15rem; }
-  .comment-avatar { grid-row: span 3; display: grid; place-items: center; width: 2rem; height: 2rem; color: #07101c; background: hsl(var(--comment-hue, 200) 62% 68%); border-radius: 50%; font-size: .88rem; font-weight: 750; }
+  .comment-avatar { grid-row: span 3; display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--stage); background: hsl(var(--comment-hue, 200) 62% 68%); border-radius: 50%; font-size: .88rem; font-weight: 750; }
   .comment header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; min-width: 0; }
   .comment-name { min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
   .comment time { color: var(--muted); font-size: .76rem; white-space: nowrap; }
   .comment-body { margin: 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .comment-reply { justify-self: start; min-height: 28px; margin-left: -.4rem; padding: .15rem .4rem; color: var(--muted); background: transparent; border-radius: 8px; font-size: .76rem; font-weight: 600; }
+  .comment-reply { justify-self: start; min-height: 28px; margin-left: -.4rem; padding: .15rem .4rem; color: var(--muted); background: transparent; border-radius: 2px; font-size: .76rem; font-weight: 600; }
   .comment-reply:hover, .comment-reply:focus-visible { color: var(--accent); }
   .comment-replies { display: grid; gap: .7rem; margin: .6rem 0 0 .95rem; padding-left: .9rem; border-left: 1px solid var(--line); }
   .comment-replies:empty { display: none; }

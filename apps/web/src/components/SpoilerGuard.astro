@@ -148,8 +148,8 @@ const active = Boolean(until && until >= dateInTimeZone());
     padding: .4rem;
     margin: 0 0 1rem;
     border: 1px solid rgba(var(--accent-rgb), .26);
-    border-radius: 14px;
-    background: linear-gradient(115deg, #222432, #111926 72%);
+    border-radius: 2px;
+    background: linear-gradient(115deg, #272521, #1a1916 72%);
     color: #f5f5fa;
     font-weight: 650;
     font-size: .93rem;
@@ -162,14 +162,14 @@ const active = Boolean(until && until >= dateInTimeZone());
     width: 46px;
     height: 46px;
     color: #fff;
-    border-radius: 9px;
+    border-radius: 2px;
     background-color: #382d30;
   }
   .view-mark {
-    background-color: #242234;
+    background-color: var(--stage-raised);
     background-image:
-      linear-gradient(to bottom, transparent 0 7px, #242234 7px),
-      linear-gradient(to right, transparent 0 7px, #242234 7px),
+      linear-gradient(to bottom, transparent 0 7px, var(--stage-raised) 7px),
+      linear-gradient(to right, transparent 0 7px, var(--stage-raised) 7px),
       linear-gradient(110deg, #bc804d, #a55e75, #7967ad, #a55e75, #bc804d);
     background-size: 9px 9px, 9px 9px, 54px 100%;
   }

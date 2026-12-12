@@ -17,6 +17,7 @@ import {
   setlistSectionLabel,
   distinctReleaseTitles,
   shouldShowPerformedVersion,
+  ticketDateParts,
 } from "../../../lib/music";
 import { getLocale, t } from "../../../lib/i18n";
 import "../../../styles/music.css";
@@ -68,38 +69,46 @@ const previewFor = (entry: SetlistEntry) => {
     : { videoId: songPreviews.get(entry.song_id) };
 };
 let previousSection = "";
+// Printed set-list numbering: M01 for the main set, EN1 / WEN1 for encores, OP1 for an opening act.
+const sectionPrefix: Record<SetlistEntry["section"], string> = { opening: "OP", main: "M", encore: "EN", double_encore: "WEN", other: "EX" };
+const sectionCounts = new Map<string, number>();
+const entryLabels = new Map<SetlistEntry, string>();
+for (const entry of setlist.entries) {
+  const count = (sectionCounts.get(entry.section) ?? 0) + 1;
+  sectionCounts.set(entry.section, count);
+  entryLabels.set(entry, entry.section === "main" ? `M${String(count).padStart(2, "0")}` : `${sectionPrefix[entry.section]}${count}`);
+}
+const ticketDate = ticketDateParts(setlist.start_date);
 ---
 <SiteLayout title={t(locale, "music.setlistPageTitle", { title: displayTitle })} description={t(locale, "music.setlistDescription", { title: setlist.event_title, count: setlist.entry_count })}>
   <div class="music-page" data-music-detail>
     <MusicBackLink href="/music/lives" storageKey="music:list:lives" label={t(locale, "music.backLives")} />
-    <header class="music-detail-head" data-page-entry>
-      <p class="music-detail-date">
-        <time datetime={setlist.start_date}>{formatMusicDate(setlist.start_date, locale)}</time>
-        <span class:list={["music-event-type", {
-          "is-solo": setlist.event_classification === "专场",
-          "is-festival": setlist.event_classification === "拼盘",
-        }]}>{setlistEventTypeLabel(setlist.event_classification, locale)}</span>
-        {showPerformanceLabel && <span>{setlist.performance_label}</span>}
-      </p>
-      <h1>{displayTitle}</h1>
-      {setlist.event_title !== displayTitle && <p class="setlist-official">{setlist.event_title}</p>}
+    <header class="live-head" data-page-entry>
+      <div class="live-head-date">
+        {ticketDate ? <time datetime={setlist.start_date}><span class="live-head-day">{ticketDate.date}</span><span class="live-head-meta">{ticketDate.year} {ticketDate.weekday}</span></time> : <time datetime={setlist.start_date}>{formatMusicDate(setlist.start_date, locale)}</time>}
+        <span class:list={["sticker", { "is-live": setlist.event_classification === "专场" }]}>{setlistEventTypeLabel(setlist.event_classification, locale)}</span>
+        {showPerformanceLabel && <span class="sticker">{setlist.performance_label}</span>}
+      </div>
+      <h1 lang="ja">{displayTitle}</h1>
+      {setlist.event_title !== displayTitle && <p class="setlist-official" lang="ja">{setlist.event_title}</p>}
       {/* Event facts live on the event page; one line here keeps the page about the songs. */}
       <p class="setlist-where">
-        <span>{place}</span>
+        <span lang="ja">{place}</span>
         <a href={`/events/${encodeURIComponent(setlist.event_slug)}`}>{t(locale, "music.eventDetails")} <Icon name="arrow-up-right" /></a>
-        {tour && <a href={`/music/tours/${encodeURIComponent(tour.slug)}`}><Icon name="map" /><span translate="no">{tour.name}</span> · {t(locale, "music.tourStopOf", { number: tour.stop_number, count: tour.stop_count })}</a>}
+        {tour && <a href={`/music/tours/${encodeURIComponent(tour.slug)}`}><span translate="no">{tour.name}</span> · {t(locale, "music.tourStopOf", { number: tour.stop_number, count: tour.stop_count })}</a>}
       </p>
-      <div class="music-detail-meta">
-        <span class="tag">{setlistCompletenessLabel(setlist.completeness, locale)}</span>
-        <span class="tag">{setlistConfidenceLabel(setlist.confidence, locale)}</span>
-        <span class="tag">{t(locale, "music.recordsCount", { count: setlist.entry_count })}</span>
-      </div>
+      <p class="live-head-facts">
+        <span>{setlistCompletenessLabel(setlist.completeness, locale)}</span>
+        <span>{setlistConfidenceLabel(setlist.confidence, locale)}</span>
+        <span>{t(locale, "music.recordsCount", { count: setlist.entry_count })}</span>
+      </p>
     </header>
 
     {/* While the tour is still running, the songs and notes stay covered until the visitor asks for them. */}
     <SpoilerGuard tour={tour?.slug ?? ""} until={tour?.last_date ?? null}>
-    <section class="music-section setlist-order" aria-labelledby="setlist-heading">
-      <div class="music-section-head"><h2 id="setlist-heading">{t(locale, "music.order")}</h2></div>
+    <section class="music-section setlist-order setlist-sheet" aria-labelledby="setlist-heading">
+      <h2 id="setlist-heading" class="setlist-sheet-title" aria-label={t(locale, "music.order")}>SET LIST</h2>
+      <p class="setlist-sheet-meta"><span>{ticketDate ? `${ticketDate.year}.${ticketDate.date} ${ticketDate.weekday}` : formatMusicDate(setlist.start_date, locale)}</span>{setlist.venue && <span lang="ja"> / {setlist.venue}</span>}</p>
       {setlist.entries.length ? (
         <div class="setlist-entries">
           {entryGroups.map((group) => {
@@ -118,11 +127,11 @@ let previousSection = "";
                     <div class="setlist-medley-tracks">
                       {group.entries.map((medleyEntry) => (
                         <div class="setlist-entry setlist-entry-child">
-                          <SetlistTrackNumber entry={medleyEntry} {...previewFor(medleyEntry)} locale={locale} />
+                          <SetlistTrackNumber entry={medleyEntry} label={entryLabels.get(medleyEntry)} {...previewFor(medleyEntry)} locale={locale} />
                           <div class="setlist-entry-main">
-                            <a href={`/music/songs/${encodeURIComponent(medleyEntry.song_slug)}`} translate="no">{medleyEntry.display_title}</a>
-                            {debutSongs.has(medleyEntry.song_id) && <span class="setlist-badge is-debut">{t(locale, "music.debutBadge")}</span>}
-                            {returnGaps.has(medleyEntry.song_id) && <span class="setlist-badge is-return">{t(locale, "music.highlightGap", { years: formatGapYears(returnGaps.get(medleyEntry.song_id)!, locale) })}</span>}
+                            <a href={`/music/songs/${encodeURIComponent(medleyEntry.song_slug)}`} translate="no" lang="ja">{medleyEntry.display_title}</a>
+                            {debutSongs.has(medleyEntry.song_id) && <span class="stamp is-solid">{t(locale, "music.debutBadge")}</span>}
+                            {returnGaps.has(medleyEntry.song_id) && <span class="stamp">{t(locale, "music.highlightGap", { years: formatGapYears(returnGaps.get(medleyEntry.song_id)!, locale) })}</span>}
                             {versionNote(medleyEntry) && <small>{versionNote(medleyEntry)}</small>}
                             {medleyEntry.notes && <small class="setlist-entry-note">{medleyEntry.notes}</small>}
                           </div>
@@ -135,11 +144,11 @@ let previousSection = "";
                   </article>
                 ) : (
                   <article class="setlist-entry">
-                    <SetlistTrackNumber entry={entry} {...previewFor(entry)} locale={locale} />
+                    <SetlistTrackNumber entry={entry} label={entryLabels.get(entry)} {...previewFor(entry)} locale={locale} />
                     <div class="setlist-entry-main">
-                      <a href={`/music/songs/${encodeURIComponent(entry.song_slug)}`} translate="no">{entry.display_title}</a>
-                            {debutSongs.has(entry.song_id) && <span class="setlist-badge is-debut">{t(locale, "music.debutBadge")}</span>}
-                            {returnGaps.has(entry.song_id) && <span class="setlist-badge is-return">{t(locale, "music.highlightGap", { years: formatGapYears(returnGaps.get(entry.song_id)!, locale) })}</span>}
+                      <a href={`/music/songs/${encodeURIComponent(entry.song_slug)}`} translate="no" lang="ja">{entry.display_title}</a>
+                            {debutSongs.has(entry.song_id) && <span class="stamp is-solid">{t(locale, "music.debutBadge")}</span>}
+                            {returnGaps.has(entry.song_id) && <span class="stamp">{t(locale, "music.highlightGap", { years: formatGapYears(returnGaps.get(entry.song_id)!, locale) })}</span>}
                       {versionNote(entry) && <small>{versionNote(entry)}</small>}
                       {entry.notes && <small class="setlist-entry-note">{entry.notes}</small>}
                     </div>
@@ -152,11 +161,12 @@ let previousSection = "";
             );
           })}
         </div>
-      ) : <div class="music-empty panel">{t(locale, "music.emptySetlist")}</div>}
+      ) : <div class="music-empty">{t(locale, "music.emptySetlist")}</div>}
+      <p class="setlist-sheet-foot"><span>{t(locale, "music.recordsCount", { count: setlist.entry_count })} / {setlistEventTypeLabel(setlist.event_classification, locale)}</span><span translate="no">fripsi.de</span></p>
     </section>
 
     {(setlist.notes || setlist.sources.length > 0) && (
-      <section class="music-section panel">
+      <section class="music-section setlist-notes">
         {setlist.notes && <p class="muted">{setlist.notes}</p>}
         {setlist.sources.length > 0 && (
           <div class="music-source-list">
@@ -188,7 +198,46 @@ let previousSection = "";
 </SiteLayout>
 
 <style>
-  .setlist-official { margin: .35rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .live-head { max-width: 960px; padding-top: 1rem; }
+  .live-head-date { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .5rem 1rem; }
+  .live-head-date time { display: inline-flex; align-items: baseline; gap: .75rem; }
+  .live-head-day { font-family: var(--font-display); font-size: clamp(3.5rem, 9vw, 6.5rem); font-weight: 700; line-height: .82; font-variant-numeric: tabular-nums; }
+  .live-head-meta { color: var(--stage-muted); font-family: var(--font-mono); font-size: .875rem; }
+  .live-head-date .sticker { transform: rotate(-2deg); }
+  .live-head h1 { margin: 1rem 0 .5rem; font-family: var(--font-title); font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.2; }
+  .live-head-facts { display: flex; flex-wrap: wrap; gap: .25rem 0; margin: .5rem 0 0; color: var(--stage-muted); font-family: var(--font-mono); font-size: .8125rem; }
+  .live-head-facts span + span::before { content: " / "; white-space: pre; }
+  .setlist-sheet.setlist-order { max-width: 760px; margin-top: 2.5rem; transform: rotate(-.4deg); }
+  .setlist-sheet-meta { display: flex; flex-wrap: wrap; margin: .875rem 0 1.25rem; font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; }
+  .setlist-sheet-foot { display: flex; justify-content: space-between; gap: 1rem; margin: 1rem 0 0; color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
+  .setlist-sheet .setlist-entries { gap: 0; }
+  .setlist-sheet .setlist-section { margin: 1.25rem 0 0; padding: .5rem 0; color: var(--ink-muted); border-top: var(--rule-heavy) dashed var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; letter-spacing: 0; }
+  .setlist-sheet .setlist-entry { grid-template-columns: 3.25rem minmax(0, 1fr) minmax(6rem, 14rem); gap: .875rem; min-height: 3.5rem; padding: .625rem 0 .5rem; background: transparent; border: 0; border-bottom: 1px solid var(--ink-rule); border-radius: 0; }
+  .setlist-sheet .setlist-entry-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+  .setlist-sheet .setlist-entry-main a { font-family: var(--font-title); font-size: clamp(1.375rem, 3vw, 2rem); font-weight: 600; line-height: 1.05; }
+  .setlist-sheet .setlist-entry-main a:hover { color: var(--cheer-on-paper); }
+  .setlist-sheet .setlist-entry-main small { flex-basis: 100%; color: var(--ink-muted); font-size: .8125rem; }
+  .setlist-sheet .setlist-entry-main .setlist-entry-note { color: var(--cheer-on-paper); }
+  .setlist-sheet .setlist-entry-release { color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
+  .setlist-sheet .setlist-medley { border: 0; border-left: 2px solid var(--ink); border-radius: 0; background: transparent; margin: .5rem 0; }
+  .setlist-sheet .setlist-medley-head { padding: .375rem .75rem; border-bottom: 0; }
+  .setlist-sheet .setlist-medley-head span { color: var(--ink); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }
+  .setlist-sheet .setlist-medley-head small { color: var(--ink-muted); }
+  .setlist-sheet .setlist-medley-tracks { padding: 0 0 0 .75rem; }
+  .setlist-sheet .setlist-entry-child::before, .setlist-sheet .setlist-entry-child::after { display: none; }
+  .setlist-sheet .setlist-entry-child + .setlist-entry-child { border-top: 0; }
+  .setlist-notes { margin-top: 2rem; padding-top: .75rem; border-top: var(--rule-heavy) solid var(--stage-text); }
+  @media (max-width: 640px) {
+    .setlist-sheet .setlist-entry { grid-template-columns: 2.75rem minmax(0, 1fr); }
+    .setlist-sheet .setlist-entry-release { grid-column: 2; text-align: left; }
+    .setlist-sheet.setlist-order { transform: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .setlist-sheet.setlist-order { animation: sheet-drop var(--motion-sheet) var(--ease-paper) both; }
+    @keyframes sheet-drop { from { opacity: 0; transform: translateY(-24px) rotate(-5deg); } }
+  }
+
+  .setlist-official { margin: .35rem 0 0; color: var(--stage-muted); font-size: .85rem; line-height: 1.55; overflow-wrap: anywhere; }
   .setlist-where { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin: .75rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
   .setlist-where span { overflow-wrap: anywhere; }
   .setlist-where a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text); font-weight: 650; text-decoration: none; }
@@ -196,18 +245,15 @@ let previousSection = "";
   .setlist-order { margin-top: 2rem; }
   .music-page > :global(.spoiler-guard) { margin-top: 2rem; }
   :global(.spoiler-guard) .setlist-order { margin-top: 0; }
-  .setlist-entry-main :global(.setlist-badge) { justify-self: start; padding: .2rem .5rem; border: 1px solid; border-radius: 2px; font-size: .75rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .setlist-entry-main :global(.setlist-badge.is-debut) { color: var(--stage); background: var(--accent); border-color: var(--accent); }
-  .setlist-entry-main :global(.setlist-badge.is-return) { color: var(--accent); border-color: rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .1); }
   .setlist-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 2.5rem; }
-  .setlist-pager-link { display: grid; align-content: start; gap: .3rem; min-width: 0; padding: .9rem 1rem; color: inherit; border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .setlist-pager-link { display: grid; align-content: start; gap: .3rem; min-width: 0; padding: .9rem 1rem; color: var(--ink); border-radius: 2px; background: var(--paper); text-decoration: none; }
   .setlist-pager-link.is-next { text-align: right; }
-  .setlist-pager-link:hover { border-color: rgba(var(--accent-rgb), .38); background: rgba(30, 28, 26, .88); }
+  .setlist-pager-link:hover { background: var(--paper-white); }
   .setlist-pager-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .setlist-pager-dir { display: inline-flex; align-items: center; gap: .25rem; color: var(--muted); font-size: .75rem; font-weight: 650; }
+  .setlist-pager-dir { display: inline-flex; align-items: center; gap: .25rem; color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; }
   .setlist-pager-link.is-next .setlist-pager-dir { justify-content: flex-end; }
-  .setlist-pager-link time { color: var(--accent); font-size: .8125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .setlist-pager-link strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .setlist-pager-link time { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .setlist-pager-link strong { font-family: var(--font-title); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
   @media (max-width: 560px) {
     .setlist-pager { grid-template-columns: 1fr; gap: .6rem; }
     .setlist-pager-link.is-next { text-align: left; }

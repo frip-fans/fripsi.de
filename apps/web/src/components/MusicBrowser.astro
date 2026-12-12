@@ -53,9 +53,9 @@ const filterCount = input.years.length + input.classifications.length + input.ty
 <SiteLayout title={t(locale, titles[kind])}>
   <div class="music-page music-browser" data-music-browser data-kind={kind} data-locale={locale} data-loading={t(locale, "search.loading")}>
     <MusicListState storageKey={`music:list:${kind}`} detailPrefix={`/music/${kind}/`} />
+    <h1 class="music-page-title">{t(locale, titles[kind])}</h1>
     <MusicNav />
     <section class="music-section music-list-section" aria-label={t(locale, titles[kind])}>
-      <h1 class="visually-hidden">{t(locale, titles[kind])}</h1>
       <form class="music-browser-form" method="get" action={`/music/${kind}`} data-music-form data-page-entry>
         <input type="hidden" name="lang" value={locale} />
         <div class="music-toolbar music-browser-toolbar">

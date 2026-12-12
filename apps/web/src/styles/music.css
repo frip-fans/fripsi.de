@@ -134,3 +134,6 @@
 .music-list-heading { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
 .music-chips a:hover { color: var(--text); border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .1); }
 @media (prefers-reduced-motion: reduce) { .music-chips a.is-loading { animation: none; } .music-card { transition: none; } .music-card:hover { transform: none; } }
+
+/* Page title of the music library: the biggest condensed type on the page. */
+.music-page-title { margin: .5rem 0 1.25rem; font-family: var(--font-display); font-size: clamp(3.5rem, 11vw, 8.5rem); font-weight: 700; line-height: .82; text-transform: uppercase; }

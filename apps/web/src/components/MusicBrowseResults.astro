@@ -3,7 +3,7 @@ import { songPhasesFromMask } from "@frip-fan/core";
 import ReleaseCover from "./ReleaseCover.astro";
 import { getEnv } from "../lib/env";
 import { getMusicBrowseResults, type MusicBrowseKind } from "../lib/music-browse";
-import { formatGapYears, formatMusicDate, isNewlyAddedSetlist, musicDateParts, setlistCompletenessLabel, setlistDisplayTitle, setlistEventTypeLabel, releaseTypeLabel } from "../lib/music";
+import { formatGapYears, formatMusicDate, isNewlyAddedSetlist, ticketDateParts, setlistCompletenessLabel, setlistDisplayTitle, setlistEventTypeLabel, releaseTypeLabel } from "../lib/music";
 import { getLocale, t } from "../lib/i18n";
 // `append` returns only the requested batch; `fragment` marks output parsed by the client.
 interface Props { kind: MusicBrowseKind; append?: boolean; fragment?: boolean; }
@@ -39,7 +39,7 @@ const showArtist = (artist: string) => !/^fripSide(?: \(Phase \d\))?$/.test(arti
           {group.count !== undefined && <small>{t(locale, "music.showsCount", { count: group.count })}</small>}
         </h2>
         {group.setlists.map(setlist => {
-          const date = musicDateParts(setlist.start_date, locale);
+          const date = ticketDateParts(setlist.start_date);
           const solo = setlist.event_classification === "专场";
           const highlight = results.highlights[setlist.id];
           const debuts = highlight?.debuts ?? [];
@@ -47,26 +47,27 @@ const showArtist = (artist: string) => !/^fripSide(?: \(Phase \d\))?$/.test(arti
           // Festival slots are short, so the whole set is more useful than a summary.
           const festivalSongs = setlist.event_classification === "拼盘" ? highlight?.songs ?? [] : [];
           return (
-            <a class:list={["music-card live-card", { "is-solo": solo, "is-festival": setlist.event_classification === "拼盘" }]} data-music-id={setlist.id} href={`/music/lives/${encodeURIComponent(setlist.id)}`}>
-              <time class="live-date" datetime={setlist.start_date}>
-                {date ? <><span class="live-date-month">{date.month}</span><span class="live-date-day">{date.day}</span></> : <span class="live-date-month">{formatMusicDate(setlist.start_date, locale)}</span>}
+            <a class:list={["ticket live-card", { "is-solo": solo, "is-festival": setlist.event_classification === "拼盘" }]} data-music-id={setlist.id} href={`/music/lives/${encodeURIComponent(setlist.id)}`}>
+              <time class="ticket-date" datetime={setlist.start_date}>
+                {date ? <><span class="ticket-day">{date.date}</span><span class="ticket-meta">{date.year} {date.weekday}</span></> : <span class="ticket-meta">{formatMusicDate(setlist.start_date, locale)}</span>}
               </time>
-              <div class="live-card-main">
-                <h3>{setlistDisplayTitle(setlist)}</h3>
-                {/* Solo and festival differ by color only; screen readers get the type as text. */}
-                <span class="visually-hidden">{setlistEventTypeLabel(setlist.event_classification, locale)}</span>
-                {festivalSongs.length > 0 && <p class="live-card-songs" translate="no">{festivalSongs.join(" / ")}</p>}
+              <span class="ticket-perf" aria-hidden="true"></span>
+              <div class="ticket-main">
+                <span class="ticket-kind">{setlistEventTypeLabel(setlist.event_classification, locale)}</span>
+                <h3 class="ticket-title" lang="ja">{setlistDisplayTitle(setlist)}</h3>
+                {festivalSongs.length > 0 && <p class="ticket-songs" translate="no">{festivalSongs.join(" / ")}</p>}
                 {(debuts.length > 0 || returns.length > 0) && (
-                  <ul class="live-highlights" aria-label={t(locale, "music.highlights")}>
-                    {debuts.length > 0 && <li class="live-highlight is-debut" title={debuts.map(item => item.title).join(" / ")}>{t(locale, "music.highlightDebut", { count: debuts.length })}</li>}
-                    {returns.map(item => <li class="live-highlight is-return"><span translate="no">{item.title}</span><span aria-hidden="true">·</span><span>{t(locale, "music.highlightGap", { years: formatGapYears(item.gap_days, locale) })}</span></li>)}
+                  <ul class="ticket-stamps" aria-label={t(locale, "music.highlights")}>
+                    {debuts.length > 0 && <li class="stamp is-solid" title={debuts.map(item => item.title).join(" / ")}>{t(locale, "music.highlightDebut", { count: debuts.length })}</li>}
+                    {returns.map(item => <li class="stamp"><span translate="no">{item.title}</span><span aria-hidden="true">·</span><span>{t(locale, "music.highlightGap", { years: formatGapYears(item.gap_days, locale) })}</span></li>)}
                   </ul>
                 )}
               </div>
-              <div class="live-card-side">
-                <span class="live-card-count"><strong>{setlist.entry_count}</strong> <small>{t(locale, "music.songsUnit")}</small></span>
-                {isNewlyAddedSetlist(setlist) && <span class="live-card-new">{t(locale, "music.newlyAdded")}</span>}
-                {setlist.completeness !== "complete" && <span class="music-card-flag">{setlistCompletenessLabel(setlist.completeness, locale)}</span>}
+              <span class="ticket-perf" aria-hidden="true"></span>
+              <div class="ticket-stub">
+                <span class="ticket-count"><strong>{setlist.entry_count}</strong><small>{t(locale, "music.songsUnit")}</small></span>
+                {isNewlyAddedSetlist(setlist) && <span class="sticker">{t(locale, "music.newlyAdded")}</span>}
+                {setlist.completeness !== "complete" && <span class="ticket-flag">{setlistCompletenessLabel(setlist.completeness, locale)}</span>}
               </div>
             </a>
           );

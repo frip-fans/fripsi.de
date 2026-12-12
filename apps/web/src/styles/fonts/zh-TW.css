@@ -1,2 +1,4 @@
 /* Traditional Chinese body and display face (variable, sliced by unicode-range). */
 @import "@fontsource-variable/noto-sans-tc/index.css";
+/* Japanese titles and venues are set in M PLUS 1 in every locale. */
+@import "@fontsource-variable/m-plus-1/index.css";

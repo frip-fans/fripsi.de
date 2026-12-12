@@ -2,3 +2,5 @@
 @import "@fontsource/barlow/400.css";
 @import "@fontsource/barlow/500.css";
 @import "@fontsource/barlow/600.css";
+/* Japanese titles and venues are set in M PLUS 1 in every locale. */
+@import "@fontsource-variable/m-plus-1/index.css";

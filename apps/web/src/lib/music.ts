@@ -94,6 +94,13 @@ export function musicDateParts(value: string | null, locale: Locale): { year: st
   };
 }
 
+/** Ticket-stub date: "MM.DD" with the year and an English weekday, the same in every locale. */
+export function ticketDateParts(value: string | null): { date: string; year: string; weekday: string } | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const weekday = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][new Date(`${value}T00:00:00Z`).getUTCDay()];
+  return { date: `${value.slice(5, 7)}.${value.slice(8, 10)}`, year: value.slice(0, 4), weekday };
+}
+
 export function setlistCompletenessLabel(value: SetlistCompleteness, locale: Locale): string {
   return t(locale, {
     complete: "music.complete",

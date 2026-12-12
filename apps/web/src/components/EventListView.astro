@@ -151,18 +151,18 @@ const overseasLocationOptions = locationOptions.filter(item => item.value.starts
   .list-toolbar { position: sticky; top: 0; z-index: 20; display: grid; gap: .75rem; margin: 0 0 1.25rem; padding: calc(.75rem + var(--safe-area-top, 0px)) 0 .75rem; background: transparent; border-bottom: 1px solid var(--line); }
   :global([data-event-item] a) { scroll-margin-block-start: calc(9rem + var(--safe-area-top, 0px)); }
   .event-search { position: relative; display: flex; align-items: center; width: 100%; color: var(--muted); }
-  .event-search :global(.icon) { position: absolute; left: .9rem; pointer-events: none; }
-  .event-search input { height: 46px; padding-left: 2.65rem; background: rgba(17, 15, 14, .74); border-color: var(--line); }
+  .event-search :global(.icon) { position: absolute; left: .25rem; pointer-events: none; }
+  .event-search input { height: 48px; padding-left: 2.25rem; background: transparent; border-radius: 0; border-bottom-color: var(--stage-muted); }
   .list-control-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 38px; }
   .list-controls { display: flex; align-items: center; gap: .55rem; }
   .control-popover { position: relative; }
-  .control-button { min-height: 38px; padding: .5rem .75rem; color: #efe5d6; background: rgba(19, 17, 15, .78); border: 1px solid var(--line); border-radius: 2px; font-size: .78rem; font-weight: 680; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
-  .control-button[aria-expanded="true"] { color: var(--text); border-color: rgba(var(--accent-rgb),.38); background: rgba(30, 28, 26, .92); }
-  .control-button.active { color: var(--accent); border-color: rgba(var(--accent-rgb),.38); }
+  .control-button { min-height: 44px; padding: 0 .25rem; color: var(--stage-text); background: transparent; border: 0; border-bottom: 2px solid var(--stage-line); border-radius: 0; box-shadow: none; font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; }
+  .control-button[aria-expanded="true"] { color: var(--stage-text); border-bottom-color: var(--cheer); background: transparent; }
+  .control-button.active { color: var(--cheer); border-bottom-color: var(--cheer); }
   .control-value { color: var(--muted); font-weight: 540; padding-left: .25rem; border-left: 1px solid var(--line); }
   .active-filter-count { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 .28rem; color: var(--stage); background: var(--accent); border-radius: 2px; font-size: .66rem; font-weight: 850; }
   .active-filter-count[hidden] { display: none; }
-  .control-card { position: absolute; z-index: 30; min-width: 0; overflow-x: hidden; top: calc(100% + .65rem); left: 0; width: min(20rem, calc(100vw - 2rem)); padding: 1rem; background: linear-gradient(145deg, rgba(31, 29, 27, .98), rgba(17, 15, 14, .98)); border: 1px solid rgba(var(--accent-rgb),.28); border-radius: 2px; box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+  .control-card { position: absolute; z-index: 30; min-width: 0; overflow-x: hidden; top: calc(100% + .65rem); left: 0; width: min(20rem, calc(100vw - 2rem)); padding: 1rem; background: var(--stage-raised); border: 0; border-radius: var(--radius-paper); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
   .control-card[hidden] { display: none; }
   .filter-card { width: min(38rem, calc(100vw - 2rem)); max-height: min(75vh, 48rem); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
   .control-card-head { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: .15rem .15rem .85rem; border-bottom: 1px solid var(--line); }
@@ -213,7 +213,7 @@ const overseasLocationOptions = locationOptions.filter(item => item.value.starts
   .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   @media (hover: none), (pointer: coarse) { .event-search input { font-size: 1rem; } }
   @media (hover: hover) and (pointer: fine) {
-    .control-button:hover { color: var(--text); border-color: rgba(var(--accent-rgb),.38); background: rgba(30, 28, 26, .92); }
+    .control-button:hover { color: var(--stage-text); border-bottom-color: var(--stage-text); background: transparent; }
     .filter-choice:hover .filter-pill { color: var(--text); border-color: rgba(var(--accent-rgb),.25); }
     .clear-control:not(:disabled):hover { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.035); }
     .sort-choice:hover > span { color: var(--text); background: rgba(255,255,255,.025); }

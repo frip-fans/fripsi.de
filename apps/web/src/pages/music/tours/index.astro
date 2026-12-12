@@ -33,9 +33,9 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
 <SiteLayout title={t(locale, "music.nav.tours")}>
   <div class="music-page">
     <MusicListState storageKey="music:list:tours" detailPrefix="/music/tours/" />
+    <h1 id="tours-heading" class="music-page-title">{t(locale, "music.nav.tours")}</h1>
     <MusicNav />
     <section class="music-section music-list-section" aria-labelledby="tours-heading">
-      <h1 id="tours-heading" class="visually-hidden">{t(locale, "music.nav.tours")}</h1>
       {tours.length ? (
         <ol class="tour-timeline" data-page-entry>
           {tours.map((tour) => (
@@ -65,7 +65,7 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
                     <span>{t(locale, "music.tourUpcoming")}</span>
                   </span>
                 )}
-                <h2 class="tour-card-title" translate="no">{tour.name}</h2>
+                <h2 class="tour-card-title" translate="no" lang="ja">{tour.name}</h2>
                 {tour.showProgress && (
                   <div class="tour-card-progress">
                     {tour.useSegments ? (
@@ -423,4 +423,27 @@ const range = (first: string | null, last: string | null) => !first ? t(locale, 
   @media (prefers-reduced-motion: reduce) {
     .tour-timeline-node { transition: none; }
   }
+  /* Stage-merch: tours are printed passes along a straight rail on the stage. */
+  .tour-timeline-item::before { width: 2px; background: var(--stage-line); }
+  .tour-timeline-year { color: var(--stage-text); font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1; }
+  .tour-timeline-item.is-live .tour-timeline-year { color: var(--cheer); }
+  .tour-timeline-node { border-radius: 0; border: 2px solid var(--stage-muted); background: var(--stage); }
+  .tour-timeline-item.is-upcoming .tour-timeline-node { background: var(--stage); }
+  .tour-timeline-item.is-live .tour-timeline-node { border-color: var(--cheer); background: var(--cheer); box-shadow: none; }
+  .tour-card, .tour-card.is-live { color: var(--ink); background: var(--paper); border: 0; box-shadow: none; }
+  .tour-card:hover, .tour-card.is-live:hover { background: var(--paper-white); }
+  .tour-card.is-live { box-shadow: inset 0 -6px 0 var(--cheer); }
+  .tour-card-date { color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
+  .tour-card-title { font-family: var(--font-title); font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 700; line-height: 1.2; }
+  .tour-card-badge.is-live { color: var(--cheer-ink); background: var(--cheer); border: 2px solid var(--paper-white); box-shadow: var(--shadow-sticker); font-family: var(--font-mono); font-weight: 500; }
+  .tour-card-badge.is-live i { background: var(--cheer-ink); }
+  .tour-card-badge.is-upcoming { color: var(--ink); background: var(--paper-sticker); border: 2px solid var(--paper-white); box-shadow: var(--shadow-sticker); font-family: var(--font-mono); font-weight: 500; }
+  .tour-card-badge.is-upcoming i { border-color: var(--ink); }
+  .tour-progress-seg { height: 6px; border-radius: 0; background: var(--ink-rule); }
+  .tour-progress-seg.is-done { background: var(--ink); }
+  .tour-progress-seg.is-next { background: var(--cheer); }
+  .tour-progress-bar, .tour-progress-fill { border-radius: 0; }
+  .tour-progress-bar { background: var(--ink-rule); }
+  .tour-progress-count { color: var(--ink-muted); font-family: var(--font-mono); }
+  .tour-card-meta { color: var(--ink-muted); font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
 </style>

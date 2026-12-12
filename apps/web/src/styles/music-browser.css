@@ -164,3 +164,24 @@
   .music-chip:hover input:not(:checked) + span { color: var(--stage-text); background: transparent; border: 0; }
   .music-control-button:hover { color: var(--stage-text); background: transparent; border-bottom-color: var(--stage-text); }
 }
+
+/* Song ranking on the stage: ruled rows, condensed titles, big counts. */
+.song-ranking { border: 0; border-top: var(--rule-heavy) solid var(--stage-text); border-radius: 0; background: transparent; }
+.song-row { min-height: 4.25rem; padding: .5rem 0; }
+.song-row + .song-row { border-top: 1px solid var(--stage-line); }
+.song-row-rank { color: var(--stage-muted); font-family: var(--font-mono); font-size: .8125rem; font-weight: 400; text-align: left; }
+.song-row.is-podium .song-row-rank { color: var(--cheer); font-size: .8125rem; }
+.song-row-main h2 { font-family: var(--font-title); font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 600; line-height: 1.1; }
+.song-row-meta { color: var(--stage-muted); font-family: var(--font-mono); font-size: .75rem; }
+.song-row-bar { height: 8px; border-radius: 0; background: var(--stage-raised); }
+.song-row-bar span { border-radius: 0; background: var(--stage-muted); }
+.song-row.is-podium .song-row-bar span { background: var(--cheer); }
+.song-row-count { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.song-row-count.is-zero { font-family: var(--font-mono); font-size: .75rem; }
+@media (hover: hover) and (pointer: fine) { .song-row:hover { background: transparent; } .song-row:hover h2 { color: var(--cheer); } }
+
+/* Releases: covers on the stage with printed captions. */
+.music-release-grid .music-card { color: var(--ink); background: var(--paper); border: 0; }
+.music-release-grid .music-card:hover { transform: none; background: var(--paper-white); }
+.music-release-grid .music-card h2 { font-family: var(--font-title); font-size: 1.0625rem; font-weight: 700; }
+.music-release-grid .music-release-meta, .music-release-grid .music-card-stats { color: var(--ink-muted); font-family: var(--font-mono); font-weight: 400; }

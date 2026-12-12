@@ -49,9 +49,10 @@ body.admin .button.disabled, body.admin .button[aria-disabled="true"] { opacity:
 body.admin button:disabled { opacity: .45; cursor: not-allowed; }
 body.admin input, body.admin select, body.admin textarea { padding: .55rem .7rem; border-radius: 2px; font-size: .9rem; }
 body.admin input[type="checkbox"], body.admin input[type="radio"] { padding: 0; accent-color: var(--accent); }
-body.admin .panel { padding: 1rem 1.15rem; background: var(--panel-solid); }
+body.admin .panel { padding: 1rem 1.15rem; background: var(--paper); }
 body.admin .notice { margin: 0 0 1rem; font-size: .88rem; }
-body.admin .notice.success { border-left-color: #79d9a6; color: #c9f8dc; background: rgba(78,190,127,.08); }
+body.admin .notice.success { border-top-color: #2f7a52; color: #c9f8dc; background: rgba(78,190,127,.1); }
+body.admin .panel .notice.success { color: #1d5a3a; background: rgba(78,190,127,.16); }
 
 /* A failed save, reported over the form that is still on screen. */
 body.admin .admin-error {
@@ -72,15 +73,15 @@ body.admin form.filters { padding: .75rem .9rem; }
 body.admin .table-wrap { padding: 0; }
 body.admin table { font-size: .875rem; }
 body.admin th { padding: .6rem .9rem; white-space: nowrap; font-size: .7rem; letter-spacing: .04em; text-transform: none; }
-body.admin thead th { background: rgba(255,255,255,.025); }
+body.admin thead th { background: rgba(21, 20, 18, .05); }
 body.admin td { padding: .6rem .9rem; vertical-align: middle; }
-body.admin tbody tr:hover > td { background: rgba(255,255,255,.03); }
+body.admin tbody tr:hover > td { background: rgba(21, 20, 18, .04); }
 /* The record name is the row's main text, not a call to action: keep the accent for hover. */
 body.admin td a { color: var(--text); text-decoration: none; font-weight: 600; }
 body.admin td a:hover { color: var(--accent); text-decoration: underline; }
 body.admin td small { display: block; margin-top: .15rem; color: var(--muted); font-size: .76rem; }
 body.admin .tag { white-space: nowrap; font-size: .7rem; }
-body.admin .tag.warn { color: #ffd39a; border-color: rgba(255,190,110,.45); }
+body.admin .tag.warn { color: var(--state-postponed); background: var(--paper); }
 body.admin .tag.off { opacity: .7; }
 body.admin .nowrap, body.admin td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
 body.admin td.num, body.admin th.num { text-align: right; font-variant-numeric: tabular-nums; }

@@ -588,7 +588,7 @@ const entries = setlist?.entries ?? [];
   .save-bar { position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 calc(-1 * var(--panel-pad)); padding: .85rem var(--panel-pad); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: rgba(15, 14, 12, .95); }
   .save-state { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .85rem; }
   .save-state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.25); }
-  .save-bar.dirty .save-state { color: #ffd39a; }
+  .save-bar.dirty .save-state { color: var(--state-postponed); }
   .save-bar.dirty .save-state::before { background: #ffb35c; box-shadow: 0 0 0 3px rgba(255, 179, 92, .18); }
   .section-summary { font-size: .8rem; }
   .save-actions { display: flex; gap: .5rem; margin-left: auto; }

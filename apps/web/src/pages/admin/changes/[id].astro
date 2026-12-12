@@ -195,9 +195,9 @@ const proposed = change.status === "proposed";
   .change-head .kind { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .5rem; }
   .change-head h1 { margin: 0 0 .5rem; }
   .change-head .lede { margin-bottom: .9rem; }
-  .tag.status-proposed { color: var(--accent); border-color: rgba(var(--accent-rgb), .45); }
-  .tag.status-published { color: #9ee6bd; border-color: rgba(120, 220, 160, .4); }
-  .tag.status-failed { color: #ffb0b0; border-color: rgba(255, 120, 120, .45); }
+  .tag.status-proposed { color: var(--cheer-ink); background: var(--cheer); }
+  .tag.status-published { color: #1d5a3a; background: var(--paper); }
+  .tag.status-failed { color: var(--state-cancelled); background: var(--paper); }
   .meta { display: grid; gap: .35rem; margin: 0; font-size: .82rem; }
   .meta div { display: grid; grid-template-columns: 3.5rem 1fr; gap: .6rem; }
   .meta dt { color: var(--muted); }
@@ -212,7 +212,7 @@ const proposed = change.status === "proposed";
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
   .button.small { min-height: 2.25rem; padding: .4rem .8rem; font-size: .8rem; }
   .stale { border-color: rgba(255, 190, 110, .45); background: rgba(255, 170, 70, .07); }
-  .stale h2 { display: flex; align-items: center; gap: .5rem; color: #ffd39a; font-size: 1.05rem; }
+  .stale h2 { display: flex; align-items: center; gap: .5rem; color: var(--state-postponed); font-size: 1.05rem; }
   .stale p { margin: .4rem 0 0; }
   .siblings h2, .diff h2, .duplicates h2, .publish h2 { font-size: 1.1rem; }
   .siblings ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
@@ -230,7 +230,7 @@ const proposed = change.status === "proposed";
   .songs { margin: .3rem 0 0; padding-left: 1.9rem; }
   .songs li { padding: .1rem 0; overflow-wrap: anywhere; }
   .songs li small { margin-left: .5rem; }
-  .songs li.added { color: #9ee6bd; }
+  .songs li.added { color: #1d5a3a; }
   .songs li.removed { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255, 140, 140, .55); }
   .path { margin-top: 1rem; font-size: .85rem; }
   .duplicates p { display: grid; gap: .2rem; border-bottom: 1px solid var(--line); padding-bottom: .7rem; }

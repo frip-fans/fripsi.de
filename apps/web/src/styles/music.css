@@ -18,8 +18,10 @@
 .music-card:hover { transform: translateY(-2px); border-color: rgba(var(--accent-rgb),.38); background: rgba(30, 28, 26, .88); }
 .music-card h2, .music-card h3, .music-card p { margin: 0; }
 .music-card h2, .music-card h3 { font-size: 1rem; line-height: 1.4; text-wrap: pretty; overflow-wrap: anywhere; }
-.music-event-type { display: inline-flex; align-items: center; gap: .35rem; padding: .27rem .5rem; color: var(--muted); border: 1px solid rgba(185, 177, 166, .17); border-radius: 2px; font-size: .75rem; line-height: 1; }
-.music-event-type:is(.is-solo, .is-festival)::before { content: ""; width: .42rem; height: .42rem; border: 1px solid var(--accent); border-radius: 50%; box-sizing: border-box; }
+/* Performance type as a sticker: solo shows in cheer, festival slots in sticker grey. */
+.music-event-type { display: inline-flex; align-items: center; padding: .0625rem .5rem; color: var(--ink); background: var(--paper-sticker); border: 2px solid var(--paper-white); border-radius: 0; box-shadow: var(--shadow-sticker); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; line-height: 1.5; }
+.music-event-type.is-solo { background: var(--cheer); }
+.music-event-type:is(.is-solo, .is-festival)::before { display: none; }
 .music-event-type.is-solo::before { background: var(--accent); box-shadow: 0 0 8px rgba(var(--accent-rgb), .34); }
 .music-event-type.is-festival::before { background: transparent; }
 .music-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .42rem; color: var(--muted); font-size: .8125rem; }

@@ -66,7 +66,7 @@ const structuredData = {
   <article class="event-detail">
     <header data-page-entry>
       <div class="meta">
-        <span class="tag live">{categoryLabels[event.category]}</span>
+        <span class:list={["tag", { live: event.category === "LIVE", event: event.category === "EVENT" }]}>{categoryLabels[event.category]}</span>
         <span class:list={["tag", displayStatus]}>{statusLabel(locale, displayStatus)}</span>
         {event.classification && (
           <span class:list={["music-event-type", {

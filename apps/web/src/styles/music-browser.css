@@ -185,3 +185,22 @@
 .music-release-grid .music-card:hover { transform: none; background: var(--paper-white); }
 .music-release-grid .music-card h2 { font-family: var(--font-title); font-size: 1.0625rem; font-weight: 700; }
 .music-release-grid .music-release-meta, .music-release-grid .music-card-stats { color: var(--ink-muted); font-family: var(--font-mono); font-weight: 400; }
+
+/* Default live view: tickets on the left, the newest festival set list pinned as a sheet on the right. */
+.lives-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem); gap: 3rem; align-items: start; }
+.lives-layout-main { min-width: 0; }
+.lives-sheet { position: sticky; top: 1.5rem; margin-top: 1rem; transform: rotate(1deg); }
+.lives-sheet .setlist-sheet-title { font-size: clamp(3.25rem, 5vw, 4.5rem); }
+.lives-sheet-meta { margin: .875rem 0 .25rem; font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; }
+.lives-sheet-title { display: block; margin-bottom: .875rem; color: var(--ink); font-family: var(--font-title); font-size: 1.125rem; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.lives-sheet-title:hover { color: var(--cheer-on-paper); }
+.lives-sheet-rows { margin: 0; padding: 0; list-style: none; border-top: var(--rule-setlist) solid var(--ink); }
+.lives-sheet-rows li { display: flex; align-items: baseline; gap: .875rem; padding: .625rem 0 .5rem; border-bottom: 1px solid var(--ink-rule); }
+.lives-sheet-rows span { flex: none; width: 2.5rem; color: var(--ink-muted); font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; }
+.lives-sheet-rows a { min-width: 0; color: var(--ink); font-family: var(--font-title); font-size: 1.75rem; font-weight: 600; line-height: 1.05; text-decoration: none; overflow-wrap: anywhere; }
+.lives-sheet-rows a:hover { color: var(--cheer-on-paper); }
+.lives-sheet-foot { display: flex; justify-content: space-between; gap: 1rem; margin: 1rem 0 0; color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
+@media (max-width: 1000px) {
+  .lives-layout { grid-template-columns: minmax(0, 1fr); }
+  .lives-sheet { display: none; }
+}

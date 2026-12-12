@@ -282,3 +282,11 @@
 .quiz-launcher-dock[data-tucked="true"] .quiz-peek-restore { left: 0; width: 100%; justify-content: flex-start; padding: 0 .875rem; color: var(--ink); background: transparent; border-radius: 0; font-family: var(--font-mono); font-size: .75rem; font-weight: 500; text-align: left; }
 .quiz-launcher-dock[data-tucked="true"] .quiz-peek-restore:hover { background: var(--paper-white); filter: none; }
 .quiz-launcher-dock[data-tucked="true"] .quiz-peek-restore span { position: relative; z-index: 1; }
+
+/* Phones: the quiz entry is a small paper button beside the menu, with the cheer dot. */
+@media (max-width: 760px) {
+  .quiz-header-button { width: 52px; color: var(--ink); background: var(--paper); border: 0; }
+  .quiz-header-button svg { color: var(--ink); }
+  .quiz-header-button:hover { background: var(--paper-white); border: 0; }
+  .quiz-header-dot { top: -4px; right: -4px; width: 10px; height: 10px; }
+}

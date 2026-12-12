@@ -36,7 +36,8 @@ const showLabel = (column: TourMatrixColumn) => column.performance_label && !/^æ
 const columnHref = (column: TourMatrixColumn) => column.setlist_id ? `/music/lives/${encodeURIComponent(column.setlist_id)}?lang=${locale}` : `/events/${encodeURIComponent(column.event_slug)}`;
 const isEncore = (cell: TourCell) => cell.state === "sung" && (cell.section === "encore" || cell.section === "double_encore");
 // Heat colour by place in the set: warm near the opener, violet near the end (same ramp as the legend).
-const HEAT_STOPS = [[247, 178, 103], [234, 129, 66], [214, 102, 130], [139, 120, 242]];
+// Set position as lightness, from the cheer color at the opener to ticket paper at the closer; ink stays readable on every step.
+const HEAT_STOPS = [[234, 129, 66], [207, 200, 184], [241, 237, 226]];
 const heatColor = (position: number, length: number) => {
   const x = Math.min(Math.max(length > 1 ? (position - 1) / (length - 1) : 0, 0), 1) * (HEAT_STOPS.length - 1);
   const i = Math.min(Math.floor(x), HEAT_STOPS.length - 2);
@@ -377,7 +378,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .tour-key { display: inline-grid; place-items: center; width: 1.6rem; height: 1.35rem; border-radius: 2px; font-size: .72rem; font-weight: 750; }
 
   /* Positioned so the visually hidden cell labels are clipped by the scroller instead of widening the page. */
-  .tour-matrix-scroll { position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); }
+  .tour-matrix-scroll { position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 0; border-top: var(--rule-heavy) solid var(--stage-text); border-radius: 0; background: transparent; }
   .tour-matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tour-matrix-frame { position: relative; }
   .tour-scroll-rail { display: none; position: absolute; z-index: 4; top: 6.5rem; bottom: .75rem; width: 2.75rem; pointer-events: none; }
@@ -454,9 +455,9 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .tour-show-col.is-partial .tour-show-flag { color: #e8c88a; border-color: rgba(232, 200, 138, .4); }
 
   .tour-matrix td { height: 2.1rem; padding: 0 .3rem; text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; }
-  .tour-matrix td.is-sung { color: rgba(18, 16, 15, .9); font-weight: 750; background-color: var(--heat); box-shadow: inset 2px 0 0 #181714, inset -2px 0 0 #181714; }
-  .tour-ramp i { width: 7rem; height: .6rem; border-radius: 2px; background: linear-gradient(90deg, rgb(247, 178, 103), var(--accent), rgb(214, 102, 130), rgb(139, 120, 242)); }
-  .tour-matrix td.is-encore { box-shadow: inset 2px 0 0 #181714, inset -2px 0 0 #181714, inset 0 0 0 4px var(--text); }
+  .tour-matrix td.is-sung { color: var(--ink); font-family: var(--font-display); font-size: 1rem; font-weight: 700; background-color: var(--heat); box-shadow: inset 2px 0 0 var(--stage), inset -2px 0 0 var(--stage); }
+  .tour-ramp i { width: 7rem; height: .6rem; border-radius: 2px; background: linear-gradient(90deg, var(--cheer), var(--paper-sticker), var(--paper)); }
+  .tour-matrix td.is-encore { box-shadow: inset 2px 0 0 var(--stage), inset -2px 0 0 var(--stage), inset 0 0 0 4px var(--ink); }
   .tour-key.is-encore { color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
   .tour-encore { margin-right: .05rem; font-size: .66rem; }
   .tour-matrix td.is-absent, .tour-key.is-absent { color: rgba(185, 177, 166, .45); }
@@ -492,7 +493,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .change-group[open] summary :global(.icon) { transform: rotate(180deg); }
   .tour-stop-changes .change-group ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .2rem 1rem; }
   .tour-stop-changes .change-group li { justify-content: start; gap: .6rem; min-height: 34px; }
-  .change-position { flex: none; width: 2rem; border-radius: 2px; background: var(--heat); color: #181715; text-align: center; font-size: .76rem; font-weight: 750; }
+  .change-position { flex: none; width: 2rem; border-radius: 0; background: var(--heat); color: var(--ink); text-align: center; font-size: .76rem; font-weight: 750; }
   @media (max-width: 650px) {
     .tour-changes-panel .tour-stop { grid-template-columns: 1fr; }
     .tour-changes-panel .tour-stop-head { margin: 0; }

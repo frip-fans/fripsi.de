@@ -275,3 +275,10 @@
 .quiz-steps li[data-state="hit"] { background: var(--cheer); }
 .quiz-prompt { font-family: var(--font-title); font-weight: 700; }
 .quiz-next, .quiz-share { border-radius: var(--radius-paper); }
+
+/* Tucked: she peeks over the top edge of the ticket; the 44px ticket edge is the button that brings her back. */
+.quiz-launcher-dock[data-tucked="true"] .quiz-invite { width: 15rem; height: 44px; background: var(--paper); border-top: 2px dashed var(--stage); box-shadow: none; transform: none; }
+.quiz-launcher-dock[data-tucked="true"] .quiz-invite-art { bottom: 100%; transform: translateY(46px); clip-path: inset(0 0 46px 0); }
+.quiz-launcher-dock[data-tucked="true"] .quiz-peek-restore { left: 0; width: 100%; justify-content: flex-start; padding: 0 .875rem; color: var(--ink); background: transparent; border-radius: 0; font-family: var(--font-mono); font-size: .75rem; font-weight: 500; text-align: left; }
+.quiz-launcher-dock[data-tucked="true"] .quiz-peek-restore:hover { background: var(--paper-white); filter: none; }
+.quiz-launcher-dock[data-tucked="true"] .quiz-peek-restore span { position: relative; z-index: 1; }

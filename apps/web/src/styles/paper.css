@@ -88,13 +88,22 @@
   font-size: .9375rem;
   font-weight: 700;
   line-height: 1.25;
-  transform: rotate(2deg);
+  --stamp-rotate: 2deg;
+  transform: rotate(var(--stamp-rotate));
 }
 .stamp > span { flex: none; white-space: nowrap; }
 .stamp > span:first-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.stamp.is-solid { color: var(--cheer-ink); background: var(--cheer); border-color: var(--cheer); outline: 1.5px solid var(--cheer); outline-offset: 2px; transform: rotate(-3deg); }
-.stamp.is-postponed { color: var(--state-postponed); transform: none; }
-.stamp.is-cancelled { color: var(--state-cancelled); transform: none; }
+.stamp.is-solid { --stamp-rotate: -3deg; color: var(--cheer-ink); background: var(--cheer); border-color: var(--cheer); outline: 1.5px solid var(--cheer); outline-offset: 2px; }
+.stamp.is-postponed { --stamp-rotate: 0deg; color: var(--state-postponed); }
+.stamp.is-cancelled { --stamp-rotate: 0deg; color: var(--state-cancelled); }
+/* Stamping: drops from 1.9x with a small rebound, 160ms (lib/stamp-motion.ts adds the class). */
+@keyframes stamp-land {
+  0% { opacity: 0; transform: scale(1.9) rotate(calc(var(--stamp-rotate) - 11deg)); }
+  70% { opacity: 1; transform: scale(.92) rotate(var(--stamp-rotate)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--stamp-rotate)); }
+}
+.stamp.is-landing { animation: stamp-land var(--motion-press) cubic-bezier(.3, 1.4, .5, 1) var(--stamp-delay, 0ms) both; }
+@media (prefers-reduced-motion: reduce) { .stamp.is-landing { animation: none; } }
 
 /* Stickers: die-cut white edge and a hard shadow; types differ by lightness. */
 .sticker {

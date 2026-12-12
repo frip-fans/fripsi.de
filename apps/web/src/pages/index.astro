@@ -341,9 +341,6 @@ const dateBadge = (event: UpcomingEvent) => {
             {subtitleBefore}<a class="about-source" href={SOURCE_URL} target="_blank" rel="external noopener noreferrer">{t(locale, "home.openSource")}</a>{subtitleAfter}
           </p>
           {showSyncNote && lastSyncDate && <p>{t(locale, "home.syncNote", { date: formatMusicDate(lastSyncDate, locale) })}</p>}
-          <button class="motion-toggle" type="button" data-home-motion aria-label={t(locale, "home.motionLabel")} aria-pressed="false" data-pause-label={t(locale, "home.pauseMotion")} data-resume-label={t(locale, "home.resumeMotion")}>
-            <Icon name="pause-fill" /><span>{t(locale, "home.pauseMotion")}</span>
-          </button>
         </div>
       </div>
     </div>
@@ -351,39 +348,20 @@ const dateBadge = (event: UpcomingEvent) => {
 </SiteLayout>
 
 <script>
-  // The motion toggle only governs the background crossfade.
+  // The feed filter only hides cards that are already on the page, so it needs no request.
   let cleanupHome: (() => void) | undefined;
   const setupHome = () => {
     cleanupHome?.();
-    const motionToggle = document.querySelector<HTMLButtonElement>("[data-home-motion]");
-    if (!motionToggle) return;
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    // The feed filter only hides cards that are already on the page, so it needs no request.
     const feedList = document.querySelector<HTMLElement>("[data-feed]");
+    if (!feedList) return;
+    const controller = new AbortController();
     const filterButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-feed-filter]")];
     for (const button of filterButtons) {
       button.addEventListener("click", () => {
-        if (feedList) feedList.dataset.filter = button.dataset.feedFilter ?? "all";
+        feedList.dataset.filter = button.dataset.feedFilter ?? "all";
         for (const other of filterButtons) other.setAttribute("aria-pressed", String(other === button));
-      }, { signal });
+      }, { signal: controller.signal });
     }
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const updateMotionToggle = () => {
-      const paused = document.documentElement.dataset.homeMotionPaused === "true";
-      motionToggle.setAttribute("aria-pressed", String(paused));
-      motionToggle.querySelector("span")!.textContent = (paused ? motionToggle.dataset.resumeLabel : motionToggle.dataset.pauseLabel) ?? "";
-      motionToggle.hidden = reducedMotion.matches;
-    };
-    motionToggle.addEventListener("click", () => {
-      document.documentElement.dataset.homeMotionPaused = String(document.documentElement.dataset.homeMotionPaused !== "true");
-      updateMotionToggle();
-      document.dispatchEvent(new Event("home-motion-change"));
-    }, { signal });
-    updateMotionToggle();
-    reducedMotion.addEventListener("change", updateMotionToggle, { signal });
     cleanupHome = () => controller.abort();
   };
   document.addEventListener("astro:before-swap", () => cleanupHome?.());
@@ -493,10 +471,6 @@ const dateBadge = (event: UpcomingEvent) => {
   .about p { margin: 0; }
   .about-lyric { color: var(--stage-text); font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
   .about-source { color: var(--stage-text); text-decoration: underline; text-decoration-color: var(--cheer); text-underline-offset: 3px; }
-  .motion-toggle { justify-self: start; min-height: 44px; padding: 0; color: var(--stage-muted); background: transparent; font-family: var(--font-mono); font-size: .75rem; font-weight: 500; }
-  .motion-toggle:hover { color: var(--stage-text); }
-  .motion-toggle[hidden] { display: none; }
-  .motion-toggle[aria-pressed="true"] { color: var(--cheer); }
   .home-main :global(.comments) { margin-top: 0; }
 
   @media (max-width: 940px) {

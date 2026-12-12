@@ -4,7 +4,6 @@ interface Props {
   description?: string;
   admin?: boolean;
   clientRouting?: boolean;
-  releaseBackdrop?: boolean;
   /** Schema.org data for this page, rendered as JSON-LD. */
   structuredData?: unknown;
 }
@@ -12,7 +11,6 @@ import { ClientRouter } from "astro:transitions";
 import { YAGINUMA_CALIBRATOR_ENABLED } from "../lib/features";
 import { getEnv } from "../lib/env";
 import { getLocale, t } from "../lib/i18n";
-import MusicCoverBackdrop from "../components/MusicCoverBackdrop.astro";
 import Icon from "../components/Icon.astro";
 import YouTubePreview from "../components/YouTubePreview.astro";
 import NavigationLoading from "../components/NavigationLoading.astro";
@@ -41,7 +39,6 @@ const {
   description,
   structuredData,
   admin = false,
-  releaseBackdrop = false,
   clientRouting = !/^\/(journey|yaginuma-intensity-calibrator)(?:\/|$)/.test(Astro.url.pathname)
 } = Astro.props;
 const current = Astro.url.pathname;
@@ -143,7 +140,6 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   <body class:list={{ admin }}>
     <div class="safe-area-top" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">{t(locale, "nav.skip")}</a>
-    {releaseBackdrop && <MusicCoverBackdrop />}
     <header class="site-header">
       <a class="brand" href={admin ? "/admin" : "/"} aria-label={siteName}>
         {admin ? (
@@ -240,6 +236,7 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
         <div class="footer-links">
           <a class="footer-github" href="https://github.com/frip-fans/fripsi.de" target="_blank" rel="external noopener noreferrer"><Icon name="github" />{t(locale, "footer.github")}</a>
           <button class="footer-notice" type="button" data-open-site-notice>{t(locale, "footer.unofficial")}</button>
+          <button class="footer-motion" type="button" data-motion-toggle aria-pressed="false" data-pause-label={t(locale, "home.pauseMotion")} data-resume-label={t(locale, "home.resumeMotion")}><Icon name="pause-fill" /><span>{t(locale, "home.pauseMotion")}</span></button>
           <div class="footer-language"><LanguageSwitcher /></div>
         </div>
       )}
@@ -257,6 +254,12 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   import { setupAdminNavigation } from "../lib/admin-navigation-client";
   import { setupAdminChatDock } from "../lib/chat-dock-client";
   import { setupQuizLauncher } from "../lib/quiz-launcher";
+  import { setupMotionToggle } from "../lib/motion-preference";
+  import { setupStampMotion } from "../lib/stamp-motion";
+  setupStampMotion();
+  document.addEventListener("astro:page-load", setupStampMotion);
+  setupMotionToggle();
+  document.addEventListener("astro:page-load", setupMotionToggle);
   setupAdminNavigation();
   setupAdminChatDock();
   // Sets up a dock that first arrives through a routed navigation; a ready one is skipped.
@@ -448,32 +451,6 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   setupNavigation();
   document.addEventListener("astro:page-load", setupNavigation);
 
-  // Fade the previous release sleeve glow out across a routed navigation.
-  document.addEventListener("astro:before-swap", event => {
-    const cover = document.querySelector<HTMLCanvasElement>("body > [data-release-backdrop]");
-    if ((!cover && !event.newDocument.querySelector("[data-release-backdrop]")) ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const layers = document.querySelectorAll<HTMLElement>("body > .release-backdrop");
-    const bounds = cover?.getBoundingClientRect();
-    document.addEventListener("astro:after-swap", () => {
-      const outgoing = document.createElement("div");
-      outgoing.className = "outgoing-backdrop";
-      outgoing.setAttribute("aria-hidden", "true");
-      // Keep the previous sleeve glow at its pre-navigation scroll position.
-      if (cover && bounds) {
-        cover.removeAttribute("data-release-backdrop");
-        cover.style.top = bounds.top + "px";
-        cover.style.height = bounds.height + "px";
-      }
-      layers.forEach(layer => outgoing.appendChild(layer));
-      document.body.insertBefore(outgoing, document.body.firstChild);
-      const fade = outgoing.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 440, easing: "ease-out", fill: "forwards"
-      });
-      fade.finished.then(() => outgoing.remove(), () => outgoing.remove());
-    }, { once: true });
-  });
 </script>
 
 <style is:global>
@@ -524,26 +501,6 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   a, button, summary { touch-action: manipulation; }
   button, input, select, textarea { font: inherit; }
   button, .button { cursor: pointer; }
-  .outgoing-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--stage); pointer-events: none; overflow: hidden; }
-  .release-backdrop {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -3;
-    width: 100%;
-    height: min(100%, 58rem);
-    opacity: 0;
-    transition: opacity 360ms ease-out;
-    filter: saturate(1.65);
-    mask-image: radial-gradient(ellipse 78% 72% at 28% 27%, #000 0%, #000a 42%, transparent 100%);
-    pointer-events: none;
-  }
-  .release-backdrop[data-painted] { opacity: .42; }
-  @media (prefers-reduced-motion: reduce) {
-    .release-backdrop { transition: none; }
-  }
-  @media (max-width: 640px) {
-    .release-backdrop { mask-image: radial-gradient(ellipse 105% 62% at 45% 23%, #000, transparent); }
-  }
   .site-header { position: relative; z-index: 20; width: min(var(--page-max), calc(100% - 2 * var(--page-gutter))); margin: 0 auto; min-height: var(--header-height); display: flex; align-items: center; justify-content: flex-start; gap: .75rem; border-bottom: var(--rule-heavy) solid var(--stage-text); }
   .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
   .brand-logo { display: block; width: 2.625rem; height: 2.625rem; padding: 2px; object-fit: contain; border-radius: 50%; background: var(--paper); }
@@ -592,6 +549,12 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
   .footer-github:hover { color: var(--stage-text); }
   .footer-notice { min-height: 0; padding: 0; color: inherit; background: none; border: 0; border-radius: 0; font: inherit; font-weight: inherit; text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), .7); text-underline-offset: .25em; cursor: pointer; }
   .footer-notice:hover { color: var(--stage-text); filter: none; transform: none; }
+  .footer-motion { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding: 0; color: inherit; background: none; border: 0; border-radius: 0; font-family: var(--font-mono); font-size: .75rem; font-weight: 500; }
+  .footer-motion:hover { color: var(--stage-text); filter: none; }
+  .footer-motion[aria-pressed="true"] { color: var(--cheer); }
+  @media (prefers-reduced-motion: reduce) { .footer-motion { display: none; } }
+  /* Paused motion: every element shows its end state at once. */
+  html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-motion="paused"] *::after { animation: none !important; transition: none !important; }
   h1, h2, h3, p { margin-top: 0; }
   h1 { font-family: var(--font-display); font-size: var(--heading-1-size); font-weight: 700; line-height: .95; letter-spacing: 0; }
   h2 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; letter-spacing: 0; }

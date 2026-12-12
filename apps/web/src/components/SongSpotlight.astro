@@ -234,4 +234,19 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
     .spotlight-chart, .spotlight-axis { gap: 3px; }
     .spotlight-chart { height: 3.2rem; }
   }
+  /* Stage-merch: today's song is a printed card taped to the stage, with big condensed numbers. */
+  .spotlight { position: relative; margin-top: .875rem; padding: 2.25rem 1.75rem 1.5rem; }
+  .spotlight::before { content: ""; position: absolute; left: 50%; top: -.875rem; width: 6.5rem; height: 1.75rem; margin-left: -3.25rem; background: var(--cheer); transform: rotate(-2deg); }
+  .spotlight-label { font: 400 .75rem/1 var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--ink-muted); }
+  .spotlight-song { padding-bottom: .5rem; border-bottom: var(--rule-setlist) solid var(--ink); font-family: var(--font-title); font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: .95; letter-spacing: 0; }
+  .spotlight-stat { padding: .5rem 0 0; background: transparent; border: 0; border-top: 1px solid var(--ink-rule); border-radius: 0; }
+  .spotlight-stat dt { color: var(--ink-muted); font-size: .75rem; font-weight: 500; }
+  .spotlight-stat strong { color: var(--ink); font-family: var(--font-display); font-size: min(1.875rem, 13cqi); font-weight: 700; }
+  .spotlight-stat span.is-gap { color: var(--cheer-on-paper); }
+  .spotlight-bar-total { background: rgba(21, 20, 18, .14); border-radius: 0; }
+  .spotlight-bar-sung { background: var(--cheer); border-radius: 0; }
+  .spotlight-legend .is-total::before { background: rgba(21, 20, 18, .14); border-radius: 0; }
+  .spotlight-legend .is-sung::before { background: var(--cheer); border-radius: 0; }
+  .spotlight-bar::after { color: var(--paper); background: var(--ink); border: 0; }
+  .spotlight-cover-play { color: var(--cheer-ink); background: var(--cheer); border: 0; border-radius: var(--radius-paper); }
 </style>

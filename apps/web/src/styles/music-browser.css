@@ -204,3 +204,19 @@
   .lives-layout { grid-template-columns: minmax(0, 1fr); }
   .lives-sheet { display: none; }
 }
+
+/* Tabs and the search line share one row, as on the artboard; filters sit below. */
+.music-browser .music-list-section { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.5rem; align-items: end; }
+.music-browser .music-list-section > * { grid-column: 1 / -1; min-width: 0; }
+.music-browser .music-list-section > .music-tabs { grid-column: 1; margin-bottom: 0; }
+.music-browser .music-browser-form { display: contents; }
+.music-browser .music-browser-form > * { grid-column: 1 / -1; }
+.music-browser .music-browser-form > .music-browser-toolbar { grid-column: 2; grid-row: 1; display: block; margin: 0; }
+.music-browser .music-browser-toolbar > button { display: none; }
+.music-browser .music-control-row { margin: 1.5rem 0 1rem; }
+.music-chip-more { gap: .25rem; min-height: 52px; padding: .375rem .625rem; border-bottom: 0; color: var(--stage-muted); font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; }
+.music-chip-more .icon { width: 1rem; height: 1rem; }
+@media (max-width: 760px) {
+  .music-browser .music-list-section { grid-template-columns: minmax(0, 1fr); }
+  .music-browser .music-browser-form > .music-browser-toolbar { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+}

@@ -57,9 +57,9 @@ const showArtist = (artist: string) => !/^fripSide(?: \(Phase \d\))?$/.test(arti
                 <h3 class="ticket-title" lang="ja">{setlistDisplayTitle(setlist)}</h3>
                 {festivalSongs.length > 0 && <p class="ticket-songs" translate="no">{festivalSongs.join(" / ")}</p>}
                 {(debuts.length > 0 || returns.length > 0) && (
-                  <ul class="ticket-stamps" aria-label={t(locale, "music.highlights")}>
-                    {debuts.length > 0 && <li class="stamp is-solid" title={debuts.map(item => item.title).join(" / ")}>{t(locale, "music.highlightDebut", { count: debuts.length })}</li>}
-                    {returns.map(item => <li class="stamp"><span translate="no">{item.title}</span><span aria-hidden="true">·</span><span>{t(locale, "music.highlightGap", { years: formatGapYears(item.gap_days, locale) })}</span></li>)}
+                  <ul class="ticket-highlights" aria-label={t(locale, "music.highlights")}>
+                    {debuts.length > 0 && <li title={debuts.map(item => item.title).join(" / ")}>{t(locale, "music.highlightDebut", { count: debuts.length })}</li>}
+                    {returns.map(item => <li><span translate="no">{item.title}</span> {t(locale, "music.highlightGap", { years: formatGapYears(item.gap_days, locale) })}</li>)}
                   </ul>
                 )}
               </div>

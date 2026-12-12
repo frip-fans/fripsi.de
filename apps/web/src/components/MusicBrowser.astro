@@ -72,8 +72,8 @@ const sheetLabel = (index: number) => `M${String(index + 1).padStart(2, "0")}`;
       <h1 class="music-page-title">{mixedTitle ? titleRuns.map((run) => run.cjk ? <span class="music-page-title-cjk">{run.text}</span> : run.text) : t(locale, titles[kind])}</h1>
       {headlineYear && <p class="music-page-count"><strong>{headlineYear.count}</strong><span>{t(locale, "music.showsCount", { count: "" }).trim()} / {headlineYear.year}</span></p>}
     </div>
-    <MusicNav />
     <section class="music-section music-list-section" aria-label={t(locale, titles[kind])}>
+      <MusicNav />
       <form class="music-browser-form" method="get" action={`/music/${kind}`} data-music-form data-page-entry>
         <input type="hidden" name="lang" value={locale} />
         <div class="music-toolbar music-browser-toolbar">

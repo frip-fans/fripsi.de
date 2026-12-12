@@ -90,7 +90,8 @@
   line-height: 1.25;
   transform: rotate(2deg);
 }
-.stamp > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stamp > span { flex: none; white-space: nowrap; }
+.stamp > span:first-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .stamp.is-solid { color: var(--cheer-ink); background: var(--cheer); border-color: var(--cheer); outline: 1.5px solid var(--cheer); outline-offset: 2px; transform: rotate(-3deg); }
 .stamp.is-postponed { color: var(--state-postponed); transform: none; }
 .stamp.is-cancelled { color: var(--state-cancelled); transform: none; }

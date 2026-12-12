@@ -108,7 +108,7 @@ const ticketDate = ticketDateParts(setlist.start_date);
     <SpoilerGuard tour={tour?.slug ?? ""} until={tour?.last_date ?? null}>
     <section class="music-section setlist-order setlist-sheet" aria-labelledby="setlist-heading">
       <h2 id="setlist-heading" class="setlist-sheet-title" aria-label={t(locale, "music.order")}>SET LIST</h2>
-      <p class="setlist-sheet-meta"><span>{ticketDate ? `${ticketDate.year}.${ticketDate.date} ${ticketDate.weekday}` : formatMusicDate(setlist.start_date, locale)}</span>{setlist.venue && <span lang="ja"> / {setlist.venue}</span>}</p>
+      <p class="setlist-sheet-meta"><span>{ticketDate ? `${ticketDate.year}.${ticketDate.date} ${ticketDate.weekday}` : formatMusicDate(setlist.start_date, locale)}</span>{setlist.venue && <span lang="ja">{" / "}{setlist.venue}</span>}</p>
       {setlist.entries.length ? (
         <div class="setlist-entries">
           {entryGroups.map((group) => {

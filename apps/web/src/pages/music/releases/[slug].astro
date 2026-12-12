@@ -172,4 +172,17 @@ const performedLabel = t(locale, "music.performedRate", { performed: performedTr
     .release-track-shows { grid-column: 3; grid-row: 1; }
     .release-track-status { grid-column: 3; }
   }
+  /* Stage-merch: the track list is printed like a set list, on white paper. */
+  .release-tracks {
+    --text: var(--ink); --muted: var(--ink-muted); --line: var(--ink-rule); --accent: var(--cheer-on-paper); --accent-rgb: 168, 77, 20;
+    color: var(--ink); background: var(--paper-white); border: 0; border-top: var(--rule-setlist) solid var(--ink); box-shadow: var(--shadow-sheet);
+  }
+  .release-tracks > li + .release-track-row, .release-tracks > li + .release-disc { border-top: 1px solid var(--ink-rule); }
+  .release-track-number { color: var(--ink-muted); font-family: var(--font-mono); font-weight: 400; }
+  .release-track-title strong { font-family: var(--font-title); font-size: 1.375rem; font-weight: 600; line-height: 1.1; }
+  .release-track-title small { font-family: var(--font-mono); }
+  .release-track-bar { height: 8px; border-radius: 0; background: rgba(21, 20, 18, .1); }
+  .release-track-bar span { border-radius: 0; background: var(--ink-muted); }
+  .release-track.is-top .release-track-bar span { background: var(--cheer); }
+  .release-track-shows { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; }
 </style>

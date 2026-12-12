@@ -63,7 +63,7 @@ const locale = getLocale(Astro.request);
   .language-switcher > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   .language-switcher :global(.language-icon) { position: absolute; left: .7rem; z-index: 1; pointer-events: none; color: var(--accent); font-size: .88rem; }
   .language-switcher :global(.language-caret) { position: absolute; right: .6rem; z-index: 1; pointer-events: none; color: var(--muted); font-size: .68rem; }
-  .language-switcher select { width: 6.5rem; min-width: 6.5rem; height: 38px; padding: 0 1.3rem 0 2rem; appearance: none; -webkit-appearance: none; color: var(--muted); background-color: rgba(17, 15, 14, .64); border-radius: 2px; font-size: .78rem; cursor: pointer; }
+  .language-switcher select { width: 6.5rem; min-width: 6.5rem; height: 44px; padding: 0 1.3rem 0 2rem; appearance: none; -webkit-appearance: none; color: var(--muted); background-color: transparent; border-bottom-color: currentColor; border-radius: 0; font-size: .78rem; cursor: pointer; }
   .language-switcher select[data-current-locale^="zh-"] { width: 6.8rem; min-width: 6.8rem; }
   .language-switcher select:hover, .language-switcher select:focus { color: var(--text); }
   @media (max-width: 760px) { .language-switcher { flex: 0 0 auto; } }

@@ -26,25 +26,21 @@ const links = [
 </script>
 
 <style>
-  .music-tabs { position: relative; isolation: isolate; display: flex; align-items: stretch; gap: .45rem; margin: 0 0 1rem; padding: .4rem; width: fit-content; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 2px; background: rgba(13, 12, 11, .58); }
-  .music-tabs a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .45rem; padding: .62rem .8rem; color: var(--muted); border-radius: 2px; text-decoration: none; white-space: nowrap; font-size: .84rem; font-weight: 650; transition: color 180ms ease, flex-grow 180ms ease, flex-basis 180ms ease; }
-  .music-tabs a:hover { color: var(--text); background: rgba(255,255,255,.045); }
-  .music-tabs a.active { color: var(--stage); background: var(--accent); }
-  .music-tabs[data-ready] a.active { background: transparent; }
-  .music-tabs a.active:hover { color: var(--stage); }
-  .music-tab-highlight { display: none; position: absolute; left: 0; top: 0; width: var(--tab-width); height: var(--tab-height); transform: translate(var(--tab-x), var(--tab-y)); border-radius: 2px; background: var(--accent); box-shadow: 0 8px 26px rgba(var(--accent-rgb),.16); pointer-events: none; transition: transform 180ms ease, width 180ms ease, height 180ms ease; }
+  /* Text tabs with a flat cheer underline; the highlight box slides under the current tab. */
+  .music-tabs { position: relative; isolation: isolate; display: flex; align-items: stretch; gap: 1.75rem; margin: 0 0 1.5rem; padding: 0; width: fit-content; max-width: 100%; overflow-x: auto; }
+  .music-tabs a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .5rem 0; color: var(--stage-muted); border-bottom: var(--rule-tab) solid transparent; text-decoration: none; white-space: nowrap; font-size: 1rem; font-weight: 700; transition: color var(--motion-slide) ease; }
+  .music-tabs a .icon { display: none; }
+  .music-tabs a:hover { color: var(--stage-text); }
+  .music-tabs a.active { color: var(--stage-text); border-bottom-color: var(--cheer); }
+  .music-tabs[data-ready] a.active { border-bottom-color: transparent; }
+  .music-tab-highlight { display: none; position: absolute; left: 0; top: 0; width: var(--tab-width); height: var(--tab-height); transform: translate(var(--tab-x), var(--tab-y)); border-bottom: var(--rule-tab) solid var(--cheer); pointer-events: none; transition: transform var(--motion-slide) var(--ease-paper), width var(--motion-slide) var(--ease-paper); }
   .music-tabs[data-ready] .music-tab-highlight { display: block; }
   @media (max-width: 560px) {
-    .music-tabs { width: 100%; gap: .25rem; padding: .3rem; overflow: hidden; }
-    .music-tabs a { justify-content: center; min-width: 0; min-height: 48px; padding: .5rem .65rem; flex: 1 1 auto; }
-    .music-tabs a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: max-width 180ms ease, opacity 180ms ease; }
-    .music-tabs[data-compact] a { flex: 0 0 48px; gap: 0; }
-    .music-tabs[data-compact] a span { max-width: 0; opacity: 0; }
-    .music-tabs[data-compact] a.active { flex: 1 1 48px; gap: .45rem; }
-    .music-tabs[data-compact] a.active span { max-width: 24rem; opacity: 1; }
+    .music-tabs { width: 100%; gap: 1.25rem; }
+    .music-tabs a { font-size: .9375rem; }
   }
-  .music-tabs[data-resizing] a, .music-tabs[data-resizing] a span, .music-tabs[data-resizing] .music-tab-highlight { transition: none; }
+  .music-tabs[data-resizing] a, .music-tabs[data-resizing] .music-tab-highlight { transition: none; }
   @media (prefers-reduced-motion: reduce) {
-    .music-tabs a, .music-tabs a span, .music-tab-highlight { transition: none; }
+    .music-tabs a, .music-tab-highlight { transition: none; }
   }
 </style>

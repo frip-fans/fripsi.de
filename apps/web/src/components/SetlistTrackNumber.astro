@@ -10,36 +10,39 @@ interface Props {
   /** Name of the recording the video plays, when it is not the song's default one. */
   title?: string;
   locale: Locale;
+  /** Printed set-list number such as M01 or EN1; defaults to the running position. */
+  label?: string;
 }
 const { entry, videoId, locale } = Astro.props;
+const label = Astro.props.label ?? String(entry.position).padStart(2, "0");
 const title = Astro.props.title ?? entry.song_title;
 const youtube = youtubeLinks(videoId);
 const songHref = `/music/songs/${encodeURIComponent(entry.song_slug)}`;
 const playLabel = t(locale, "music.youtubePlay", { title });
 ---
 <span class:list={["setlist-track-number", { "has-preview": youtube }]}>
-  <b>{String(entry.position).padStart(2, "0")}</b>
+  <b>{label}</b>
   {youtube && <a class="setlist-track-play" href={youtube.page} target="_blank" rel="noreferrer"
     data-track-youtube={youtube.embed} data-track-title={title} data-track-song={songHref}
     aria-label={playLabel} title={playLabel}><Icon name="play-fill" /></a>}
 </span>
 
 <style>
-  .setlist-track-number { position: relative; display: grid; place-items: center; color: var(--accent); }
-  .setlist-track-number b { font-size: .8125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .setlist-track-number { position: relative; display: grid; place-items: center start; color: var(--ink-muted); }
+  .setlist-track-number b { font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
   .setlist-track-number.has-preview b { opacity: 0; }
   .setlist-track-play {
     position: absolute;
-    inset: 50% auto auto 50%;
-    translate: -50% -50%;
+    inset: 50% auto auto 0;
+    translate: -.6rem -50%;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
     border-radius: 2px;
-    color: var(--accent);
+    color: var(--ink);
   }
-  .setlist-track-play:is(:hover, :focus-visible) { background: rgba(var(--accent-rgb), .13); }
+  .setlist-track-play:is(:hover, :focus-visible) { color: var(--cheer-ink); background: var(--cheer); }
   .setlist-track-play:focus-visible { outline-offset: -2px; }
   @media (hover: hover) and (pointer: fine) {
     :global(.setlist-entry:not(:hover, :focus-within)) .setlist-track-number b { opacity: 1; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNewlyAddedSetlist, setlistDisplayTitle, shouldShowPerformedVersion } from "./music";
+import { isNewlyAddedSetlist, setlistDisplayTitle, shouldShowPerformedVersion, ticketDateParts } from "./music";
 
 describe("shouldShowPerformedVersion", () => {
   it("hides a redundant version label when it matches the displayed track title", () => {
@@ -44,5 +44,15 @@ describe("isNewlyAddedSetlist", () => {
   it("ignores unreadable and future timestamps", () => {
     expect(isNewlyAddedSetlist({ created_at: "now" }, now)).toBe(false);
     expect(isNewlyAddedSetlist({ created_at: "2026-12-01T00:00:00.000Z" }, now)).toBe(false);
+  });
+});
+
+describe("ticketDateParts", () => {
+  it("formats a ticket-stub date with an English weekday", () => {
+    expect(ticketDateParts("2026-11-21")).toEqual({ date: "11.21", year: "2026", weekday: "SAT" });
+  });
+  it("returns null for partial dates", () => {
+    expect(ticketDateParts("2026-11")).toBeNull();
+    expect(ticketDateParts(null)).toBeNull();
   });
 });

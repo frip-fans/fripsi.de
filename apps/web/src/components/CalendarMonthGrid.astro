@@ -42,8 +42,9 @@ const cells = Array.from({ length: Math.ceil((offset + days) / 7) * 7 }, (_, ind
             {events.map((event) => {
               const displayStatus = displayEventStatus(event, today);
               return <a class:list={["calendar-event", event.category.toLowerCase(), displayStatus]} href={eventDetailHref(event.slug, Astro.url, locale)} title={event.title}>
-                <small>{event.start_time ?? "ALL"}</small>{event.display_title ?? event.title}
-                {displayStatus !== "scheduled" && <b>{statusLabel(locale, displayStatus)}</b>}
+                <span class="calendar-event-type" aria-hidden="true">{event.category.toUpperCase()}</span>
+                <span class="calendar-event-body"><small>{event.start_time ?? "ALL"}</small><span lang="ja">{event.display_title ?? event.title}</span>
+                {displayStatus !== "scheduled" && <b>{statusLabel(locale, displayStatus)}</b>}</span>
               </a>;
             })}
           </div>
@@ -54,39 +55,43 @@ const cells = Array.from({ length: Math.ceil((offset + days) / 7) * 7 }, (_, ind
 </section>
 
 <style>
-  .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid rgba(185, 177, 166, .3); border-radius: var(--radius); overflow: hidden; background: rgba(17, 15, 14, .55); }
-  .weekday { padding: .7rem; color: var(--muted); text-align: center; font-size: .68rem; border-right: 1px solid rgba(185, 177, 166, .25); border-bottom: 1px solid rgba(185, 177, 166, .3); background: rgba(17, 15, 14, .18); }
-  .weekday:nth-child(7) { border-right: 0; }
-  .day { min-height: 132px; padding: .55rem; border-right: 1px solid rgba(185, 177, 166, .25); border-bottom: 1px solid rgba(185, 177, 166, .25); overflow: hidden; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: var(--rule-heavy) solid var(--stage-text); }
+  .weekday { padding: .625rem .5rem; color: var(--stage-muted); text-align: left; font-family: var(--font-mono); font-size: .75rem; border-bottom: 1px solid var(--stage-line); }
+  .day { min-height: 140px; padding: .5rem .375rem .625rem; border-right: 1px solid var(--stage-line); border-bottom: 1px solid var(--stage-line); overflow: hidden; }
   .day:nth-child(7n + 7) { border-right: 0; }
-  .day.outside { background: rgba(0,0,0,.24); }
-  .day.current .day-number { color: var(--stage); background: var(--accent); }
-  .day-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
-  .day-events { display: grid; gap: .3rem; margin-top: .45rem; }
-  .calendar-event { display: block; padding: .38rem .42rem; overflow-wrap: anywhere; color: #f1e7d8; background: rgba(207,200,184,.1); border-left: 2px solid var(--purple); border-radius: 2px; text-decoration: none; font-size: .8rem; line-height: 1.5; }
-  .calendar-event:hover, .calendar-event:focus-visible { background: rgba(var(--accent-rgb), .2); }
-  .calendar-event.live { border-color: var(--accent); background: rgba(var(--accent-rgb), .08); }
-  .calendar-event.release { border-color: #70a7ff; }
-  .calendar-event.cancelled { text-decoration: line-through; opacity: .7; }
-  .calendar-event small, .calendar-event b { display: block; color: var(--muted); font: .75rem/1.5 ui-monospace; }
-  .calendar-event b { color: var(--warning); }
-  .compact { border: 0; border-radius: 0; background: none; gap: .2rem 0; overflow: visible; }
-  .compact .weekday { padding: .5rem 0; font-size: .75rem; border: 0; background: none; }
+  .day.outside { background: transparent; }
+  .day-number { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .25rem; color: var(--stage-text); font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .day.current .day-number { color: var(--cheer-ink); background: var(--cheer); }
+  .day-events { display: grid; gap: .375rem; margin-top: .375rem; }
+  /* Calendar item: a type block on the left, the event printed on ticket paper. */
+  .calendar-event { display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); color: var(--ink); background: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
+  .calendar-event-type { display: grid; place-items: center; padding: .25rem 0; background: var(--paper-sticker); font-family: var(--font-mono); font-size: .625rem; font-weight: 500; letter-spacing: .04em; writing-mode: vertical-rl; text-orientation: mixed; }
+  .calendar-event.live .calendar-event-type { background: var(--cheer); }
+  .calendar-event.event .calendar-event-type { color: var(--paper); background: var(--ink); }
+  .calendar-event.release .calendar-event-type { background: var(--stage-muted); }
+  .calendar-event.other .calendar-event-type { background: var(--paper-white); box-shadow: inset -1px 0 0 var(--ink-rule); }
+  .calendar-event-body { display: block; padding: .375rem .5rem; font-size: .8125rem; font-weight: 500; line-height: 1.45; }
+  .calendar-event:hover, .calendar-event:focus-visible { background: var(--paper-white); }
+  .calendar-event.cancelled .calendar-event-body > span { text-decoration: line-through; }
+  .calendar-event.cancelled { opacity: .75; }
+  .calendar-event small, .calendar-event b { display: block; color: var(--ink-muted); font: 500 .75rem/1.5 var(--font-mono); }
+  .calendar-event b { color: var(--state-postponed); }
+  .calendar-event.completed b { color: var(--ink-muted); }
+  .compact { border: 0; gap: .2rem 0; overflow: visible; }
+  .compact .weekday { padding: .5rem 0; text-align: center; border: 0; }
   .compact .day { min-height: 0; padding: 0; border: 0; overflow: visible; }
-  .compact .day.outside { background: transparent; }
-  .day-select, .empty-date { display: grid; align-content: center; justify-items: center; gap: .3rem; min-height: 48px; color: var(--text); border: 1px solid transparent; border-radius: 2px; text-decoration: none; font-size: .875rem; font-variant-numeric: tabular-nums; }
-  .empty-date { color: var(--muted); }
-  .day-select { touch-action: manipulation; background: rgba(255,255,255,.035); }
-  .day-select:hover { background: rgba(var(--accent-rgb), .15); }
-  .current .day-select > span:first-child, .current .empty-date { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-  .day-select[aria-current="location"] { background: var(--accent); color: var(--stage); font-weight: 800; }
-  .current .day-select[aria-current="location"] > span:first-child { color: var(--stage); }
+  .day-select, .empty-date { display: grid; align-content: center; justify-items: center; gap: .3rem; min-height: 48px; color: var(--stage-text); border-radius: var(--radius-paper); text-decoration: none; font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .empty-date { color: var(--stage-muted); }
+  .day-select { touch-action: manipulation; color: var(--ink); background: var(--paper); }
+  .day-select:hover { background: var(--paper-white); }
+  .current .day-select > span:first-child, .current .empty-date { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--cheer); text-underline-offset: .2em; }
+  .day-select[aria-current="location"] { color: var(--cheer-ink); background: var(--cheer); }
   .day-markers { display: flex; align-items: center; justify-content: center; gap: 3px; height: 5px; }
-  .day-markers i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
-  .day-markers .live { background: var(--accent); }
-  .day-markers .event { background: var(--purple); }
-  .day-markers .release { background: #70a7ff; }
-  .day-markers .media { background: #7ad8c0; }
-  .day-select[aria-current="location"] .day-markers i { background: var(--stage); }
+  .day-markers i { width: 5px; height: 5px; background: var(--ink-muted); }
+  .day-markers .live { background: var(--cheer-on-paper); }
+  .day-markers .event { background: var(--ink); }
+  .day-markers .release { background: var(--stage-muted); }
+  .day-markers .media { background: var(--paper-sticker); box-shadow: inset 0 0 0 1px var(--ink-muted); }
+  .day-select[aria-current="location"] .day-markers i { background: var(--cheer-ink); }
   .day-markers b { font-size: .625rem; line-height: 1; }
 </style>

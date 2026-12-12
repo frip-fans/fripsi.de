@@ -110,8 +110,8 @@ const active = Boolean(until && until >= dateInTimeZone());
         { height: guard.offsetHeight + "px", overflow: "clip" }
       ], { duration, easing })];
       if (panel) animations.push(panel.animate([
-        { clipPath: "inset(0 12% 0 0 round 12px)", opacity: .76 },
-        { clipPath: "inset(0 0 0 0 round 12px)", opacity: 1 }
+        { clipPath: "inset(0 12% 0 0)", opacity: .76 },
+        { clipPath: "inset(0 0 0 0)", opacity: 1 }
       ], { duration, easing }));
       transitions.set(guard, animations);
     }
@@ -131,9 +131,9 @@ const active = Boolean(until && until >= dateInTimeZone());
   .spoiler-content:focus { outline: none; }
   .spoiler-cover { display: grid; gap: 1.25rem; }
   .spoiler-notice { display: grid; position: relative; isolation: isolate; overflow: hidden; min-height: 210px; align-content: center; justify-items: start; gap: .7rem; padding: clamp(1.3rem, 4vw, 3rem); }
-  .spoiler-notice > :global(.icon) { color: var(--accent); }
+  .spoiler-notice > :global(.icon) { color: var(--ink); }
   .spoiler-notice-text { max-width: 68%; display: grid; gap: .25rem; min-width: 0; }
-  .spoiler-notice h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); }
+  .spoiler-notice h2 { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2.25rem); font-weight: 900; }
   .spoiler-notice p { margin: 0; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
   .spoiler-notice button { white-space: nowrap; }
   .spoiler-tools { display: flex; align-items: stretch; flex-wrap: wrap; gap: .65rem; margin-bottom: 1rem; }
@@ -147,10 +147,10 @@ const active = Boolean(until && until >= dateInTimeZone());
     gap: .35rem 1rem;
     padding: .4rem;
     margin: 0 0 1rem;
-    border: 1px solid rgba(var(--accent-rgb), .26);
-    border-radius: 2px;
-    background: linear-gradient(115deg, #272521, #1a1916 72%);
-    color: #f5f5fa;
+    border: 0;
+    border-radius: var(--radius-paper);
+    background: var(--stage-raised);
+    color: var(--stage-text);
     font-weight: 650;
     font-size: .93rem;
   }
@@ -170,7 +170,7 @@ const active = Boolean(until && until >= dateInTimeZone());
     background-image:
       linear-gradient(to bottom, transparent 0 7px, var(--stage-raised) 7px),
       linear-gradient(to right, transparent 0 7px, var(--stage-raised) 7px),
-      linear-gradient(110deg, #bc804d, #a55e75, #7967ad, #a55e75, #bc804d);
+      linear-gradient(110deg, var(--cheer), var(--paper), var(--cheer));
     background-size: 9px 9px, 9px 9px, 54px 100%;
   }
   .tile-field {
@@ -183,12 +183,12 @@ const active = Boolean(until && until >= dateInTimeZone());
     grid-template-rows: repeat(6, 1fr);
     gap: 4px;
     mask-image: linear-gradient(90deg, transparent, black 44%);
-    opacity: .68;
+    opacity: .9;
   }
-  .tile-field i {
-    background: hsl(var(--hue) 56% 64%);
-    border-radius: 2px;
-  }
+  /* Covered set-list lines: ink blocks like redacted print. */
+  .tile-field i { background: var(--ink); border-radius: 0; }
+  .tile-field i:nth-child(3n) { opacity: .45; }
+  .tile-field i:nth-child(5n + 1) { opacity: .2; }
   @media (prefers-reduced-motion: no-preference) {
     .tile-field .fading-tile { animation: fade-tile 56s ease-in-out var(--phase) infinite; }
     .view-mark {

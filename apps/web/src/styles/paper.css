@@ -1,0 +1,143 @@
+/*
+ * Paper components of the stage-merch design system: ticket stubs, stamps,
+ * stickers, tape and the set-list sheet. Rules: docs/design-system/README.md.
+ */
+
+/* Ticket stub: date | perforation | main | perforation | stub.
+   --stub-l and --stub-r place the semicircle notches on the two perforations. */
+.ticket {
+  --stub-l: 8.5rem;
+  --stub-r: 6.5rem;
+  --notch: 7px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--stub-l) 4px minmax(0, 1fr) 4px var(--stub-r);
+  align-items: stretch;
+  min-height: 7rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--radius-paper);
+  text-decoration: none;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at calc(var(--stub-l) + 2px) 0, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at calc(var(--stub-l) + 2px) 100%, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-r) - 2px) 0, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-r) - 2px) 100%, transparent calc(var(--notch) - .5px), #000 var(--notch));
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at calc(var(--stub-l) + 2px) 0, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at calc(var(--stub-l) + 2px) 100%, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-r) - 2px) 0, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-r) - 2px) 100%, transparent calc(var(--notch) - .5px), #000 var(--notch));
+  mask-composite: intersect;
+}
+/* Fine security lines only on the date area. */
+.ticket-date {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: 1rem 0 .875rem 1.125rem;
+  background-image: repeating-linear-gradient(90deg, rgba(21, 20, 18, .06) 0 1px, transparent 1px 5px);
+}
+.ticket-day { font-family: var(--font-display); font-size: 3.25rem; font-weight: 700; line-height: .85; font-variant-numeric: tabular-nums; }
+.ticket-meta { color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
+/* Perforation: round holes every 9px, never a dashed line. */
+.ticket-perf { background: radial-gradient(circle, var(--stage) 1.3px, transparent 1.7px) center top / 4px 9px repeat-y; }
+.ticket-main { display: flex; flex-direction: column; justify-content: center; gap: .375rem; min-width: 0; padding: .875rem 1.25rem; }
+.ticket-kind { color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; font-weight: 500; }
+.ticket-title { margin: 0; font-family: var(--font-title); font-size: 1.3125rem; font-weight: 700; line-height: 1.3; text-wrap: pretty; overflow-wrap: anywhere; }
+.ticket-songs { margin: 0; overflow: hidden; color: var(--ink-muted); font-size: .8125rem; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.ticket-stamps { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .25rem 0 0; padding: .25rem 0 0; list-style: none; }
+.ticket-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .375rem; padding: .75rem .5rem; }
+.ticket-count { display: inline-flex; align-items: baseline; gap: .2rem; }
+.ticket-count strong { font-family: var(--font-display); font-size: 3.25rem; font-weight: 700; line-height: .85; font-variant-numeric: tabular-nums; }
+.ticket-count small { font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+.ticket-flag { color: var(--ink-muted); font-family: var(--font-mono); font-size: .6875rem; text-align: center; }
+/* Solo shows get the cheer-colored stub; festival slots stay paper. */
+.ticket.is-solo .ticket-stub { background: var(--cheer); }
+.ticket.is-solo .ticket-stub .ticket-flag { color: var(--cheer-ink); }
+/* Finished shows: a punched hole on the stub. */
+.ticket-punch { position: absolute; top: .625rem; right: .625rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--stage); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Tear: the stub loosens 4px along the perforation. */
+  .ticket .ticket-stub, .ticket > .ticket-perf:last-of-type { transition: transform var(--motion-hover) var(--ease-paper); }
+  .ticket:hover .ticket-stub { transform: translateX(4px); }
+}
+.ticket:focus-visible { outline: 2px solid var(--cheer); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .ticket { --stub-l: 5.75rem; --stub-r: 4.5rem; min-height: 6rem; }
+  .ticket-date { padding: .75rem 0 .625rem .75rem; }
+  .ticket-day { font-size: 2.125rem; }
+  .ticket-main { padding: .75rem .875rem; }
+  .ticket-title { font-size: 1.0625rem; }
+  .ticket-count strong { font-size: 2.25rem; }
+  .ticket-count small { font-size: .875rem; }
+}
+
+/* Stamps: solid only for debuts; outlined for other notes. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  max-width: 100%;
+  padding: .125rem .5rem;
+  color: var(--ink);
+  border: 2px solid currentColor;
+  font-family: var(--font-display);
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transform: rotate(2deg);
+}
+.stamp > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stamp.is-solid { color: var(--cheer-ink); background: var(--cheer); border-color: var(--cheer); outline: 1.5px solid var(--cheer); outline-offset: 2px; transform: rotate(-3deg); }
+.stamp.is-postponed { color: var(--state-postponed); transform: none; }
+.stamp.is-cancelled { color: var(--state-cancelled); transform: none; }
+
+/* Stickers: die-cut white edge and a hard shadow; types differ by lightness. */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: .0625rem .5rem;
+  color: var(--ink);
+  background: var(--paper-sticker);
+  border: 2px solid var(--paper-white);
+  box-shadow: var(--shadow-sticker);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.sticker.is-live { background: var(--cheer); }
+.sticker.is-event { color: var(--paper); background: var(--ink); }
+
+/* Set-list sheet with two strips of tape on its top corners. */
+.setlist-sheet { position: relative; padding: 2.75rem 2.25rem 1.5rem; color: var(--ink); background: var(--paper-white); box-shadow: var(--shadow-sheet); }
+.setlist-sheet::before, .setlist-sheet::after { content: ""; position: absolute; top: -.625rem; width: 6rem; height: 1.75rem; background: var(--cheer); }
+.setlist-sheet::before { left: -1.25rem; transform: rotate(-9deg); }
+.setlist-sheet::after { right: -1.25rem; transform: rotate(7deg); }
+.setlist-sheet-title { margin: 0; padding-bottom: .875rem; border-bottom: var(--rule-setlist) solid var(--ink); font-family: var(--font-display); font-size: clamp(3.5rem, 9vw, 5.75rem); font-weight: 700; line-height: .82; letter-spacing: .01em; }
+@media (max-width: 560px) {
+  .setlist-sheet { padding: 2.25rem 1.125rem 1.25rem; }
+  .setlist-sheet::before { left: -.5rem; }
+  .setlist-sheet::after { right: -.5rem; }
+}
+
+/* Section labels on the stage: monospace, with a heavy rule above. */
+.stage-label { margin: 0; padding-top: .75rem; color: var(--stage-muted); border-top: var(--rule-heavy) solid var(--stage-text); font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; }
+
+/* Content printed on paper. Legacy component variables flip to ink so existing
+   markup reads correctly once its container becomes paper. */
+.on-paper, body:not(.admin) .panel {
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+  --line: var(--ink-rule);
+  --accent: var(--cheer-on-paper);
+  --accent-rgb: 168, 77, 20;
+  --stage: var(--paper-white);
+  color: var(--ink);
+  background: var(--paper);
+}

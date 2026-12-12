@@ -10,6 +10,7 @@ fripsi.de 是一个非官方的 fripSide 粉丝站：活动日历、音乐库（
 - [测试环境](./staging.md)：测试站访问控制、更新方式和测试数据。
 - [SQLite 备份与恢复](./sqlite-backups.md)：加密快照、R2 生命周期、恢复演练。
 - [总体架构](./architecture.md)：系统边界、组件、请求流和关键技术选择。
+- [设计系统](./design-system/README.md)：前台视觉风格、tokens、组件、动效与迁移计划。
 - [数据模型](./data-model.md)：表结构、约束、状态与旧数据迁移。
 - [管理后台与 MCP](./admin-and-mcp.md)：人工编辑流程、MCP 工具、权限与安全规则。
 - [音乐库](./music-library.md)：歌曲、版本、发行曲目、Live 歌单、交叉查询和 CSV 导入。

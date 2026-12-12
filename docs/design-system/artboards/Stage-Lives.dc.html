@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>物料风 · Live 歌单</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=M+PLUS+1:wght@500;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121110;font-synthesis:none}
+a{color:#a8a297;text-decoration:none}a:hover{color:#f1ede2}
+h1,h2,p{margin:0}
+.tk{-webkit-mask:radial-gradient(circle 7px at 129px 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at 129px 100%,transparent 6.5px,#000 7px),radial-gradient(circle 7px at calc(100% - 105px) 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at calc(100% - 105px) 100%,transparent 6.5px,#000 7px);-webkit-mask-composite:source-in;mask:radial-gradient(circle 7px at 129px 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at 129px 100%,transparent 6.5px,#000 7px),radial-gradient(circle 7px at calc(100% - 105px) 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at calc(100% - 105px) 100%,transparent 6.5px,#000 7px);mask-composite:intersect}
+</style>
+</helmet>
+<div style="min-height: 1220px; box-sizing: border-box; background: #121110; color: #f1ede2; font-family: {{fBody}}">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px; display: flex; flex-direction: column; gap: 28px">
+    <header style="display: flex; align-items: center; gap: 16px; min-height: 80px; border-bottom: 2px solid #f1ede2; flex-wrap: wrap">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; color: #f1ede2; font-family: {{fDisplay}}; font-weight: 700; font-size: 26px; letter-spacing: .02em"><img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="" style="width: 40px; height: 40px"><span>fripSi<span style="color: {{accent}}">.de</span></span></a>
+      <nav aria-label="主导航" style="margin-left: auto; display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+        <a href="#" style="padding: 12px 0; border-bottom: 3px solid transparent">首页</a>
+        <a href="#" style="padding: 12px 0; border-bottom: 3px solid transparent">活动日历</a>
+        <a href="#" aria-current="page" style="padding: 12px 0; color: #f1ede2; border-bottom: 3px solid {{accent}}">音乐库</a>
+        <a href="#" style="padding: 12px 0; border-bottom: 3px solid transparent">好玩的</a>
+        <a href="#" style="padding: 12px 0; border-bottom: 3px solid transparent">关于</a>
+      </nav>
+    </header>
+
+    <div style="display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-top: 12px">
+      <h1 style="font-family: {{fDisplay}}; font-size: 136px; font-weight: 700; line-height: .82; letter-spacing: -.01em; text-transform: uppercase">Live <span style="font-family: {{fDisplay}}; font-size: 68px; font-weight: 900; letter-spacing: 0">歌单</span></h1>
+      <div style="margin-left: auto; display: flex; align-items: baseline; gap: 10px">
+        <span style="font-family: {{fDisplay}}; font-size: 72px; font-weight: 700; line-height: .82; color: {{accent}}">8</span>
+        <span style="font-family: {{fMono}}; font-size: 13px; color: #a8a297">场 LIVE / 2026</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+      <div role="tablist" aria-label="音乐库" style="display: flex; gap: 28px; font-size: 16px; font-weight: 700">
+        <a href="#" role="tab" aria-selected="true" style="padding: 12px 0; color: #f1ede2; border-bottom: 3px solid {{accent}}">Live 歌单</a>
+        <a href="#" role="tab" style="padding: 12px 0; border-bottom: 3px solid transparent">专辑</a>
+        <a href="#" role="tab" style="padding: 12px 0; border-bottom: 3px solid transparent">全部歌曲</a>
+        <a href="#" role="tab" style="padding: 12px 0; border-bottom: 3px solid transparent">巡演</a>
+      </div>
+      <label style="flex: 1 1 320px; display: flex; align-items: center; gap: 10px; height: 48px; border-bottom: 2px solid #5c564e; color: #a8a297">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" aria-label="搜索 Live、场地或歌曲" placeholder="搜索 Live、场地或歌曲" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f1ede2; font: inherit; font-size: 15px">
+      </label>
+    </div>
+
+    <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap">
+      <sc-for list="{{years}}" as="y" hint-placeholder-count="7">
+        <button type="button" onClick="{{y.pick}}" style="min-height: 52px; padding: 0 14px; border: 0; border-radius: 2px; background: {{y.bg}}; color: {{y.color}}; font-family: {{fDisplay}}; font-size: 36px; font-weight: 700; line-height: 1; display: inline-flex; gap: 6px; align-items: flex-start">{{y.label}}<span style="font-family: {{fMono}}; font-size: 12px; font-weight: 500; padding-top: 4px">{{y.count}}</span></button>
+      </sc-for>
+      <button type="button" style="margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; border-bottom: 2px solid #5c564e; background: transparent; color: #f1ede2; font-family: {{fMono}}; font-size: 13px">排序 / 较新优先</button>
+    </div>
+
+    <div style="display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap">
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{lives}}" as="l" hint-placeholder-count="5">
+          <a href="#" class="tk" style="display: flex; align-items: stretch; min-height: 112px; border-radius: 2px; background: {{paper}}; color: #151412">
+            <div style="flex: none; width: 128px; box-sizing: border-box; padding: 16px 0 14px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px">
+              <span style="font-family: {{fDisplay}}; font-size: 52px; font-weight: 700; line-height: .85">{{l.date}}</span>
+              <span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">2026 {{l.dow}}</span>
+            </div>
+            <div aria-hidden="true" style="flex: none; width: 0; border-left: 2px dashed #121110"></div>
+            <div style="flex: 1; min-width: 0; padding: 14px 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+              <span style="font-family: {{fMono}}; font-size: 12px; font-weight: 500; color: #5a554c">{{l.kind}}</span>
+              <span style="font-family: {{fTitle}}; font-size: 21px; font-weight: 700; line-height: 1.3">{{l.title}}</span>
+              <sc-if value="{{l.hasSongs}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #5a554c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.songs}}</span></sc-if>
+            </div>
+            <div aria-hidden="true" style="flex: none; width: 0; border-left: 2px dashed #121110"></div>
+            <div style="flex: none; width: 104px; display: flex; align-items: baseline; justify-content: center; gap: 4px; padding-top: 30px; box-sizing: border-box; background: {{l.stubBg}}">
+              <span style="font-family: {{fDisplay}}; font-size: 52px; font-weight: 700; line-height: .85">{{l.count}}</span>
+              <span style="font-family: {{fDisplay}}; font-size: 16px; font-weight: 900">曲</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+
+      <div style="flex: 0 1 400px; min-width: 280px; padding-top: 14px">
+        <div style="position: relative; padding: 44px 36px 24px; background: #fbfaf6; color: #151412; box-shadow: 0 20px 44px rgba(0,0,0,.55); transform: {{sheetTilt}}">
+          <div aria-hidden="true" style="position: absolute; left: -22px; top: -12px; width: 96px; height: 28px; background: {{accent}}; transform: rotate(-9deg)"></div>
+          <div aria-hidden="true" style="position: absolute; right: -20px; top: -10px; width: 96px; height: 28px; background: {{accent}}; transform: rotate(7deg)"></div>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <h2 style="font-family: {{fDisplay}}; font-size: 92px; font-weight: 700; line-height: .82; letter-spacing: .01em">SET LIST</h2>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-family: {{fMono}}; font-size: 13px; font-weight: 500">2026.11.21 SAT / 横浜アリーナ</span>
+              <span style="font-family: {{fTitle}}; font-size: 18px; font-weight: 700; line-height: 1.35">「ANIMAX MUSIX 2026 DAY2」fripSide</span>
+            </div>
+            <div style="display: flex; flex-direction: column; border-top: 4px solid #151412">
+              <sc-for list="{{setlist}}" as="s" hint-placeholder-count="5">
+                <div style="display: flex; align-items: baseline; gap: 14px; padding: 10px 0 8px; border-bottom: 1px solid rgba(21,20,18,.28)">
+                  <span style="flex: none; width: 40px; font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #5a554c">{{s.no}}</span>
+                  <span style="font-family: {{fDisplay}}; font-size: 32px; font-weight: 600; line-height: 1.05">{{s.song}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-family: {{fMono}}; font-size: 12px; color: #5a554c">
+              <span>5 曲 / 拼盘出演</span>
+              <span>fripsi.de</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#EA8142","options":["#EA8142","#FF4F7B","#35D0E6","#D8F23C"]},"paper":{"editor":"enum","default":"米色票纸","options":["米色票纸","白纸"]},"tilt":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { year: '2026' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#EA8142';
+    const paper = (this.props.paper ?? '米色票纸') === '白纸' ? '#f7f6f2' : '#f1ede2';
+    const year = this.state.year;
+    const lives = [
+      { date: '11.21', dow: 'SAT', solo: false, title: '「ANIMAX MUSIX 2026 DAY2」@神奈川・横浜アリーナ', songs: 'black bullet / Red Liberation / Gravitation / 99.9 / departure!', count: '5' },
+      { date: '10.31', dow: 'SAT', solo: true, title: 'infinite Resonance 4 · 大阪公演', songs: '', count: '21' },
+      { date: '09.21', dow: 'MON', solo: true, title: 'infinite Resonance 4 · 東京公演', songs: '首演 10 首 · My Own Way 时隔 6.5 年 · BLACKFOX 时隔 2.2 年', count: '21' },
+      { date: '07.10', dow: 'FRI', solo: false, title: 'Animelo Summer Live 2026 -Messenger-', songs: 'dawn of infinity / Secret Operation / future gazer', count: '3' },
+      { date: '06.21', dow: 'SUN', solo: false, title: 'Luminous Lodge 06', songs: 'only my railgun / Secret Operation / black bullet / dawn of infinity / Two souls', count: '6' }
+    ].map(l => ({
+      ...l,
+      kind: l.solo ? '单独公演 / ONE-MAN' : '拼盘出演 / FES',
+      hasSongs: l.songs !== '',
+      stubBg: l.solo ? accent : 'transparent'
+    }));
+    return {
+      accent, paper,
+      fDisplay: "'Barlow Condensed', 'Noto Sans SC', sans-serif",
+      fTitle: "'Barlow Condensed', 'M PLUS 1', 'Noto Sans SC', sans-serif",
+      fBody: "'Noto Sans SC', sans-serif",
+      fMono: "'IBM Plex Mono', 'Noto Sans SC', monospace",
+      sheetTilt: (this.props.tilt ?? true) ? 'rotate(-1.4deg)' : 'none',
+      years: [['2026', '8'], ['2025', '9'], ['2024', '29'], ['2023', '14'], ['2022', '14'], ['2021', '1'], ['更早', '']].map(([label, count]) => ({
+        label, count,
+        bg: label === year ? accent : 'transparent',
+        color: label === year ? '#151412' : '#a8a297',
+        pick: () => this.setState({ year: label })
+      })),
+      lives,
+      setlist: ['black bullet', 'Red Liberation', 'Gravitation', '99.9', 'departure!'].map((song, i) => ({ no: 'M0' + (i + 1), song }))
+    };
+  }
+}
+</script>
+</body>
+</html>

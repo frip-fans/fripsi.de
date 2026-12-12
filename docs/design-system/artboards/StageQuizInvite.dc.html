@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>物料风 · 测验邀请票</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes sq-bob{0%,60%,100%{transform:translateY(0)}25%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes sq-coin{0%,60%,100%{transform:translateY(0) scaleX(1)}25%{transform:translateY(-19px) scaleX(.35) rotate(12deg)}42%{transform:translateY(-8px) scaleX(1)}}
+@keyframes sq-spark{0%,60%,100%{opacity:.25}25%,40%{opacity:1}}
+.sq-art .quiz-chibi,.sq-art .quiz-coin{transform-box:fill-box;transform-origin:center bottom}
+.sq-art .quiz-chibi{animation:sq-bob 3.6s ease-in-out infinite}
+.sq-art .quiz-coin{animation:sq-coin 3.6s ease-in-out infinite}
+.sq-art .quiz-sparks{animation:sq-spark 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sq-art *{animation:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 240px; display: flex; flex-direction: column; font-family: 'Noto Sans SC', sans-serif">
+  <svg class="sq-art" viewBox="0 0 240 112" width="240" height="112" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; overflow: visible">
+    <ellipse cx="118" cy="103" rx="58" ry="5" fill="#f1ede2" opacity=".1"></ellipse>
+    <g class="quiz-chibi" stroke="#644536" stroke-width="2.2">
+  <path d="M82 62Q71 23 101 16Q136 7 147 35L150 65 157 79 145 74 149 88 137 80 132 88 120 78 99 85 94 78 84 87 85 74 77 78Z" fill="#a88060"></path>
+  <path d="M97 77L88 100Q116 107 141 100L132 77" fill="#d6c8a8"></path>
+  <path d="M98 76L114 91 132 76 126 73 104 73Z" fill="#fff9ed"></path>
+  <path d="M98 78l-5 9 9 1-4 5 13 10M130 78l6 9-9 1 5 5-14 10" fill="none" stroke="#9b9078" stroke-width="1.3"></path>
+  <path d="M114 86Q105 77 104 83L104 92Q110 94 114 88Q120 95 125 92L125 83Q124 78 114 86Z" fill="#a75061" stroke="#713e49" stroke-width="1.4"></path>
+  <path d="M112 88l-3 9 5-2 3 2 2-9" fill="#a75061" stroke="#713e49" stroke-width="1.2"></path>
+  <circle cx="114.5" cy="86.5" r="2.5" fill="#c56b7b" stroke="#713e49" stroke-width="1"></circle>
+  <path d="M129 94l6-1v5l-3 3-3-2Z" fill="#f0dfac" stroke="#998268" stroke-width=".8"></path>
+  <path d="M91 42Q86 74 111 79Q137 82 140 48L126 29 101 29Z" fill="#ffe8d2"></path>
+  <path d="M84 51Q79 22 106 18Q134 11 143 37L144 57 136 48 132 32 128 46 124 35 116 49 115 34 106 48 106 35 96 49 97 35 88 55Z" fill="#ae8767"></path>
+  <path d="M96 53q6-5 12 0M120 53q6-5 12 0" fill="none" stroke-width="2"></path>
+  <g fill="#70503c" stroke="#493d34" stroke-width="1">
+    <ellipse cx="103" cy="57" rx="4.5" ry="6"></ellipse>
+    <ellipse cx="125" cy="57" rx="4.5" ry="6"></ellipse>
+  </g>
+  <g fill="#fff9ed" stroke="none">
+    <circle cx="104" cy="54.5" r="1.8"></circle><circle cx="126" cy="54.5" r="1.8"></circle>
+    <circle cx="101.5" cy="59.5" r=".8"></circle><circle cx="123.5" cy="59.5" r=".8"></circle>
+  </g>
+  <path d="M91 31q17-12 36-7" fill="none" stroke="#d1b599" stroke-width="2.5" opacity=".65"></path>
+  <ellipse cx="98" cy="63" rx="5" ry="2.5" fill="#efa09a" stroke="none"></ellipse>
+  <ellipse cx="131" cy="63" rx="5" ry="2.5" fill="#efa09a" stroke="none"></ellipse>
+  <path d="M109 65q5 7 10 0" fill="none"></path>
+  <path d="M85 38l6 2m-6 3 6 2" stroke="#fff0c8" stroke-width="3"></path>
+  <path d="M95 83Q76 78 79 64Q82 59 86 65L88 73 102 79" fill="#ffe8d2"></path>
+  <g class="quiz-chibi-hand">
+    <path d="M130 81Q148 84 159 66L156 60Q152 58 151 65L141 72 135 73" fill="#ffe8d2"></path>
+    <path d="M156 62l5-5" fill="none"></path>
+  </g>
+</g>
+    <g class="quiz-coin">
+      <circle cx="161" cy="40" r="9" fill="#ffda79" stroke="#d49a41" stroke-width="2"></circle>
+      <circle cx="161" cy="40" r="5.5" fill="none" stroke="#fff4c2" stroke-width="1.5"></circle>
+      <path d="M162 35l-4 5h5l-3 5" fill="none" stroke="#b87b30" stroke-width="1.5"></path>
+    </g>
+    <g class="quiz-sparks" fill="none" stroke-width="2.5" style="stroke: {{accent}}">
+      <path d="M177 29l7-6-2 9 8-3M177 56l9 3-5 4 8 4M64 44l-7 6 4 4-8 5"></path>
+      <path d="M66 22v8m-4-4h8M195 47v6m-3-3h6" stroke-width="2" style="stroke: #f1ede2"></path>
+    </g>
+  </svg>
+  <button type="button" aria-label="隐藏" style="position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: transparent; color: #a8a297; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg></button>
+  <button type="button" style="position: relative; margin-top: -8px; min-height: 64px; display: flex; align-items: stretch; padding: 0; border: 0; border-radius: 2px; background: {{paper}}; color: #151412; text-align: left; font: inherit; cursor: pointer; transform: rotate(-2deg); box-shadow: 0 10px 24px rgba(0,0,0,.5)">
+    <span style="flex: 1; min-width: 0; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 3px">
+      <span style="font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace; font-size: 11px; color: #5a554c">QUIZ / 厨力检定</span>
+      <span style="font-size: 14px; font-weight: 700; line-height: 1.3">来测测你的 fS 厨力</span>
+    </span>
+    <span aria-hidden="true" style="flex: none; width: 0; border-left: 2px dashed #121110"></span>
+    <span style="flex: none; width: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: {{accent}}">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700; line-height: .85">GO</span>
+      <span style="font-size: 11px; font-weight: 700">点击挑战</span>
+    </span>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#EA8142"},"paper":{"editor":"color","default":"#f1ede2"},"$preview":{"width":240,"height":176}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#EA8142', paper: this.props.paper ?? '#f1ede2' };
+  }
+}
+</script>
+</body>
+</html>

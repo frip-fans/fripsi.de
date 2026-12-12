@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>物料风 · 关键动效</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=M+PLUS+1:wght@500;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121110;font-synthesis:none}
+h1,h2,h3,p{margin:0}
+.nt-r{-webkit-mask:radial-gradient(circle 7px at 100% 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at 100% 100%,transparent 6.5px,#000 7px);-webkit-mask-composite:source-in;mask:radial-gradient(circle 7px at 100% 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at 100% 100%,transparent 6.5px,#000 7px);mask-composite:intersect}
+.nt-l{-webkit-mask:radial-gradient(circle 7px at 0 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at 0 100%,transparent 6.5px,#000 7px);-webkit-mask-composite:source-in;mask:radial-gradient(circle 7px at 0 0,transparent 6.5px,#000 7px),radial-gradient(circle 7px at 0 100%,transparent 6.5px,#000 7px);mask-composite:intersect}
+@keyframes m-lift{0%,100%{transform:none}}
+@keyframes m-tear{0%,14%{transform:none}18%,46%{transform:translateX(4px)}51%,88%{transform:translate(9px,1px) rotate(1.6deg)}94%,100%{transform:none}}
+@keyframes m-stamp{0%,28%{opacity:0;transform:scale(1.9) rotate(-14deg)}33%{opacity:1;transform:scale(.92) rotate(-3deg)}38%,92%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1) rotate(-3deg)}}
+@keyframes m-thud{0%,32%,39%,100%{transform:translateY(0)}34%{transform:translateY(2px)}}
+@keyframes m-sheet{0%,12%{opacity:0;transform:translateY(-34px) rotate(-7deg)}22%,94%{opacity:1;transform:translateY(0) rotate(-1.4deg)}100%{opacity:0;transform:translateY(0) rotate(-1.4deg)}}
+@keyframes m-tape-a{0%,22%{transform:rotate(-9deg) scaleX(0)}28%,100%{transform:rotate(-9deg) scaleX(1)}}
+@keyframes m-tape-b{0%,25%{transform:rotate(7deg) scaleX(0)}31%,100%{transform:rotate(7deg) scaleX(1)}}
+@keyframes m-row{0%,34%{opacity:0;transform:translateX(-10px)}39%,100%{opacity:1;transform:none}}
+@keyframes m-nav{0%,18%{transform:translateX(0)}23%,43%{transform:translateX(76px)}48%,68%{transform:translateX(152px)}73%,93%{transform:translateX(228px)}98%,100%{transform:translateX(0)}}
+.mo{animation-duration:4.8s;animation-iteration-count:infinite;animation-play-state:var(--ps,running)}
+@media (prefers-reduced-motion:reduce){.mo{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; padding: 56px 72px; background: #121110; color: #f1ede2; font-family: {{fBody}}; display: flex; flex-direction: column; gap: 32px; --ps: {{playState}}">
+  <div style="display: flex; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid #f1ede2">
+    <h1 style="font-family: {{fDisplay}}; font-size: 34px; font-weight: 900; line-height: 1">关键动效：撕、盖、贴、滑</h1>
+    <span style="margin-left: auto; font-family: {{fMono}}; font-size: 13px; color: #a8a297">演示每 4.8 秒循环一次，实际只在触发时播一遍</span>
+    <button type="button" onClick="{{toggle}}" style="min-height: 44px; padding: 0 14px; border: 2px solid #f1ede2; border-radius: 2px; background: transparent; color: #f1ede2; font: inherit; font-size: 14px; font-weight: 700">{{toggleLabel}}</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; flex: 1; min-height: 0">
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">01 / 撕票</h2>
+      <div style="height: 300px; display: flex; align-items: center; justify-content: center; background: #1c1a18; overflow: hidden">
+        <div class="mo" style="display: flex; align-items: stretch; width: 272px; height: 96px; color: #151412; animation-name: m-lift; animation-timing-function: ease-out">
+          <div class="nt-r" style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 6px; background: {{paper}}">
+            <span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">09.21 MON</span>
+            <span lang="ja" style="font-family: {{fTitle}}; font-size: 17px; font-weight: 700; line-height: 1.25">infinite Resonance 4 · 東京公演</span>
+          </div>
+          <div class="mo nt-l" style="flex: none; width: 88px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding-top: 28px; box-sizing: border-box; background: {{accent}}; border-left: 2px dotted #121110; transform-origin: 0 100%; animation-name: m-tear; animation-timing-function: cubic-bezier(.2,.8,.2,1)">
+            <span style="font-family: {{fDisplay}}; font-size: 44px; font-weight: 700; line-height: .85">21</span>
+            <span style="font-family: {{fDisplay}}; font-size: 16px; font-weight: 900">曲</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size: 13px; line-height: 1.7; color: #a8a297"><span style="color: #f1ede2; font-weight: 700">悬停</span>副券沿齿孔松开一道 4px 的缝，露出舞台黑，120ms。<br><span style="color: #f1ede2; font-weight: 700">点击</span>缝拉开到 9px，副券下垂 1.6°，160ms，然后进入详情页。<br><span style="color: #f1ede2; font-weight: 700">触屏</span>没有悬停，只播点击那一下。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">02 / 盖章</h2>
+      <div style="height: 300px; display: flex; align-items: center; justify-content: center; background: #1c1a18; overflow: hidden">
+        <div class="mo" style="width: 256px; padding: 4px 20px; background: #fbfaf6; color: #151412; animation-name: m-thud">
+          <div style="display: flex; align-items: baseline; gap: 12px; padding: 12px 0 10px; border-bottom: 1px solid rgba(21,20,18,.28)">
+            <span style="flex: none; width: 36px; font-family: {{fMono}}; font-size: 13px; color: #5a554c">M01</span>
+            <span style="font-family: {{fDisplay}}; font-size: 28px; font-weight: 600; line-height: 1.05">black bullet</span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 12px; padding: 12px 0 10px">
+            <span style="flex: none; width: 36px; font-family: {{fMono}}; font-size: 13px; color: #5a554c">M02</span>
+            <span style="font-family: {{fDisplay}}; font-size: 28px; font-weight: 600; line-height: 1.05">[曲名]</span>
+            <span class="mo" style="margin-left: auto; padding: 3px 10px; background: {{accent}}; outline: 1.5px solid {{accent}}; outline-offset: 2px; font-family: {{fDisplay}}; font-size: 15px; font-weight: 700; animation-name: m-stamp; animation-timing-function: cubic-bezier(.2,1.4,.4,1)">首演</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size: 13px; line-height: 1.7; color: #a8a297"><span style="color: #f1ede2; font-weight: 700">进入视口</span>时每枚章盖一次：从 1.9 倍落下，160ms，带一点回弹；纸面同时下沉 2px。<br>一屏最多连续盖 3 枚，间隔 80ms，其余直接显示。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">03 / 贴歌单</h2>
+      <div style="height: 300px; display: flex; align-items: center; justify-content: center; background: #1c1a18; overflow: hidden">
+        <div class="mo" style="position: relative; width: 216px; padding: 30px 22px 16px; background: #fbfaf6; color: #151412; box-shadow: 0 14px 30px rgba(0,0,0,.55); animation-name: m-sheet; animation-timing-function: cubic-bezier(.2,.9,.3,1)">
+          <span class="mo" aria-hidden="true" style="position: absolute; left: -16px; top: -8px; width: 72px; height: 22px; background: {{accent}}; transform-origin: 0 50%; animation-name: m-tape-a"></span>
+          <span class="mo" aria-hidden="true" style="position: absolute; right: -16px; top: -8px; width: 72px; height: 22px; background: {{accent}}; transform-origin: 100% 50%; animation-name: m-tape-b"></span>
+          <div style="font-family: {{fDisplay}}; font-size: 52px; font-weight: 700; line-height: .82; padding-bottom: 10px; border-bottom: 4px solid #151412">SET LIST</div>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+            <div class="mo" style="display: flex; align-items: baseline; gap: 10px; padding: 8px 0 6px; border-bottom: 1px solid rgba(21,20,18,.28); animation-name: m-row; animation-delay: {{r.delay}}">
+              <span style="flex: none; width: 32px; font-family: {{fMono}}; font-size: 12px; color: #5a554c">{{r.no}}</span>
+              <span style="font-family: {{fDisplay}}; font-size: 22px; font-weight: 600; line-height: 1.05">{{r.song}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <p style="font-size: 13px; line-height: 1.7; color: #a8a297"><span style="color: #f1ede2; font-weight: 700">打开歌单</span>时：纸落下并摆正 240ms，两条胶带各 120ms 贴上，曲目逐行出现，每行间隔 60ms，只做前 12 行。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">04 / 滑线</h2>
+      <div style="height: 300px; display: flex; align-items: center; justify-content: center; background: #1c1a18; overflow: hidden">
+        <div style="position: relative; display: flex; gap: 12px; padding-bottom: 10px; font-size: 14px; font-weight: 700; text-align: center">
+          <span style="width: 64px">Live 歌单</span>
+          <span style="width: 64px; color: #a8a297">专辑</span>
+          <span style="width: 64px; color: #a8a297">歌曲</span>
+          <span style="width: 64px; color: #a8a297">巡演</span>
+          <span class="mo" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 64px; height: 3px; background: {{accent}}; animation-name: m-nav; animation-timing-function: cubic-bezier(.3,.9,.3,1)"></span>
+        </div>
+      </div>
+      <p style="font-size: 13px; line-height: 1.7; color: #a8a297"><span style="color: #f1ede2; font-weight: 700">切换标签、年份、语言</span>时：应援色下划线平移到新位置，200ms，轻微减速。文字颜色同步切换，不做淡入淡出。</p>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-top: 18px; border-top: 2px solid #f1ede2; font-size: 13px; line-height: 1.7; color: #a8a297">
+    <p><span style="color: #f1ede2; font-weight: 700">只模拟纸的动作。</span>撕、盖、贴、滑。不做视差、模糊过渡、弹性缩放的卡片和滚动渐显。</p>
+    <p><span style="color: #f1ede2; font-weight: 700">短。</span>单个动作不超过 320ms；一次交互最多串两个动作。</p>
+    <p><span style="color: #f1ede2; font-weight: 700">唯一的循环动画</span>是吉祥物抛硬币，3.6 秒一次，沿用现在的实现。</p>
+    <p><span style="color: #f1ede2; font-weight: 700">可以关。</span>页脚"暂停动效"和系统的减少动态设置生效时，所有元素直接显示终态。</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#EA8142","options":["#EA8142","#FF4F7B","#35D0E6","#D8F23C"]},"paper":{"editor":"enum","default":"米色票纸","options":["米色票纸","白纸"]},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { paused: false }; }
+  renderVals() {
+    const paused = this.state.paused;
+    return {
+      accent: this.props.accent ?? '#EA8142',
+      paper: (this.props.paper ?? '米色票纸') === '白纸' ? '#f7f6f2' : '#f1ede2',
+      fDisplay: "'Barlow Condensed', 'Noto Sans SC', sans-serif",
+      fTitle: "'Barlow Condensed', 'M PLUS 1', 'Noto Sans SC', sans-serif",
+      fBody: "'Noto Sans SC', sans-serif",
+      fMono: "'IBM Plex Mono', 'Noto Sans SC', monospace",
+      playState: paused ? 'paused' : 'running',
+      toggleLabel: paused ? '继续播放' : '暂停动效',
+      toggle: () => this.setState({ paused: !paused }),
+      rows: ['black bullet', 'Red Liberation', 'Gravitation'].map((song, i) => ({ no: 'M0' + (i + 1), song, delay: (i * 0.09) + 's' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

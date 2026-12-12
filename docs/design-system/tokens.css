@@ -1,0 +1,88 @@
+/*
+ * fripSi.de 物料风设计 tokens（规范值）。
+ *
+ * 这是设计系统的取值来源，还没有被应用引用。迁移基础层时把它移到
+ * apps/web/src/styles/ 并从全局样式引入，之后本文件只保留指向那份文件的说明。
+ * 修改取值时同步更新 docs/design-system/README.md 中的表格。
+ */
+:root {
+  color-scheme: dark;
+
+  /* 颜色：舞台（暗底） */
+  --stage: #121110;          /* 舞台黑：页面底色 */
+  --stage-raised: #1c1a18;   /* 台面：浮层、菜单、手机菜单底 */
+  --stage-line: #5c564e;     /* 线：分隔线、装饰线（与舞台黑 2.6:1，不能单独充当控件边界） */
+  --stage-text: #f1ede2;     /* 暗底正文，与票纸同色 */
+  --stage-muted: #a8a297;    /* 灰字：暗底次要文字，也用作输入框下划线 */
+
+  /* 颜色：纸（亮底） */
+  --paper: #f1ede2;          /* 票纸：票根、日历活动条、纸上的内容 */
+  --paper-white: #fbfaf6;    /* 歌单白：只给 SET LIST 和贴纸模切边 */
+  --paper-sticker: #cfc8b8;  /* 贴纸灰：MEDIA 类型贴纸 */
+  --ink: #151412;            /* 墨：纸上的文字 */
+  --ink-muted: #5a554c;      /* 铅笔灰：纸上的次要文字（不放在贴纸灰上） */
+  --ink-rule: rgba(21, 20, 18, .28); /* 纸上的细分隔线 */
+
+  /* 颜色：应援色与状态 */
+  --cheer: #ea8142;          /* 应援色：胶带、单独公演副券、首演章、当前位置 */
+  --cheer-ink: #151412;      /* 应援色块上的文字 */
+  --state-postponed: #8a5a00; /* 延期章（纸上） */
+  --state-cancelled: #b3202f; /* 取消章（纸上） */
+
+  /* 字体家族：按角色，不按语言 */
+  --font-display: "Barlow Condensed", var(--font-cjk-display), sans-serif;
+  --font-title: "Barlow Condensed", "M PLUS 1", var(--font-cjk-body), sans-serif;
+  --font-body: var(--font-cjk-body), sans-serif;
+  --font-mono: "IBM Plex Mono", var(--font-cjk-body), monospace;
+
+  /* 各语言的 CJK 家族，由 <html lang> 切换 */
+  --font-cjk-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei";
+  --font-cjk-display: "Noto Sans SC";
+
+  /* 字号 */
+  --text-display: 136px;     /* 页面大标题，如 LIVE；手机上见 README */
+  --text-number: 52px;       /* 日期、曲数、场次 */
+  --text-song: 32px;         /* 歌单里的曲名 */
+  --text-title: 21px;        /* 公演名、场馆 */
+  --text-body: 15px;
+  --text-meta: 13px;         /* 编号、元数据 */
+  --text-micro: 12px;
+
+  /* 形状 */
+  --radius-none: 0;
+  --radius-paper: 2px;       /* 唯一的非零圆角（圆形徽章、圆点、打孔除外） */
+  --rule-heavy: 2px;         /* 页眉、分区顶线 */
+  --rule-tab: 3px;           /* 页签与导航的选中下划线 */
+  --rule-setlist: 4px;       /* SET LIST 标题下的粗线 */
+  --shadow-sheet: 0 20px 44px rgba(0, 0, 0, .55); /* 只给贴在台上的歌单 */
+  --shadow-hard: 8px 8px 0 #000;                  /* 大尺寸徽章 */
+  --shadow-sticker: 1px 2px 0 rgba(0, 0, 0, .35); /* 贴纸 */
+
+  /* 布局 */
+  --page-max: 1240px;
+  --page-gutter: 32px;
+  --header-height: 80px;
+
+  /* 动效 */
+  --motion-hover: 120ms;
+  --motion-press: 160ms;
+  --motion-slide: 200ms;
+  --motion-sheet: 240ms;
+  --motion-max: 320ms;
+  --ease-paper: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root:lang(zh-TW) {
+  --font-cjk-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
+  --font-cjk-display: "Noto Sans TC";
+}
+
+:root:lang(ja) {
+  --font-cjk-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic";
+  --font-cjk-display: "M PLUS 1";
+}
+
+:root:lang(en) {
+  --font-cjk-body: "Barlow";
+  --font-cjk-display: "Barlow Condensed";
+}

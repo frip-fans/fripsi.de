@@ -7,17 +7,17 @@ const { locale } = Astro.props;
 
 <div class="quiz-invite" data-quiz-invite>
   <svg class="quiz-invite-art" viewBox="0 0 240 112" role="presentation" aria-hidden="true" focusable="false">
-    <ellipse cx="118" cy="103" rx="58" ry="5" fill="#70cfff" opacity=".12" />
-    <circle cx="116" cy="54" r="45" fill="#73cfff" opacity=".07" />
+    <ellipse cx="118" cy="103" rx="58" ry="5" fill="#000000" opacity=".35" />
+    <circle cx="116" cy="54" r="45" fill="#ea8142" opacity=".08" />
     <QuizChibi />
     <g class="quiz-coin">
       <circle cx="161" cy="40" r="9" fill="#ffda79" stroke="#d49a41" stroke-width="2" />
       <circle cx="161" cy="40" r="5.5" fill="none" stroke="#fff4c2" stroke-width="1.5" />
       <path d="M162 35l-4 5h5l-3 5" fill="none" stroke="#b87b30" stroke-width="1.5" />
     </g>
-    <g class="quiz-sparks" fill="none" stroke="#91ddff" stroke-width="2.5">
+    <g class="quiz-sparks" fill="none" stroke="#ea8142" stroke-width="2.5">
       <path d="M177 29l7-6-2 9 8-3M177 56l9 3-5 4 8 4M64 44l-7 6 4 4-8 5" />
-      <path d="M66 22v8m-4-4h8M195 47v6m-3-3h6" stroke="#ffe0a2" stroke-width="2" />
+      <path d="M66 22v8m-4-4h8M195 47v6m-3-3h6" stroke="#f1ede2" stroke-width="2" />
     </g>
   </svg>
   <button class="quiz-peek-restore" type="button" data-quiz-restore aria-label={t(locale, "quiz.restore")} hidden></button>

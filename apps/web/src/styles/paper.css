@@ -91,6 +91,9 @@
   font-size: .9375rem;
   font-weight: 700;
   line-height: 1.25;
+  /* A double frame, like the edge of a rubber stamp. */
+  outline: 1.5px solid currentColor;
+  outline-offset: 2px;
   --stamp-rotate: 2deg;
   transform: rotate(var(--stamp-rotate));
 }
@@ -129,7 +132,9 @@
 
 /* Set-list sheet with two strips of tape on its top corners. */
 .setlist-sheet { position: relative; padding: 2.75rem 2.25rem 1.5rem; color: var(--ink); background: var(--paper-white); box-shadow: var(--shadow-sheet); }
-.setlist-sheet::before, .setlist-sheet::after { content: ""; position: absolute; top: -.625rem; width: 6rem; height: 1.75rem; background: var(--cheer); }
+/* Tape: opaque, torn ends. */
+.setlist-sheet::before, .setlist-sheet::after { content: ""; position: absolute; top: -.625rem; width: 6rem; height: 1.75rem; background: var(--cheer); clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 16% 8%, 84% 6%, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 84% 92%, 16% 94%, 12% 100%, 8% 90%, 4% 100%, 0 92%); }
+.tape-ends { clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 16% 8%, 84% 6%, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 84% 92%, 16% 94%, 12% 100%, 8% 90%, 4% 100%, 0 92%); }
 .setlist-sheet::before { left: -1.25rem; transform: rotate(-9deg); }
 .setlist-sheet::after { right: -1.25rem; transform: rotate(7deg); }
 .setlist-sheet-title { margin: 0; padding-bottom: .875rem; border-bottom: var(--rule-setlist) solid var(--ink); font-family: var(--font-display); font-size: clamp(3.5rem, 9vw, 5.75rem); font-weight: 700; line-height: .82; letter-spacing: .01em; }

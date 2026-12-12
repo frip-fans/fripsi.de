@@ -137,7 +137,7 @@ const dateBadge = (event: UpcomingEvent) => {
             <a class:list={["ticket home-ticket", { "is-solo": next.category === "LIVE" }]} href={eventDetailHref(next.slug, Astro.url, locale)} aria-label={t(locale, "common.view", { title: next.title })}>
               <span class="ticket-date">
                 <span class="ticket-day">{dateBadge(next)}</span>
-                <span class="ticket-meta">{next.start_date.slice(0, 4)}{nextDate && ` ${nextDate.weekday}`}</span>
+                <span class="ticket-meta">{next.start_date.slice(0, 4)}{nextDate && ` ${nextDate.weekday}`}<br /><span aria-hidden="true">FS-{next.start_date.replaceAll("-", "")}</span></span>
               </span>
               <span class="ticket-perf" aria-hidden="true"></span>
               <span class="ticket-main">
@@ -384,7 +384,7 @@ const dateBadge = (event: UpcomingEvent) => {
   .home-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem); gap: 3rem; align-items: start; }
   .home-aside { display: grid; gap: 2rem; min-width: 0; padding-top: .5rem; }
   .home-aside :global(.spotlight) { transform: rotate(1.2deg); }
-  .home-aside :global(.spotlight-stat strong) { font-size: min(1.875rem, 11.5cqi); }
+  .home-aside :global(.spotlight-stat strong) { font-size: min(1.875rem, 14cqi); }
   .home-aside :global(:is(.spotlight-chart-figure, .spotlight-footnote, .spotlight-cover, .spotlight-meta)) { display: none; }
   .home-aside .today-card { transform: rotate(-1deg); }
 

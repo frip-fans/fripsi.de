@@ -165,7 +165,10 @@ const locale = getLocale(Astro.request);
   .gate-language { position: absolute; top: 1rem; right: 1rem; }
 
   .gate-mark { width: 4.5rem; height: 4.5rem; margin: 0 0 1.5rem; padding: 3px; border-radius: 50%; background: var(--paper-white); box-shadow: var(--shadow-hard); transform: rotate(-6deg); }
+  .gate-mark { position: relative; }
   .gate-mark img { display: block; width: 100%; height: 100%; }
+  /* The badge's one highlight. */
+  .gate-mark::after { content: ""; position: absolute; top: 14%; left: 18%; width: 22%; height: 12%; border-radius: 50%; background: rgba(255, 255, 255, .55); transform: rotate(-35deg); }
 
   h2 {
     margin-bottom: 1.25rem;

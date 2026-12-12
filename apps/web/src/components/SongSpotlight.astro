@@ -236,7 +236,7 @@ const barLabel = (year: { year: string; total: number; sung: number }) => year.t
   }
   /* Stage-merch: today's song is a printed card taped to the stage, with big condensed numbers. */
   .spotlight { position: relative; margin-top: .875rem; padding: 2.25rem 1.75rem 1.5rem; }
-  .spotlight::before { content: ""; position: absolute; left: 50%; top: -.875rem; width: 6.5rem; height: 1.75rem; margin-left: -3.25rem; background: var(--cheer); transform: rotate(-2deg); }
+  .spotlight::before { content: ""; position: absolute; left: 50%; top: -.875rem; width: 6.5rem; height: 1.75rem; margin-left: -3.25rem; background: var(--cheer); transform: rotate(-2deg); clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 16% 8%, 84% 6%, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 84% 92%, 16% 94%, 12% 100%, 8% 90%, 4% 100%, 0 92%); }
   .spotlight-label { font: 400 .75rem/1 var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--ink-muted); }
   .spotlight-song { padding-bottom: .5rem; border-bottom: var(--rule-setlist) solid var(--ink); font-family: var(--font-title); font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: .95; letter-spacing: 0; }
   .spotlight-stat { padding: .5rem 0 0; background: transparent; border: 0; border-top: 1px solid var(--ink-rule); border-radius: 0; }

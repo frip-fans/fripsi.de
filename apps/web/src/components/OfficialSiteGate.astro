@@ -142,13 +142,13 @@ const locale = getLocale(Astro.request);
     color: var(--text);
     background:
       radial-gradient(circle at 50% 25%, rgba(var(--accent-rgb), .18), transparent 32rem),
-      rgba(5, 12, 21, .94);
+      rgba(12, 11, 10, .94);
     border: 0;
   }
 
   .site-gate[open] { display: grid; }
   .site-gate:not([open]) { display: none; }
-  .site-gate::backdrop { background: rgba(5, 12, 21, .96); }
+  .site-gate::backdrop { background: rgba(12, 11, 10, .96); }
 
   .gate-card {
     position: relative;
@@ -156,9 +156,9 @@ const locale = getLocale(Astro.request);
     padding: clamp(1.75rem, 5vw, 3rem);
     overflow: hidden;
     text-align: center;
-    background: linear-gradient(145deg, rgba(16, 31, 49, .98), rgba(8, 18, 31, .98));
+    background: linear-gradient(145deg, rgba(32, 30, 27, .98), rgba(19, 17, 15, .98));
     border: 1px solid rgba(var(--accent-rgb), .35);
-    border-radius: clamp(18px, 4vw, 28px);
+    border-radius: 2px 4vw, 28px);
     box-shadow: 0 28px 90px rgba(0, 0, 0, .48), 0 0 60px rgba(var(--accent-rgb), .08);
   }
 

@@ -11,6 +11,13 @@
   },
   "dependencies": {
     "@astrojs/node": "11.1.11",
+    "@fontsource-variable/m-plus-1": "5.3.2",
+    "@fontsource-variable/noto-sans-jp": "5.3.2",
+    "@fontsource-variable/noto-sans-sc": "5.3.2",
+    "@fontsource-variable/noto-sans-tc": "5.3.2",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
     "@frip-fan/core": "*",
     "@frip-fan/mcp": "*",
     "@frip-fan/node-runtime": "*",

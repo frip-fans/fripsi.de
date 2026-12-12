@@ -49,15 +49,15 @@ const pageTokens: PageToken[] = totalPages <= 7
 )}
 
 <style>
-  .pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: .75rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(5,13,23,.66); backdrop-filter: blur(18px); }
+  .pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: .75rem; border: 1px solid var(--line); border-radius: 2px; background: rgba(13, 12, 11, .66); }
   .pagination p { margin: 0 0 0 .35rem; color: var(--muted); font-size: .72rem; white-space: nowrap; }
   .pagination-pages { display: flex; align-items: center; gap: .3rem; }
   .pagination a { text-decoration: none; }
-  .pagination-step, .pagination-number { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; border-radius: 9px; color: var(--muted); font-size: .75rem; font-weight: 650; }
+  .pagination-step, .pagination-number { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; border-radius: 2px; color: var(--muted); font-size: .75rem; font-weight: 650; }
   .pagination-step { gap: .32rem; padding: 0 .7rem; }
   .pagination-number { min-width: 2.25rem; padding: 0 .35rem; }
   .pagination-step:not(.disabled):hover, .pagination-number:hover { color: var(--text); background: rgba(255,255,255,.055); }
-  .pagination-number.active { color: #08111d; background: var(--accent); }
+  .pagination-number.active { color: var(--stage); background: var(--accent); }
   .pagination-step.disabled { opacity: .35; }
   .pagination-ellipsis { min-width: 1.4rem; color: var(--muted); text-align: center; }
   @media (max-width: 720px) {

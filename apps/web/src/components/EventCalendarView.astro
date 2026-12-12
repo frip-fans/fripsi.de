@@ -129,27 +129,27 @@ const gridProps = { month, monthLabel, today, locale, days, offset, byDay };
   .month-picker, .category-picker { position: relative; }
   summary { cursor: pointer; list-style: none; touch-action: manipulation; }
   summary::-webkit-details-marker { display: none; }
-  .month-picker summary { display: flex; align-items: center; justify-content: center; gap: .55rem; min-width: 10.5rem; min-height: 44px; padding: 0 .8rem; color: var(--text); background: rgba(7,16,28,.82); border: 1px solid var(--line); border-radius: 10px; font-size: .9375rem; font-weight: 650; }
+  .month-picker summary { display: flex; align-items: center; justify-content: center; gap: .55rem; min-width: 10.5rem; min-height: 44px; padding: 0 .8rem; color: var(--text); background: rgba(17, 15, 14, .82); border: 1px solid var(--line); border-radius: 2px; font-size: .9375rem; font-weight: 650; }
   .month-picker summary:hover, .month-step:hover, .this-month:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .08); }
-  .month-picker-panel, .category-panel { position: absolute; z-index: 20; top: calc(100% + .5rem); left: 0; width: 19rem; max-width: calc(100vw - 3.5rem); padding: 1rem; background: #0b1728; border: 1px solid rgba(var(--accent-rgb), .3); border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+  .month-picker-panel, .category-panel { position: absolute; z-index: 20; top: calc(100% + .5rem); left: 0; width: 19rem; max-width: calc(100vw - 3.5rem); padding: 1rem; background: #181614; border: 1px solid rgba(var(--accent-rgb), .3); border-radius: 2px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
   .year-select-wrap { display: grid; gap: .5rem; }
-  .year-select-wrap select { min-height: 44px; color: var(--text); background: #07101c; font-weight: 750; }
+  .year-select-wrap select { min-height: 44px; color: var(--text); background: var(--stage); font-weight: 750; }
   .month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-top: .75rem; }
-  .month-option { display: grid; min-height: 44px; place-items: center; color: var(--muted); border: 1px solid transparent; border-radius: 9px; text-decoration: none; font-size: .8125rem; touch-action: manipulation; }
+  .month-option { display: grid; min-height: 44px; place-items: center; color: var(--muted); border: 1px solid transparent; border-radius: 2px; text-decoration: none; font-size: .8125rem; touch-action: manipulation; }
   .month-option:hover { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.045); }
   .month-option.current { text-decoration: underline; text-underline-offset: .3em; }
-  .month-option.active { color: #07101c; background: var(--accent); font-weight: 800; }
-  .month-step, .this-month { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--text); touch-action: manipulation; }
+  .month-option.active { color: var(--stage); background: var(--accent); font-weight: 800; }
+  .month-step, .this-month { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 2px; text-decoration: none; color: var(--text); touch-action: manipulation; }
   .month-step { color: var(--accent); }
   .this-month { padding: 0 .75rem; margin-left: auto; font-size: .8125rem; white-space: nowrap; }
   .filters { display: flex; flex-wrap: wrap; gap: .25rem; margin: .75rem 0; }
-  .filters a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem .75rem; color: var(--muted); border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: .8125rem; }
+  .filters a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem .75rem; color: var(--muted); border: 1px solid transparent; border-radius: 2px; text-decoration: none; font-size: .8125rem; }
   .filters a:hover { color: var(--text); background: rgba(255,255,255,.06); }
   .filters a.active { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); background: rgba(var(--accent-rgb), .1); }
   .mobile-controls, .mobile-overview, .mobile-timeline { display: none; }
   @media (max-width: 800px) {
     .desktop-calendar { display: none; }
-    .calendar-surface { padding: .75rem; background: rgba(7,16,28,.92); border: 1px solid var(--line); border-radius: var(--radius); }
+    .calendar-surface { padding: .75rem; background: rgba(17, 15, 14, .92); border: 1px solid var(--line); border-radius: var(--radius); }
     .page-actions { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: .375rem; }
     .month-picker { min-width: 0; }
     .month-picker summary { min-width: 0; padding: 0 .4rem; background: transparent; }
@@ -176,12 +176,12 @@ const gridProps = { month, monthLabel, today, locale, days, offset, byDay };
     .day-heading { display: flex; align-items: baseline; gap: .65rem; margin: 0 .15rem .75rem; font-size: 1rem; scroll-margin-top: 1rem; }
     .day-heading > span { color: var(--accent); font-size: .75rem; }
     .day-heading:target { color: var(--accent); }
-    .day-heading:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-    .month-empty { display: grid; justify-items: start; gap: .75rem; padding: 1.25rem 1rem; background: rgba(7,16,28,.9); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
+    .day-heading:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .month-empty { display: grid; justify-items: start; gap: .75rem; padding: 1.25rem 1rem; background: rgba(17, 15, 14, .9); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
     .month-empty p { margin: 0; font-size: .875rem; line-height: 1.6; }
     .month-empty a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
     .month-empty a:hover { color: var(--text); }
-    .next-month { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; color: var(--text); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-size: .875rem; }
+    .next-month { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; color: var(--text); border: 1px solid var(--line); border-radius: 2px; text-decoration: none; font-size: .875rem; }
     .next-month:hover { color: var(--accent); background: rgba(var(--accent-rgb), .08); }
   }
 </style>

@@ -110,14 +110,14 @@ const performedLabel = t(locale, "music.performedRate", { performed: performedTr
   .release-rate { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.1rem; }
   .release-rate-ring { width: 56px; height: 56px; flex: 0 0 auto; }
   .release-rate-track, .release-rate-fill { fill: none; stroke-width: 6; }
-  .release-rate-track { stroke: rgba(159, 180, 211, .18); }
+  .release-rate-track { stroke: rgba(185, 177, 166, .18); }
   .release-rate-fill { stroke: var(--accent); stroke-linecap: round; }
   .release-rate p { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: .2rem; margin: 0; font-variant-numeric: tabular-nums; }
   .release-rate strong { font-size: 1.5rem; line-height: 1; }
   .release-rate span { color: var(--muted); font-weight: 650; }
   .release-rate small { grid-column: 1 / -1; color: var(--muted); font-size: .8125rem; }
-  .release-tracks { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: rgba(15, 17, 23, .72); overflow: hidden; }
-  .release-tracks > li + .release-track-row, .release-tracks > li + .release-disc { border-top: 1px solid rgba(159, 180, 211, .1); }
+  .release-tracks { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 2px; background: rgba(18, 17, 15, .72); overflow: hidden; }
+  .release-tracks > li + .release-track-row, .release-tracks > li + .release-disc { border-top: 1px solid rgba(185, 177, 166, .1); }
   .release-disc { padding: .9rem 1rem .5rem; color: var(--muted); font: 700 .75rem/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
   .release-track { display: grid; grid-template-columns: var(--track-number-width) minmax(0, 1fr) minmax(4rem, 9rem) 4.5rem; align-items: center; gap: .9rem; min-height: 52px; padding: .55rem var(--track-inset); color: inherit; text-decoration: none; }
   .release-track-row { position: relative; --track-inset: 1rem; --track-number-width: 2.25rem; }
@@ -130,7 +130,7 @@ const performedLabel = t(locale, "music.performedRate", { performed: performedTr
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: 2px;
     color: var(--accent);
   }
   .has-preview .release-track-number { opacity: 0; }
@@ -148,8 +148,8 @@ const performedLabel = t(locale, "music.performedRate", { performed: performedTr
   .release-track-title { display: flex; align-items: baseline; gap: .55rem; min-width: 0; }
   .release-track-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .release-track-title small { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--muted); font-size: .75rem; text-overflow: ellipsis; white-space: nowrap; }
-  .release-track-bar { height: 6px; border-radius: 999px; background: rgba(159, 180, 211, .12); overflow: hidden; }
-  .release-track-bar span { display: block; width: var(--share); height: 100%; border-radius: inherit; background: rgba(159, 180, 211, .55); }
+  .release-track-bar { height: 6px; border-radius: 2px; background: rgba(185, 177, 166, .12); overflow: hidden; }
+  .release-track-bar span { display: block; width: var(--share); height: 100%; border-radius: inherit; background: rgba(185, 177, 166, .55); }
   .release-track-shows { color: var(--text); font-size: .8125rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
   .release-track-status { grid-column: 3 / -1; color: var(--muted); font-size: .8125rem; text-align: right; opacity: .75; }
   .release-track.is-silent .release-track-title strong { color: var(--muted); font-weight: 600; }

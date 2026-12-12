@@ -310,7 +310,7 @@ const versionLabel = (version: MusicEditorOptions["versions"][number]) => {
   .editor-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
   .editor-heading h2, .editor-heading p { margin-bottom: .35rem; }
   .editor-rows { display: grid; gap: .7rem; }
-  .editor-row { display: grid; grid-template-columns: 50px 70px 80px minmax(240px, 1.4fr) minmax(180px, 1fr) minmax(150px, .8fr) auto; gap: .55rem; align-items: end; padding: .8rem; border: 1px solid var(--line); border-radius: 13px; background: rgba(4,11,20,.52); }
+  .editor-row { display: grid; grid-template-columns: 50px 70px 80px minmax(240px, 1.4fr) minmax(180px, 1fr) minmax(150px, .8fr) auto; gap: .55rem; align-items: end; padding: .8rem; border: 1px solid var(--line); border-radius: 2px; background: rgba(11, 10, 9, .52); }
   .row-index { align-self: center; color: var(--accent); font: 700 .72rem/1 ui-monospace, monospace; text-align: center; }
   .row-actions { display: flex; gap: .25rem; padding-bottom: .05rem; }
   .icon-button { width: 2.25rem; min-height: 2.25rem; padding: 0; }
@@ -318,15 +318,15 @@ const versionLabel = (version: MusicEditorOptions["versions"][number]) => {
   .form-actions { border-top: 1px solid var(--line); padding-top: 1.25rem; }
   .streaming-album { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
   .streaming-album label { flex: 1 1 320px; }
-  .apple-search { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 13px; background: rgba(4,11,20,.52); }
+  .apple-search { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 2px; background: rgba(11, 10, 9, .52); }
   .apple-search-bar { display: flex; gap: .5rem; }
   .apple-search-bar input { flex: 1; }
   .apple-search-status { margin: .75rem 0 .5rem; min-height: 1.2em; }
   .apple-results { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
   /* Result rows are created by script and carry no scoped-style attribute. */
-  .apple-results :global(.apple-result) { display: flex; align-items: center; justify-content: flex-start; gap: .8rem; width: 100%; min-height: 0; padding: .5rem; text-align: left; color: var(--text); font-weight: 400; border: 1px solid var(--line); border-radius: 10px; background: transparent; box-shadow: none; }
+  .apple-results :global(.apple-result) { display: flex; align-items: center; justify-content: flex-start; gap: .8rem; width: 100%; min-height: 0; padding: .5rem; text-align: left; color: var(--text); font-weight: 400; border: 1px solid var(--line); border-radius: 2px; background: transparent; box-shadow: none; }
   .apple-results :global(.apple-result:hover), .apple-results :global(.apple-result:focus-visible) { border-color: rgba(var(--accent-rgb), .55); background: rgba(var(--accent-rgb), .08); }
-  .apple-results :global(.apple-result img) { flex: none; border-radius: 6px; }
+  .apple-results :global(.apple-result img) { flex: none; border-radius: 2px; }
   .apple-results :global(.apple-result span) { display: grid; gap: .2rem; min-width: 0; }
   .apple-results :global(.apple-result strong) { font-weight: 650; }
   .apple-results :global(.apple-result small) { color: var(--muted); font-size: .8rem; }

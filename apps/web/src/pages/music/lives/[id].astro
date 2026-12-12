@@ -196,13 +196,13 @@ let previousSection = "";
   .setlist-order { margin-top: 2rem; }
   .music-page > :global(.spoiler-guard) { margin-top: 2rem; }
   :global(.spoiler-guard) .setlist-order { margin-top: 0; }
-  .setlist-entry-main :global(.setlist-badge) { justify-self: start; padding: .2rem .5rem; border: 1px solid; border-radius: 999px; font-size: .75rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .setlist-entry-main :global(.setlist-badge.is-debut) { color: #08111d; background: var(--accent); border-color: var(--accent); }
+  .setlist-entry-main :global(.setlist-badge) { justify-self: start; padding: .2rem .5rem; border: 1px solid; border-radius: 2px; font-size: .75rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .setlist-entry-main :global(.setlist-badge.is-debut) { color: var(--stage); background: var(--accent); border-color: var(--accent); }
   .setlist-entry-main :global(.setlist-badge.is-return) { color: var(--accent); border-color: rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .1); }
   .setlist-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 2.5rem; }
-  .setlist-pager-link { display: grid; align-content: start; gap: .3rem; min-width: 0; padding: .9rem 1rem; color: inherit; border: 1px solid var(--line); border-radius: 14px; background: var(--music-panel); text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .setlist-pager-link { display: grid; align-content: start; gap: .3rem; min-width: 0; padding: .9rem 1rem; color: inherit; border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); text-decoration: none; transition: border-color .15s, background-color .15s; }
   .setlist-pager-link.is-next { text-align: right; }
-  .setlist-pager-link:hover { border-color: rgba(var(--accent-rgb), .38); background: rgba(14, 29, 49, .88); }
+  .setlist-pager-link:hover { border-color: rgba(var(--accent-rgb), .38); background: rgba(30, 28, 26, .88); }
   .setlist-pager-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .setlist-pager-dir { display: inline-flex; align-items: center; gap: .25rem; color: var(--muted); font-size: .75rem; font-weight: 650; }
   .setlist-pager-link.is-next .setlist-pager-dir { justify-content: flex-end; }

@@ -127,10 +127,10 @@ const staleCount = rows.filter((row) => row.stale).length;
 
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-  .filters a { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--muted); font-size: .82rem; }
-  .filters a span { min-width: 1.4rem; padding: .05rem .4rem; border-radius: 999px; background: rgba(255,255,255,.07); font: 700 .7rem/1.4 ui-monospace, monospace; text-align: center; }
+  .filters a { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 2px; text-decoration: none; color: var(--muted); font-size: .82rem; }
+  .filters a span { min-width: 1.4rem; padding: .05rem .4rem; border-radius: 2px; background: rgba(255,255,255,.07); font: 700 .7rem/1.4 ui-monospace, monospace; text-align: center; }
   .filters a.active { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
-  .filters a.active span { color: #07101c; background: var(--accent); }
+  .filters a.active span { color: var(--stage); background: var(--accent); }
   .batch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .6rem; padding: .7rem 1rem; }
   .batch-bar .check { display: inline-flex; align-items: center; gap: .55rem; margin-right: auto; color: var(--muted); font-size: .85rem; }
   .batch-bar button.small { min-height: 2.25rem; padding: .4rem .8rem; font-size: .8rem; }
@@ -141,7 +141,7 @@ const staleCount = rows.filter((row) => row.stale).length;
   td.reason { max-width: 32rem; color: var(--muted); font-size: .86rem; }
   .meta { white-space: nowrap; font-size: .82rem; }
   .flags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-  .flag { padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .68rem; }
+  .flag { padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); font-size: .68rem; }
   .flag.warn { color: #ffd39a; border-color: rgba(255, 190, 110, .45); background: rgba(255, 170, 70, .08); }
   .tag.status-proposed { color: var(--accent); border-color: rgba(var(--accent-rgb), .45); }
   .tag.status-published { color: #9ee6bd; border-color: rgba(120, 220, 160, .4); }

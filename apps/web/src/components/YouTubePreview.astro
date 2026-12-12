@@ -41,7 +41,7 @@ const { locale } = Astro.props;
     max-width: min(640px, calc(100vw - max(.75rem, env(safe-area-inset-left)) - max(.75rem, env(safe-area-inset-right))), max(240px, calc((100svh - 72px) * 16 / 9)));
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 2px;
     background: var(--panel-solid);
     box-shadow: 0 8px 32px #0009;
   }
@@ -52,7 +52,7 @@ const { locale } = Astro.props;
     bottom: auto;
     z-index: auto;
     border: 0;
-    border-radius: 13px;
+    border-radius: 2px;
     box-shadow: none;
   }
   .youtube-preview[data-resizing] { z-index: 25; }
@@ -88,7 +88,7 @@ const { locale } = Astro.props;
     height: 28px;
     border: solid var(--accent);
     border-width: 3px 0 0 3px;
-    border-radius: 13px 0 0 0;
+    border-radius: 2px 0 0 0;
     opacity: 0;
   }
   .youtube-preview-size:is(:hover, :active, :focus-visible)::before { opacity: 1; }

@@ -557,18 +557,18 @@ const entries = setlist?.entries ?? [];
   .publish-check input { width: auto; }
   .editor-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
   .editor-heading h2 { display: flex; align-items: center; gap: .6rem; margin-bottom: .35rem; }
-  .editor-heading .count { padding: .1rem .55rem; color: #07101c; background: var(--accent); border-radius: 999px; font: 800 .8rem/1.5 ui-monospace, monospace; }
+  .editor-heading .count { padding: .1rem .55rem; color: var(--stage); background: var(--accent); border-radius: 2px; font: 800 .8rem/1.5 ui-monospace, monospace; }
   .hint { margin: 0; font-size: .85rem; }
   .hint :global(.icon) { vertical-align: -.15em; }
   .editor-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
   .editor-tools button { min-height: 2.4rem; padding: .45rem .8rem; font-size: .82rem; }
   .view-toggle { display: inline-flex; }
   .view-toggle button { border-radius: 0; }
-  .view-toggle button:first-child { border-radius: 9px 0 0 9px; }
-  .view-toggle button:last-child { border-radius: 0 9px 9px 0; border-left: 0; }
+  .view-toggle button:first-child { border-radius: 2px 0 0 2px; }
+  .view-toggle button:last-child { border-radius: 0 2px 2px 0; border-left: 0; }
   .view-toggle button[aria-pressed="true"] { color: var(--accent); background: rgba(var(--accent-rgb), .12); border-color: rgba(var(--accent-rgb), .4); }
 
-  .paste-panel { display: grid; gap: .6rem; margin-bottom: 1rem; padding: 1rem; border: 1px dashed rgba(var(--accent-rgb), .4); border-radius: 12px; background: rgba(var(--accent-rgb), .04); }
+  .paste-panel { display: grid; gap: .6rem; margin-bottom: 1rem; padding: 1rem; border: 1px dashed rgba(var(--accent-rgb), .4); border-radius: 2px; background: rgba(var(--accent-rgb), .04); }
   .paste-panel label { display: grid; gap: .3rem; }
   .paste-panel label .muted { font-size: .82rem; }
   .paste-panel textarea { font: .88rem/1.55 ui-monospace, monospace; }
@@ -585,7 +585,7 @@ const entries = setlist?.entries ?? [];
   .editor-tail button { min-height: 2.4rem; }
   :global(body.setlist-dragging) { cursor: grabbing; user-select: none; }
 
-  .save-bar { position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 calc(-1 * var(--panel-pad)); padding: .85rem var(--panel-pad); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: rgba(7, 14, 25, .95); backdrop-filter: blur(10px); }
+  .save-bar { position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 calc(-1 * var(--panel-pad)); padding: .85rem var(--panel-pad); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: rgba(15, 14, 12, .95); }
   .save-state { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .85rem; }
   .save-state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.25); }
   .save-bar.dirty .save-state { color: #ffd39a; }
@@ -593,7 +593,7 @@ const entries = setlist?.entries ?? [];
   .section-summary { font-size: .8rem; }
   .save-actions { display: flex; gap: .5rem; margin-left: auto; }
 
-  .undo-toast { position: fixed; left: 50%; bottom: 5.5rem; z-index: 60; display: flex; align-items: center; gap: .9rem; max-width: calc(100vw - 2rem); padding: .6rem .7rem .6rem 1rem; transform: translateX(-50%); color: var(--text); background: #142033; border: 1px solid rgba(var(--accent-rgb), .35); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); font-size: .86rem; }
+  .undo-toast { position: fixed; left: 50%; bottom: 5.5rem; z-index: 60; display: flex; align-items: center; gap: .9rem; max-width: calc(100vw - 2rem); padding: .6rem .7rem .6rem 1rem; transform: translateX(-50%); color: var(--text); background: #211f1d; border: 1px solid rgba(var(--accent-rgb), .35); border-radius: 2px; box-shadow: 0 16px 40px rgba(0,0,0,.45); font-size: .86rem; }
   .undo-toast button { min-height: 2.2rem; padding: .35rem .75rem; font-size: .82rem; white-space: nowrap; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
   [hidden] { display: none !important; }

@@ -25,7 +25,7 @@
       const gray = rgb[0] * .213 + rgb[1] * .715 + rgb[2] * .072;
       const backdrop = rgb.map((v, k) => {
         const saturated = Math.min(255, Math.max(0, gray + 1.65 * (v - gray)));
-        return .42 * saturated + .58 * [7, 16, 28][k];
+        return .42 * saturated + .58 * [18, 17, 16][k];
       });
       brightestBackdrop = Math.max(brightestBackdrop, luminance(backdrop));
     }

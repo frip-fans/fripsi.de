@@ -331,7 +331,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
 
 <style>
   .tour-stop-state { margin-inline-start: auto; color: var(--muted); font-size: .78rem; }
-  .tour-page :global(.spoiler-cover) .tour-stop-list { gap: 0; border: 1px solid var(--line); overflow: hidden; border-radius: 12px; }
+  .tour-page :global(.spoiler-cover) .tour-stop-list { gap: 0; border: 1px solid var(--line); overflow: hidden; border-radius: 2px; }
   .tour-page :global(.spoiler-cover) .tour-stop { border-radius: 0; }
   .tour-stats dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.1rem; margin: 0; }
   .tour-stats dl div { display: inline-flex; align-items: baseline; gap: .38rem; }
@@ -341,7 +341,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .tour-views :global(.spoiler-tools), .tour-views > .view-actions {
     display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .75rem;
     margin: 0; padding: .25rem .65rem; border: 1px solid var(--line);
-    border-radius: 14px 14px 0 0; background: #101727;
+    border-radius: 2px 2px 0 0; background: #191715;
   }
   .view-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
   .tour-view-switch { display: inline-flex; }
@@ -359,10 +359,10 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .tour-view-switch button:hover, .legend-toggle:hover { color: var(--text); }
   .tour-view-switch button:focus-visible, .legend-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   [data-view="changes"] .legend-toggle, .tour-legend[hidden] { display: none; }
-  .tour-views .tour-legend { margin: 0; padding: .75rem 1rem; background: #111929; }
-  .tour-views .tour-matrix-scroll { border-top: 0; border-radius: 0 0 14px 14px; }
+  .tour-views .tour-legend { margin: 0; padding: .75rem 1rem; background: #1a1916; }
+  .tour-views .tour-matrix-scroll { border-top: 0; border-radius: 0 0 2px 2px; }
   .tour-views :global(.spoiler-tools .spoiler-bar) { margin-inline-start: auto; background: transparent; border: 0; padding: 0; }
-  .tour-views :global(.spoiler-tools .view-mark) { width: 21px; height: 21px; border-radius: 5px; }
+  .tour-views :global(.spoiler-tools .view-mark) { width: 21px; height: 21px; border-radius: 2px; }
   .tour-views :global(.spoiler-tools .spoiler-bar span) { gap: .45rem; font-size: .8rem; color: var(--muted); }
   .tour-views :global(.spoiler-tools .spoiler-bar button) { margin: 0; }
   @media (max-width: 620px) {
@@ -374,16 +374,16 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
 
   .tour-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .8rem; padding: 0; list-style: none; color: var(--muted); font-size: .78rem; }
   .tour-legend li { display: inline-flex; align-items: center; gap: .4rem; }
-  .tour-key { display: inline-grid; place-items: center; width: 1.6rem; height: 1.35rem; border-radius: 6px; font-size: .72rem; font-weight: 750; }
+  .tour-key { display: inline-grid; place-items: center; width: 1.6rem; height: 1.35rem; border-radius: 2px; font-size: .72rem; font-weight: 750; }
 
   /* Positioned so the visually hidden cell labels are clipped by the scroller instead of widening the page. */
-  .tour-matrix-scroll { position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 14px; background: var(--music-panel); }
+  .tour-matrix-scroll { position: relative; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); }
   .tour-matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tour-matrix-frame { position: relative; }
   .tour-scroll-rail { display: none; position: absolute; z-index: 4; top: 6.5rem; bottom: .75rem; width: 2.75rem; pointer-events: none; }
   .tour-scroll-rail.is-left { left: calc(min(17rem, 40%) + .35rem); }
   .tour-scroll-rail.is-right { right: .35rem; }
-  .tour-scroll-rail button { position: sticky; top: calc(50vh - 1.375rem); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: var(--text); border: 1px solid rgba(239, 248, 255, .35); border-radius: 50%; background: rgba(7, 16, 28, .82); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); backdrop-filter: blur(10px); font-size: 1.1rem; cursor: pointer; pointer-events: auto; transition: opacity .15s, border-color .15s, color .15s; }
+  .tour-scroll-rail button { position: sticky; top: calc(50vh - 1.375rem); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: var(--text); border: 1px solid rgba(255, 246, 230, .35); border-radius: 50%; background: rgba(17, 15, 14, .82); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font-size: 1.1rem; cursor: pointer; pointer-events: auto; transition: opacity .15s, border-color .15s, color .15s; }
   .tour-scroll-rail button:hover:not(:disabled) { color: var(--accent); border-color: rgba(var(--accent-rgb), .7); }
   /* At either end the button for that side goes away entirely instead of sitting greyed out over the cells. */
   .tour-scroll-rail button:disabled { opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
@@ -396,14 +396,14 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   /* Rotating (日替) songs: the whole row sits in a dashed frame. Other rows keep a
      transparent frame of the same width so every row lines up. */
   .tour-matrix tbody tr > * { border-block: 1.5px dashed transparent; background-clip: padding-box; }
-  .tour-matrix tbody tr > :first-child { border-left: 1.5px dashed transparent; border-radius: 9px 0 0 9px; }
-  .tour-matrix tbody tr > :last-child { border-right: 1.5px dashed transparent; border-radius: 0 9px 9px 0; }
+  .tour-matrix tbody tr > :first-child { border-left: 1.5px dashed transparent; border-radius: 2px 0 0 2px; }
+  .tour-matrix tbody tr > :last-child { border-right: 1.5px dashed transparent; border-radius: 0 2px 2px 0; }
   .tour-matrix tbody tr.is-rotating > * { border-color: rgba(var(--accent-rgb), .85); }
   .tour-song-meta { display: inline-flex; flex: none; align-items: center; gap: .4rem; }
-  .tour-badge { padding: 0 .4rem; border: 1px solid rgba(var(--accent-rgb), .6); border-radius: 999px; color: var(--accent); font-size: .66rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  .tour-badge { padding: 0 .4rem; border: 1px solid rgba(var(--accent-rgb), .6); border-radius: 2px; color: var(--accent); font-size: .66rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
   .tour-badge.is-once { color: #e8c88a; border-color: rgba(232, 200, 138, .6); }
   .tour-key.is-rotating { border: 1.5px dashed rgba(var(--accent-rgb), .85); }
-  .tour-song-col { position: sticky; left: 0; z-index: 1; width: 17rem; min-width: 11rem; max-width: 17rem; padding: .45rem .75rem; text-align: left; background: #0b1729; }
+  .tour-song-col { position: sticky; left: 0; z-index: 1; width: 17rem; min-width: 11rem; max-width: 17rem; padding: .45rem .75rem; text-align: left; background: #181714; }
   thead .tour-song-col { color: var(--muted); font-size: .75rem; font-weight: 650; vertical-align: bottom; }
   .tour-song-cell { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-weight: 600; }
   tbody .tour-song-col a { min-width: 0; overflow: hidden; color: var(--text); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
@@ -417,7 +417,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
     width: 44px;
     height: 44px;
     color: var(--accent);
-    border-radius: 8px;
+    border-radius: 2px;
   }
   .tour-freq-play:hover, .tour-freq-play:focus-visible { background: rgba(var(--accent-rgb), .15); }
   .tour-freq-play:focus-visible { outline-offset: -2px; }
@@ -437,44 +437,44 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   }
   /* Row hover tints the song name and empty cells only; heat cells keep their colour and brighten. */
   tbody tr:hover > td:not(.is-sung) { background-color: rgba(var(--accent-rgb), .08); }
-  tbody tr:hover .tour-song-col { background-color: #142a45; }
+  tbody tr:hover .tour-song-col { background-color: #2b2926; }
   tbody tr:hover > td.is-sung { filter: brightness(1.12); }
 
   .tour-show-col { min-width: 4.6rem; padding: 0; vertical-align: bottom; font-weight: 400; }
   .tour-show-col a { display: grid; justify-items: center; gap: .1rem; padding: .6rem .4rem .5rem; color: var(--muted); text-align: center; text-decoration: none; }
   .tour-show-col a:hover { color: var(--text); background: rgba(var(--accent-rgb), .06); }
   .tour-show-col a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .tour-show-number { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.45rem; padding: 0 .3rem; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .4); border-radius: 999px; font-size: .72rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .tour-show-number { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.45rem; padding: 0 .3rem; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .4); border-radius: 2px; font-size: .72rem; font-weight: 750; font-variant-numeric: tabular-nums; }
   .tour-show-stop { max-width: 6rem; color: var(--text); font-size: .75rem; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
   .tour-show-col time { font-size: .7rem; font-variant-numeric: tabular-nums; }
   .tour-show-label { font-size: .68rem; }
-  .tour-show-flag { padding: .05rem .35rem; border: 1px solid rgba(159, 180, 211, .25); border-radius: 999px; font-size: .64rem; }
+  .tour-show-flag { padding: .05rem .35rem; border: 1px solid rgba(185, 177, 166, .25); border-radius: 2px; font-size: .64rem; }
   .tour-show-col.is-upcoming .tour-show-flag { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
   .tour-show-col.is-upcoming a { opacity: .75; }
   .tour-show-col.is-partial .tour-show-flag { color: #e8c88a; border-color: rgba(232, 200, 138, .4); }
 
   .tour-matrix td { height: 2.1rem; padding: 0 .3rem; text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; }
-  .tour-matrix td.is-sung { color: rgba(8, 17, 29, .9); font-weight: 750; background-color: var(--heat); box-shadow: inset 2px 0 0 #0b1729, inset -2px 0 0 #0b1729; }
-  .tour-ramp i { width: 7rem; height: .6rem; border-radius: 999px; background: linear-gradient(90deg, rgb(247, 178, 103), rgb(234, 129, 66), rgb(214, 102, 130), rgb(139, 120, 242)); }
-  .tour-matrix td.is-encore { box-shadow: inset 2px 0 0 #0b1729, inset -2px 0 0 #0b1729, inset 0 0 0 4px var(--text); }
+  .tour-matrix td.is-sung { color: rgba(18, 16, 15, .9); font-weight: 750; background-color: var(--heat); box-shadow: inset 2px 0 0 #181714, inset -2px 0 0 #181714; }
+  .tour-ramp i { width: 7rem; height: .6rem; border-radius: 2px; background: linear-gradient(90deg, rgb(247, 178, 103), var(--accent), rgb(214, 102, 130), rgb(139, 120, 242)); }
+  .tour-matrix td.is-encore { box-shadow: inset 2px 0 0 #181714, inset -2px 0 0 #181714, inset 0 0 0 4px var(--text); }
   .tour-key.is-encore { color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
   .tour-encore { margin-right: .05rem; font-size: .66rem; }
-  .tour-matrix td.is-absent, .tour-key.is-absent { color: rgba(159, 180, 211, .45); }
+  .tour-matrix td.is-absent, .tour-key.is-absent { color: rgba(185, 177, 166, .45); }
   .tour-matrix td.is-unknown, .tour-key.is-unknown { color: #e8c88a; }
-  .tour-matrix td.is-missing, .tour-key.is-missing { background-image: repeating-linear-gradient(135deg, rgba(159, 180, 211, .1) 0 2px, transparent 2px 7px); }
+  .tour-matrix td.is-missing, .tour-key.is-missing { background-image: repeating-linear-gradient(135deg, rgba(185, 177, 166, .1) 0 2px, transparent 2px 7px); }
   /* Not played yet: left empty, without the hatching that marks missing data. */
-  .tour-matrix td.is-upcoming { background-color: rgba(159, 180, 211, .03); }
-  .tour-key.is-absent, .tour-key.is-unknown, .tour-key.is-missing { border: 1px solid rgba(159, 180, 211, .18); }
+  .tour-matrix td.is-upcoming { background-color: rgba(185, 177, 166, .03); }
+  .tour-key.is-absent, .tour-key.is-unknown, .tour-key.is-missing { border: 1px solid rgba(185, 177, 166, .18); }
 
-  .compare-basis { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .4rem 1rem; background: #131d30; border-bottom: 1px solid var(--line); }
+  .compare-basis { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .4rem 1rem; background: #1f1d1a; border-bottom: 1px solid var(--line); }
   .compare-basis span { margin-right: .45rem; color: var(--muted); font-size: .8rem; }
   .compare-basis a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .65rem; color: var(--muted); text-decoration: none; font-size: .85rem; }
   .compare-basis a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .tour-changes-panel {
     overflow: hidden; border: 1px solid var(--line); border-top: 0;
-    border-radius: 0 0 14px 14px; background: #0e1728;
+    border-radius: 0 0 2px 2px; background: #181715;
   }
-  .tour-changes-panel .tour-baseline { border: 0; border-radius: 0; background: #131d30; }
+  .tour-changes-panel .tour-baseline { border: 0; border-radius: 0; background: #1f1d1a; }
   .tour-changes-panel .tour-baseline p:last-child { margin-bottom: 0; }
   .tour-changes-panel .tour-stop-list { gap: 0; }
   .tour-changes-panel .tour-stop {
@@ -492,13 +492,13 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .change-group[open] summary :global(.icon) { transform: rotate(180deg); }
   .tour-stop-changes .change-group ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .2rem 1rem; }
   .tour-stop-changes .change-group li { justify-content: start; gap: .6rem; min-height: 34px; }
-  .change-position { flex: none; width: 2rem; border-radius: 4px; background: var(--heat); color: #101726; text-align: center; font-size: .76rem; font-weight: 750; }
+  .change-position { flex: none; width: 2rem; border-radius: 2px; background: var(--heat); color: #181715; text-align: center; font-size: .76rem; font-weight: 750; }
   @media (max-width: 650px) {
     .tour-changes-panel .tour-stop { grid-template-columns: 1fr; }
     .tour-changes-panel .tour-stop-head { margin: 0; }
     .tour-changes-panel .tour-stop-changes, .tour-changes-panel .tour-stop > .tour-stop-note { padding: 0 1rem .75rem 3.2rem; border: 0; }
   }
-  .tour-baseline { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--music-panel); }
+  .tour-baseline { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); }
   .tour-baseline h2 { margin: 0; font-size: 1rem; }
   .tour-baseline p { margin: .3rem 0 .7rem; color: var(--muted); font-size: .8rem; }
   .tour-baseline ol { display: grid; gap: .3rem; margin: 0; padding-left: 1.6rem; font-size: .9rem; }
@@ -507,7 +507,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .tour-baseline a:hover, .tour-stop-changes a:hover { color: var(--accent); }
 
   .tour-stop-list { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
-  .tour-stop { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--music-panel); }
+  .tour-stop { overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--music-panel); }
   .tour-stop-head { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .75rem 1rem; color: inherit; text-decoration: none; }
   .tour-stop-head:hover { background: rgba(var(--accent-rgb), .06); }
   .tour-stop-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -526,7 +526,7 @@ const changesByColumn = new Map(matrix.changes.map((change) => [change.column_in
   .tour-stop-changes .is-dropped a { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(232, 163, 163, .5); }
   .tour-stop-note { margin: 0; padding: 0 1rem .85rem 3.2rem; color: var(--muted); font-size: .8rem; }
   .tour-stop-changes .tour-stop-note { padding: 0; }
-  .tour-stop.is-missing { background-image: repeating-linear-gradient(135deg, rgba(159, 180, 211, .05) 0 2px, transparent 2px 9px); }
+  .tour-stop.is-missing { background-image: repeating-linear-gradient(135deg, rgba(185, 177, 166, .05) 0 2px, transparent 2px 9px); }
 
   @media (max-width: 560px) {
     .tour-view-switch { display: flex; }

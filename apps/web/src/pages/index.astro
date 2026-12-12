@@ -5,13 +5,13 @@ import ActiveTourCard from "../components/ActiveTourCard.astro";
 import Comments from "../components/Comments.astro";
 import Icon from "../components/Icon.astro";
 import EventTime from "../components/EventTime.astro";
-import ReleaseCover from "../components/ReleaseCover.astro";
 import SongSpotlight from "../components/SongSpotlight.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getEnv } from "../lib/env";
 import { categoryLabels, displayEventStatus, formatDate, statusLabel } from "../lib/format";
 import { getLocale, t } from "../lib/i18n";
 import { youtubeLinks } from "../lib/music-listen";
+import { OFFICIAL_SITE_NOTICE_COOKIE } from "../lib/site-notice";
 import {
   formatMusicDate,
   isNewlyAddedSetlist,
@@ -21,6 +21,8 @@ import {
 } from "../lib/music";
 
 const env = getEnv();
+// First visits see the unofficial-site notice as a strip at the top of the home page.
+const showNotice = Astro.cookies.get(OFFICIAL_SITE_NOTICE_COOKIE)?.value !== "yes";
 const locale = getLocale(Astro.request);
 const db = env.DB;
 const today = dateInTimeZone();
@@ -58,9 +60,6 @@ const SYNC_NOTE_DAYS = 7;
 const lastSyncDate = lastSyncAt ? dateInTimeZone(new Date(lastSyncAt)) : null;
 const showSyncNote = Boolean(lastSyncDate && Date.parse(today) - Date.parse(lastSyncDate) <= SYNC_NOTE_DAYS * 86_400_000);
 const siteUrl = env.SITE_URL || Astro.url.origin;
-const SOURCE_URL = "https://github.com/frip-fans/fripsi.de";
-// Split rather than interpolate markup, so the sentence stays one translatable string.
-const [subtitleBefore, subtitleAfter] = t(locale, "home.heroSubtitle").split("{link}");
 const subscriptionUrl = new URL("/calendar.ics", siteUrl);
 const webcalUrl = subscriptionUrl.href.replace(/^https?:/, "webcal:");
 const structuredData = {
@@ -98,26 +97,18 @@ const nextCountdown = !next
     : daysUntilNext === 1
       ? t(locale, "home.countdownTomorrow")
       : t(locale, "home.countdownDays", { count: daysUntilNext });
-// The stream is the schedule itself: every upcoming event after the pinned one, soonest first. The
-// daily cards have no date of their own, so they are slotted in at fixed positions between them.
+// The stream is the schedule itself: every upcoming event after the pinned one, soonest first.
 type UpcomingEvent = (typeof upcoming)[number];
-type FeedEntry =
-  | { kind: "event"; event: UpcomingEvent }
-  | { kind: "spotlight" | "today" | "songs" | "explore" };
-const news: FeedEntry[] = upcoming.slice(1).map((event) => ({ kind: "event", event }));
-const feedCategories = [...new Set(upcoming.slice(1).map((event) => event.category))];
-const daily: Array<[number, FeedEntry | null]> = [
-  [1, onThisDay ? { kind: "today" } : null],
-  [3, spotlight ? { kind: "spotlight" } : null],
-  [5, topSongs.length > 0 ? { kind: "songs" } : null],
-  [7, { kind: "explore" }],
-];
-const feed: FeedEntry[] = [];
-news.forEach((entry, index) => {
-  for (const [slot, card] of daily) if (slot === index && card) feed.push(card);
-  feed.push(entry);
-});
-for (const [slot, card] of daily) if (slot >= news.length && card) feed.push(card);
+const feedEvents: UpcomingEvent[] = upcoming.slice(1);
+const feedCategories = [...new Set(feedEvents.map((event) => event.category))];
+// The stub prints the start time with the event's own zone abbreviation, e.g. "17:30 JST".
+const zoneLabel = (timeZone: string, date: string) => {
+  try {
+    return new Intl.DateTimeFormat("ja-JP", { timeZone, timeZoneName: "short" }).formatToParts(new Date(`${date}T12:00:00Z`)).find((part) => part.type === "timeZoneName")?.value ?? "";
+  } catch {
+    return "";
+  }
+};
 const nextDate = next ? ticketDateParts(next.start_date) : null;
 // Calendar categories as stickers: types differ by lightness (see the design system).
 const stickerClass = (category: string) => category === "LIVE" ? "is-live" : category === "EVENT" ? "is-event" : "";
@@ -129,6 +120,13 @@ const dateBadge = (event: UpcomingEvent) => {
 <SiteLayout structuredData={structuredData}>
   <div class="home-stage" data-page-entry>
     <h1 class="home-h1">fripSi.de Fan Site</h1>
+    {showNotice && (
+      <div class="home-notice" data-home-notice role="region" aria-label={t(locale, "footer.unofficial")}>
+        <p>{t(locale, "gate.unofficial")}</p>
+        <a class="button secondary" href="https://fripside.net" rel="external">{t(locale, "gate.official")} <Icon name="box-arrow-up-right" /></a>
+        <button class="home-notice-continue" type="button" data-home-notice-continue>{t(locale, "gate.continue")}</button>
+      </div>
+    )}
 
     <div class="home-hero">
       <section class="home-next" aria-labelledby="home-next-title">
@@ -162,118 +160,95 @@ const dateBadge = (event: UpcomingEvent) => {
       {activeTour && <ActiveTourCard tour={activeTour} today={today} />}
     </div>
 
-    <div class="home-columns">
-      <div class="home-main">
-        <section class="home-feed" aria-labelledby="home-feed-title">
-          <div class="feed-bar stage-label">
-            <h2 id="home-feed-title">{t(locale, "home.moreEvents")}</h2>
-            {feedCategories.length > 1 && (
-              <div class="feed-filter" role="group" aria-label={t(locale, "home.feedFilterLabel")}>
-                <button type="button" data-feed-filter="all" aria-pressed="true">{t(locale, "common.all")}</button>
-                {feedCategories.map((category) => <button type="button" data-feed-filter={category.toLowerCase()} aria-pressed="false">{categoryLabels[category]}</button>)}
-              </div>
-            )}
-          </div>
+    <div class="home-row">
+      <section class="home-feed" aria-labelledby="home-feed-title">
+        <div class="feed-bar stage-label">
+          <h2 id="home-feed-title">{t(locale, "home.moreEvents")}</h2>
+          {feedCategories.length > 1 && (
+            <div class="feed-filter" role="group" aria-label={t(locale, "home.feedFilterLabel")}>
+              <button type="button" data-feed-filter="all" aria-pressed="true">{t(locale, "common.all")}</button>
+              {feedCategories.map((category) => <button type="button" data-feed-filter={category.toLowerCase()} aria-pressed="false">{categoryLabels[category]}</button>)}
+            </div>
+          )}
+        </div>
+        <ol class="feed" data-feed data-filter="all">
+          {feedEvents.map((event) => {
+            const displayStatus = displayEventStatus(event);
+            const parts = ticketDateParts(event.start_date);
+            return (
+              <li data-kind={event.category.toLowerCase()}>
+                <a class:list={["ticket feed-ticket", { "is-solo": event.category === "LIVE" }]} href={eventDetailHref(event.slug, Astro.url, locale)} data-astro-prefetch="tap">
+                  <span class="ticket-date">
+                    <span class="ticket-day">{dateBadge(event)}</span>
+                    <span class="ticket-meta">{event.start_date.slice(0, 4)}{parts && ` ${parts.weekday}`}</span>
+                  </span>
+                  <span class="ticket-perf" aria-hidden="true"></span>
+                  <span class="ticket-main">
+                    <span class="home-stickers">
+                      <span class:list={["sticker", stickerClass(event.category)]}>{categoryLabels[event.category]}</span>
+                      {updateLabel(event.id) && <span class="sticker">{updateLabel(event.id)}</span>}
+                      {displayStatus !== "scheduled" && <span class:list={["stamp", `is-${displayStatus}`]}>{statusLabel(locale, displayStatus)}</span>}
+                    </span>
+                    <strong class="ticket-title" lang="ja">{event.display_title ?? event.title}</strong>
+                    <span class="ticket-songs">{event.location_label && <span lang="ja">{event.location_label} · </span>}<EventTime event={event} /></span>
+                  </span>
+                  <span class="ticket-perf" aria-hidden="true"></span>
+                  <span class="ticket-stub feed-stub">
+                    {event.start_time ? <><strong class="feed-time">{event.start_time.slice(0, 5)}</strong><small class="feed-zone">{zoneLabel(event.timezone, event.start_date)}</small></> : <span class="feed-allday">{t(locale, "date.allDay")}</span>}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="feed-actions">
+          <a class="button secondary" href="/calendar"><Icon name="calendar3" />{t(locale, "home.allCalendar")}</a>
+          <a class="button secondary" href={webcalUrl} title={t(locale, "home.subscriptionTitle", { url: subscriptionUrl.href })}><Icon name="calendar-plus" />{t(locale, "home.subscribe")}</a>
+        </div>
+      </section>
 
-          <ol class="feed" data-feed data-filter="all">
-            {feed.map((entry) => {
-              if (entry.kind === "event") {
-                const event = entry.event;
-                const displayStatus = displayEventStatus(event);
-                const parts = ticketDateParts(event.start_date);
-                return (
-                  <li data-kind={event.category.toLowerCase()}>
-                    <a class:list={["ticket feed-ticket", { "is-solo": event.category === "LIVE" && event.classification === "专场" }]} href={eventDetailHref(event.slug, Astro.url, locale)} data-astro-prefetch="tap">
-                      <span class="ticket-date">
-                        <span class="ticket-day">{dateBadge(event)}</span>
-                        <span class="ticket-meta">{event.start_date.slice(0, 4)}{parts && ` ${parts.weekday}`}</span>
-                      </span>
-                      <span class="ticket-perf" aria-hidden="true"></span>
-                      <span class="ticket-main">
-                        <span class="home-stickers">
-                          <span class:list={["sticker", stickerClass(event.category)]}>{categoryLabels[event.category]}</span>
-                          {event.classification && <span class="sticker">{event.classification}</span>}
-                          {updateLabel(event.id) && <span class="sticker is-live">{updateLabel(event.id)}</span>}
-                        </span>
-                        <strong class="ticket-title" lang="ja">{event.display_title ?? event.title}</strong>
-                        {event.location_label && <span class="ticket-songs" lang="ja">{event.location_label}</span>}
-                      </span>
-                      <span class="ticket-perf" aria-hidden="true"></span>
-                      <span class="ticket-stub feed-stub">
-                        <span class="feed-time"><EventTime event={event} /></span>
-                        {displayStatus !== "scheduled" && <span class:list={["stamp", `is-${displayStatus}`]}>{statusLabel(locale, displayStatus)}</span>}
-                      </span>
-                    </a>
-                  </li>
-                );
-              }
-              if (entry.kind === "spotlight") return (
-                <li data-kind="daily" class="feed-spotlight">{spotlight && <SongSpotlight spotlight={spotlight} locale={locale} archiveShows={libraryStats.setlist_count} />}</li>
-              );
-              if (entry.kind === "today") return onThisDay && (
-                <li data-kind="daily">
-                  <a class="paper-card today-card" href={eventDetailHref(onThisDay.event.slug, Astro.url, locale)}>
-                    <span class="paper-card-kind">{t(locale, "home.onThisDay")} <time datetime={onThisDay.event.start_date}>{onThisDay.event.start_date.replaceAll("-", ".")}</time></span>
-                    <strong lang="ja">{onThisDay.event.display_title ?? onThisDay.event.title}</strong>
-                  </a>
-                </li>
-              );
-              if (entry.kind === "songs") return (
-                <li data-kind="daily">
-                  <section class="top-songs" aria-labelledby="home-top-songs-title">
-                    <div class="stage-label top-songs-head">
-                      <h3 id="home-top-songs-title">{t(locale, "music.mostPerformed")}</h3>
-                      <a href="/music/songs">{t(locale, "music.nav.songs")} <Icon name="chevron-right" size=".75rem" /></a>
-                    </div>
-                    <ol class="top-songs-list" data-youtube-list>
-                      {topSongs.map((song, index) => {
-                        const songHref = `/music/songs/${encodeURIComponent(song.slug)}`;
-                        const youtube = youtubeLinks(songPreviews.get(song.id));
-                        const playLabel = t(locale, "music.youtubePlay", { title: song.title });
-                        return (
-                          <li class="top-song-item">
-                            <a class:list={["top-song-row", { "is-podium": index < 3 }]} href={songHref}>
-                              <span class="top-song-rank">{String(index + 1).padStart(2, "0")}</span>
-                              <strong class="top-song-title" translate="no" lang="ja">{song.title}</strong>
-                              <span class="top-song-bar" aria-hidden="true"><span style={`--share: ${Math.max(8, Math.round((song.show_count / maxTopSongShows) * 100))}%`}></span></span>
-                              <span class="top-song-count"><span aria-hidden="true">{song.show_count}</span><span class="visually-hidden">{t(locale, "music.showsShort", { count: song.show_count })}</span></span>
-                            </a>
-                            {youtube && <a class="cover-play" href={youtube.page} target="_blank" rel="noreferrer"
-                              data-track-youtube={youtube.embed} data-track-title={song.title} data-track-song={songHref}
-                              aria-label={playLabel} title={playLabel}><Icon name="play-fill" /></a>}
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  </section>
-                </li>
-              );
+      <aside class="home-aside">
+        {spotlight && <SongSpotlight spotlight={spotlight} locale={locale} archiveShows={libraryStats.setlist_count} />}
+        {onThisDay && (
+          <a class="paper-card today-card" href={eventDetailHref(onThisDay.event.slug, Astro.url, locale)}>
+            <span class="paper-card-kind">{t(locale, "home.onThisDay")} <time datetime={onThisDay.event.start_date}>{onThisDay.event.start_date.replaceAll("-", ".")}</time></span>
+            <strong lang="ja">{onThisDay.event.display_title ?? onThisDay.event.title}</strong>
+          </a>
+        )}
+      </aside>
+    </div>
+
+    <div class="home-row">
+      {topSongs.length > 0 && (
+        <section class="top-songs" aria-labelledby="home-top-songs-title">
+          <div class="stage-label top-songs-head">
+            <h2 id="home-top-songs-title">{t(locale, "music.mostPerformed")}</h2>
+            <a href="/music/songs">{t(locale, "music.nav.songs")} <Icon name="chevron-right" size=".75rem" /></a>
+          </div>
+          <ol class="top-songs-list" data-youtube-list>
+            {topSongs.map((song, index) => {
+              const songHref = `/music/songs/${encodeURIComponent(song.slug)}`;
+              const youtube = youtubeLinks(songPreviews.get(song.id));
+              const playLabel = t(locale, "music.youtubePlay", { title: song.title });
               return (
-                <li data-kind="daily" class="feed-pair">
-                  <a class="paper-card explore-card" href="/quiz">
-                    <span class="paper-card-kind">{t(locale, "quiz.todayLabel")}</span>
-                    <strong>{t(locale, "quiz.title")}</strong>
-                    <span class="paper-card-sub">{t(locale, "quiz.description")}</span>
+                <li class="top-song-item">
+                  <a class:list={["top-song-row", { "is-podium": index === 0 }]} href={songHref}>
+                    <span class="top-song-rank">{String(index + 1).padStart(2, "0")}</span>
+                    <strong class="top-song-title" translate="no" lang="ja">{song.title}</strong>
+                    <span class="top-song-bar" aria-hidden="true"><span style={`--share: ${Math.max(8, Math.round((song.show_count / maxTopSongShows) * 100))}%`}></span></span>
+                    <span class="top-song-count"><span aria-hidden="true">{song.show_count}</span><span class="visually-hidden">{t(locale, "music.showsShort", { count: song.show_count })}</span></span>
                   </a>
-                  <a class="paper-card explore-card" href="/journey">
-                    <span class="paper-card-kind">{t(locale, "nav.journey")}</span>
-                    <strong translate="no">{t(locale, "journey.title")}</strong>
-                    <span class="paper-card-sub">{t(locale, "journey.description")}</span>
-                  </a>
+                  {youtube && <a class="cover-play" href={youtube.page} target="_blank" rel="noreferrer"
+                    data-track-youtube={youtube.embed} data-track-title={song.title} data-track-song={songHref}
+                    aria-label={playLabel} title={playLabel}><Icon name="play-fill" /></a>}
                 </li>
               );
             })}
           </ol>
-          <div class="feed-actions">
-            <a class="button secondary" href="/calendar"><Icon name="calendar3" />{t(locale, "home.allCalendar")}</a>
-            <a class="button secondary" href={webcalUrl} title={t(locale, "home.subscriptionTitle", { url: subscriptionUrl.href })}><Icon name="calendar-plus" />{t(locale, "home.subscribe")}</a>
-          </div>
         </section>
+      )}
 
-        <Comments locale={locale} thread="site" title={t(locale, "community.discussionTitle")} />
-      </div>
-
-      <div class="home-rail">
+      <div class="home-aside">
         {recentSetlists.length > 0 && (
           <section class="rail-list" aria-labelledby="home-setlists-title">
             <div class="stage-label rail-head">
@@ -285,10 +260,9 @@ const dateBadge = (event: UpcomingEvent) => {
                 <li>
                   <a class="rail-row" href={`/music/lives/${encodeURIComponent(setlist.id)}`}>
                     <span class="rail-date">{setlist.start_date.slice(5).replace("-", ".")}</span>
-                    <span class="rail-main">
-                      <b lang="ja">{setlistDisplayTitle(setlist)}</b>
-                      <small>{isNewlyAddedSetlist(setlist) && <span class="rail-new">{t(locale, "music.newlyAdded")} / </span>}{[t(locale, "music.songsCount", { count: setlist.entry_count }), setlist.venue].filter(Boolean).join(" / ")}</small>
-                    </span>
+                    <b lang="ja">{setlistDisplayTitle(setlist)}</b>
+                    {isNewlyAddedSetlist(setlist) && <span class="sticker is-live">{t(locale, "music.newlyAdded")}</span>}
+                    <small>{t(locale, "music.songsCount", { count: setlist.entry_count })}</small>
                   </a>
                 </li>
               ))}
@@ -312,12 +286,9 @@ const dateBadge = (event: UpcomingEvent) => {
                 const playLabel = t(locale, "music.youtubePlay", { title: release.title });
                 return (
                 <li class="rail-item">
-                  <a class="rail-row" href={`/music/releases/${encodeURIComponent(release.slug)}`}>
-                    <span class="rail-cover"><ReleaseCover url={release.cover_url} alt="" /></span>
-                    <span class="rail-main">
-                      <b translate="no" lang="ja">{release.title}</b>
-                      <small>{[releaseTypeLabel(release.release_type, locale), formatMusicDate(release.release_date, locale)].filter(Boolean).join(" / ")}</small>
-                    </span>
+                  <a class="rail-row is-release" href={`/music/releases/${encodeURIComponent(release.slug)}`}>
+                    <b translate="no" lang="ja">{release.title}</b>
+                    <small>{[releaseTypeLabel(release.release_type, locale), release.release_date?.replaceAll("-", ".")].filter(Boolean).join(" / ")}</small>
                   </a>
                   {queue[0] && <a class="cover-play" href={queue[0].page} target="_blank" rel="noreferrer"
                     data-youtube-queue={JSON.stringify(queue.map(({ embed, title, href }) => ({ embed, title, href })))}
@@ -328,26 +299,39 @@ const dateBadge = (event: UpcomingEvent) => {
             </ol>
           </section>
         )}
-
-        <nav class="library" aria-label={t(locale, "music.nav.label")}>
-          <a href="/music/lives"><strong>{libraryStats.setlist_count}</strong><span>{t(locale, "music.nav.lives")}</span></a>
-          <a href="/music/songs"><strong>{libraryStats.song_count}</strong><span>{t(locale, "music.nav.songs")}</span></a>
-          <a href="/music/releases"><strong>{libraryStats.release_count}</strong><span>{t(locale, "music.nav.releases")}</span></a>
-        </nav>
-
-        <div class="about">
-          <p class="about-lyric" lang="en" translate="no">This desire is bound in the melody.</p>
-          <p>
-            {subtitleBefore}<a class="about-source" href={SOURCE_URL} target="_blank" rel="external noopener noreferrer">{t(locale, "home.openSource")}</a>{subtitleAfter}
-          </p>
-          {showSyncNote && lastSyncDate && <p>{t(locale, "home.syncNote", { date: formatMusicDate(lastSyncDate, locale) })}</p>}
-        </div>
       </div>
     </div>
+
+    <nav class="library" aria-label={t(locale, "music.nav.label")}>
+      <a href="/music/lives"><strong>{libraryStats.setlist_count}</strong><span>{t(locale, "music.nav.lives")}</span></a>
+      <a href="/music/songs"><strong>{libraryStats.song_count}</strong><span>{t(locale, "music.nav.songs")}</span></a>
+      <a href="/music/releases"><strong>{libraryStats.release_count}</strong><span>{t(locale, "music.nav.releases")}</span></a>
+    </nav>
+    {showSyncNote && lastSyncDate && <p class="home-sync">{t(locale, "home.syncNote", { date: formatMusicDate(lastSyncDate, locale) })}</p>}
+
+    <Comments locale={locale} thread="site" title={t(locale, "community.discussionTitle")} />
   </div>
 </SiteLayout>
 
 <script>
+  import { OFFICIAL_SITE_NOTICE_STORAGE_KEY, serializeOfficialSiteNoticeCookie } from "../lib/site-notice";
+  // The notice strip goes away once the visitor continues, on this device for a year.
+  const setupNotice = () => {
+    const notice = document.querySelector<HTMLElement>("[data-home-notice]");
+    if (!notice) return;
+    let acknowledged = false;
+    try { acknowledged = localStorage.getItem(OFFICIAL_SITE_NOTICE_STORAGE_KEY) === "yes"; } catch { /* storage unavailable */ }
+    if (acknowledged) { notice.hidden = true; return; }
+    notice.querySelector("[data-home-notice-continue]")?.addEventListener("click", () => {
+      try { localStorage.setItem(OFFICIAL_SITE_NOTICE_STORAGE_KEY, "yes"); } catch { /* the cookie still records it */ }
+      document.cookie = serializeOfficialSiteNoticeCookie(location.protocol === "https:");
+      notice.hidden = true;
+      document.querySelector<HTMLElement>("#main-content")?.focus();
+    }, { once: true });
+  };
+  document.addEventListener("astro:page-load", setupNotice);
+  setupNotice();
+
   // The feed filter only hides cards that are already on the page, so it needs no request.
   let cleanupHome: (() => void) | undefined;
   const setupHome = () => {
@@ -373,6 +357,12 @@ const dateBadge = (event: UpcomingEvent) => {
   /* Stage-merch home: today's date and the next ticket, then a stream of tickets and printed cards,
      with set lists, releases and the library on the stage at the side. */
   .home-stage { display: grid; gap: 2.5rem; }
+  .home-notice { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; margin-top: -1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--stage-line); }
+  .home-notice[hidden] { display: none; }
+  .home-notice p { flex: 1 1 24rem; margin: 0; font-size: .875rem; }
+  .home-notice .button { min-height: 44px; }
+  .home-notice-continue { min-height: 44px; padding: 0 .25rem; color: var(--stage-muted); background: transparent; font-weight: 500; }
+  .home-notice-continue:hover { color: var(--stage-text); filter: none; }
   .home-h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .home-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 2.5rem; }
   .home-next { display: grid; gap: 1rem; min-width: 0; }
@@ -390,13 +380,17 @@ const dateBadge = (event: UpcomingEvent) => {
   .no-signal h2 { margin: 0 0 .5rem; }
   .no-signal p { margin: 0; color: var(--ink-muted); }
 
-  .home-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 25rem); gap: 3rem; align-items: start; }
-  .home-main { display: grid; gap: 2.5rem; min-width: 0; }
-  .home-rail { display: grid; gap: 2.25rem; min-width: 0; }
+  /* Rows from the artboard: tickets | today's song, most played | set lists and releases. */
+  .home-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem); gap: 3rem; align-items: start; }
+  .home-aside { display: grid; gap: 2rem; min-width: 0; padding-top: .5rem; }
+  .home-aside :global(.spotlight) { transform: rotate(1.2deg); }
+  .home-aside :global(.spotlight-stat strong) { font-size: min(1.875rem, 11.5cqi); }
+  .home-aside :global(:is(.spotlight-chart-figure, .spotlight-footnote, .spotlight-cover, .spotlight-meta)) { display: none; }
+  .home-aside .today-card { transform: rotate(-1deg); }
 
   /* Feed */
   .feed-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
-  .feed-bar h2, .top-songs-head h3, .rail-head h2 { margin: 0; color: inherit; font: inherit; }
+  .feed-bar h2, .top-songs-head h2, .rail-head h2 { margin: 0; color: inherit; font: inherit; }
   .feed-filter { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   .feed-filter button { min-height: 44px; padding: 0; color: var(--stage-muted); background: none; border-bottom: var(--rule-tab) solid transparent; border-radius: 0; font-family: var(--font-body); font-size: .875rem; font-weight: 700; }
   .feed-filter button:hover { color: var(--stage-text); filter: none; }
@@ -409,22 +403,20 @@ const dateBadge = (event: UpcomingEvent) => {
   .feed[data-filter="release"] > li[data-kind="release"],
   .feed[data-filter="media"] > li[data-kind="media"],
   .feed[data-filter="other"] > li[data-kind="other"] { display: block; }
-  .feed > li[data-kind="daily"] { margin: .75rem 0; }
   .feed-ticket .ticket-day { font-size: 2.875rem; }
   .feed-ticket { --stub-r: 6rem; }
-  .feed-stub { gap: .5rem; text-align: center; }
-  .feed-time { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
-  .feed-time :global(*) { font: inherit; }
+  .feed-stub { gap: .25rem; text-align: center; }
+  .feed-time { font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .feed-zone { font-family: var(--font-mono); font-size: .6875rem; }
+  .feed-allday { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; line-height: 1.1; }
   .feed-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
   .feed-actions .button { flex: 1 1 12rem; }
-  .feed-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 
   /* Printed cards between the tickets. */
   .paper-card { display: grid; align-content: start; gap: .5rem; min-width: 0; padding: 1.125rem 1.25rem; color: var(--ink); background: var(--paper); border-radius: var(--radius-paper); text-decoration: none; }
   .paper-card:hover { background: var(--paper-white); }
   .paper-card-kind { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
   .paper-card > strong { font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
-  .paper-card-sub { color: var(--ink-muted); font-size: .8125rem; line-height: 1.5; }
   .today-card { transform: rotate(-.6deg); }
 
   /* Most performed: big condensed titles on the stage. */
@@ -445,6 +437,7 @@ const dateBadge = (event: UpcomingEvent) => {
 
   /* Rail */
   .rail-item { position: relative; }
+  .rail-item .cover-play { left: auto; right: 0; translate: 0 -50%; }
   .cover-play { position: absolute; top: 50%; left: 1.75rem; translate: -50% -50%; display: grid; place-items: center; width: 44px; height: 44px; color: var(--cheer-ink); background: var(--cheer); border-radius: var(--radius-paper); }
   .cover-play:focus-visible { outline: 2px solid var(--cheer); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) {
@@ -454,27 +447,22 @@ const dateBadge = (event: UpcomingEvent) => {
   .rail-list { display: grid; gap: .5rem; }
   .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
   .rail-rows { display: grid; margin: 0; padding: 0; list-style: none; }
-  .rail-rows > li { border-bottom: 1px solid var(--stage-line); }
-  .rail-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: .875rem; min-height: 56px; padding: .5rem 0; color: inherit; text-decoration: none; }
-  .rail-date { font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rail-cover { width: 3.5rem; height: 3.5rem; overflow: hidden; }
-  .rail-main { display: grid; gap: .2rem; min-width: 0; }
-  .rail-main b { overflow: hidden; font-family: var(--font-title); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+  .rail-rows > li { min-width: 0; border-bottom: 1px solid var(--stage-line); }
+  .rail-row { display: flex; align-items: center; gap: .875rem; min-height: 56px; padding: .5rem 0; color: inherit; text-decoration: none; }
+  .rail-row b { flex: 1 1 auto; min-width: 0; overflow: hidden; font-family: var(--font-title); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+  .rail-row small { flex: none; color: var(--stage-muted); font-family: var(--font-mono); font-size: .75rem; white-space: nowrap; }
   .rail-row:hover b { color: var(--cheer); }
-  .rail-new { color: var(--cheer); }
-  .rail-main small { overflow: hidden; color: var(--stage-muted); font-family: var(--font-mono); font-size: .75rem; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
-  .library { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding-top: .75rem; border-top: var(--rule-heavy) solid var(--stage-text); }
+  .rail-item .rail-row.is-release { padding-right: 3rem; }
+  .rail-date { flex: none; width: 3.5rem; font-family: var(--font-display); font-size: 1.625rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rail-row:hover b { color: var(--cheer); }
+  .library { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: 1.5rem; border-top: var(--rule-heavy) solid var(--stage-text); }
   .library a { display: grid; gap: .25rem; min-height: 44px; color: var(--stage-muted); font-size: .8125rem; text-decoration: none; }
-  .library strong { color: var(--stage-text); font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
+  .library strong { color: var(--stage-text); font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 5.5rem); font-weight: 700; line-height: .82; font-variant-numeric: tabular-nums; }
+  .home-sync { margin: -1rem 0 0; padding-top: 1rem; color: var(--stage-muted); border-top: 1px solid var(--stage-line); font-family: var(--font-mono); font-size: .75rem; }
   .library a:hover strong { color: var(--cheer); }
-  .about { display: grid; gap: .5rem; color: var(--stage-muted); font-size: .8125rem; line-height: 1.6; }
-  .about p { margin: 0; }
-  .about-lyric { color: var(--stage-text); font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
-  .about-source { color: var(--stage-text); text-decoration: underline; text-decoration-color: var(--cheer); text-underline-offset: 3px; }
-  .home-main :global(.comments) { margin-top: 0; }
 
   @media (max-width: 940px) {
-    .home-hero, .home-columns { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .home-hero, .home-row { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
   @media (max-width: 560px) {
     .home-stage { gap: 2rem; }
@@ -482,11 +470,11 @@ const dateBadge = (event: UpcomingEvent) => {
     .home-ticket-stub { padding: .5rem .375rem; }
     .home-ticket-title { font-size: 1.1875rem; }
     .home-ticket-stub { font-size: 1.125rem; }
-    .feed-pair { grid-template-columns: minmax(0, 1fr); }
     .feed-ticket .ticket-day { font-size: 1.875rem; }
-    .feed-time { font-size: 1.0625rem; }
+    .feed-time { font-size: 1.375rem; }
     .top-song-row { grid-template-columns: 1.75rem minmax(0, 1fr) 3rem; }
     .top-song-bar { display: none; }
+    .top-song-item .cover-play { right: 3.25rem; }
     .top-song-item .cover-play { right: 3.25rem; }
   }
 </style>

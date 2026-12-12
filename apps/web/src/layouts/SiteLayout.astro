@@ -24,7 +24,6 @@ import QuizBoard from "../components/QuizBoard.astro";
 import QuizInvite from "../components/QuizInvite.astro";
 import "../styles/quiz.css";
 import "../styles/admin.css";
-import { OFFICIAL_SITE_NOTICE_COOKIE } from "../lib/site-notice";
 import "../styles/tokens.css";
 import "../styles/fonts/latin.css";
 import "../styles/paper.css";
@@ -49,7 +48,6 @@ const localeFonts = { "zh-CN": zhCnFonts, "zh-TW": zhTwFonts, ja: jaFonts, en: e
 const siteName = admin ? "fripSi.de 管理后台" : "fripSi.de Fan Site";
 // The /quiz page already shows the board, so the floating entry would duplicate it.
 const showQuizLauncher = !admin && !current.startsWith("/quiz");
-const autoOpenOfficialSiteGate = !admin && current === "/" && Astro.cookies.get(OFFICIAL_SITE_NOTICE_COOKIE)?.value !== "yes";
 interface NavigationItem {
   href?: string;
   label: string;
@@ -211,7 +209,7 @@ const chatDockOpen = chatDock !== null && Astro.cookies.get("chat_dock_open")?.v
       <span class="menu-loading-status" data-menu-loading-status role="status" aria-live="polite"></span>
       {!admin && <div class="mobile-menu-language"><span>{t(locale, "language.label")}</span><LanguageSwitcher /></div>}
     </div>
-    {!admin && <OfficialSiteGate autoOpen={autoOpenOfficialSiteGate} />}
+    {!admin && <OfficialSiteGate />}
     <main id="main-content" tabindex="-1"><slot /></main>
     {showQuizLauncher && (
       <div class="quiz-launcher-root" transition:persist="quiz-launcher">

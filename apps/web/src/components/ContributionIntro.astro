@@ -12,8 +12,8 @@ const { locale } = Astro.props;
 
 <style>
   .contribution-intro { max-width: 52rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
-  .contribution-intro h2 { max-width: 42rem; margin-bottom: .8rem; font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.08; letter-spacing: -.04em; }
+  .contribution-intro h2 { max-width: 42rem; margin-bottom: .8rem; font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.08; letter-spacing: 0; font-weight: 900; }
   .contribution-intro p { max-width: 43rem; margin-bottom: 1.35rem; color: var(--muted); font-size: .94rem; line-height: 1.8; }
-  .repository-button { min-height: 48px; box-shadow: 0 12px 30px rgba(var(--accent-rgb), .16); }
+  .repository-button { min-height: 48px; }
   @media (max-width: 680px) { .repository-button { width: 100%; } }
 </style>

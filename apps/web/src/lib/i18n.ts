@@ -16,7 +16,6 @@ const zhCN = {
   "nav.closeMenu": "关闭菜单",
 
   "nav.skip": "跳至主要内容",
-  "home.motionLabel": "暂停首页动效",
   "home.pauseMotion": "暂停动效",
   "home.resumeMotion": "继续动效",
 
@@ -529,7 +528,6 @@ const zhTW: Record<TranslationKey, string> = {
   "nav.closeMenu": "關閉選單",
 
   "nav.skip": "跳至主要內容",
-  "home.motionLabel": "暫停首頁動效",
   "home.pauseMotion": "暫停動效",
   "home.resumeMotion": "繼續動效",
 
@@ -1036,7 +1034,6 @@ const ja: Record<TranslationKey, string> = {
   "nav.closeMenu": "メニューを閉じる",
 
   "nav.skip": "メインコンテンツへ",
-  "home.motionLabel": "ホームのアニメーションを一時停止",
   "home.pauseMotion": "動きを一時停止",
   "home.resumeMotion": "動きを再開",
 
@@ -1545,7 +1542,6 @@ const en: Record<TranslationKey, string> = {
   "nav.closeMenu": "Close menu",
 
   "nav.skip": "Skip to main content",
-  "home.motionLabel": "Pause homepage animations",
   "home.pauseMotion": "Pause motion",
   "home.resumeMotion": "Resume motion",
 

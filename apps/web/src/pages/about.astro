@@ -22,14 +22,13 @@ const locale = getLocale(Astro.request);
 <style>
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 9vw, 9rem); align-items: start; }
   .about h1 { display: grid; gap: .04em; }
-  .domain-name { color: #ebe1d3; }
+  .about h1 { font-size: clamp(4rem, 11vw, 8.5rem); line-height: .82; }
+  .domain-name { color: var(--stage-text); }
   .domain-name span { color: var(--accent); }
-  .fan-title { color: rgba(182, 174, 163, .34); }
-  @supports (-webkit-text-stroke: 1px currentColor) {
-    .fan-title { color: transparent; -webkit-text-stroke: 1.5px rgba(224, 214, 200, .72); }
-  }
+  /* "Fan Site" printed in cheer on a strip of tape. */
+  .fan-title { justify-self: start; padding: 0 .12em; color: var(--cheer-ink); background: var(--cheer); transform: rotate(-2deg); }
   .copy { padding-top: 3rem; line-height: 1.8; }
-  .copy h2 { margin-top: 3rem; font-size: 1.1rem; color: var(--accent); }
+  .copy h2 { margin-top: 3rem; padding-top: .75rem; color: var(--stage-muted); border-top: var(--rule-heavy) solid var(--stage-text); font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; }
   .copy p:not(.lede) { color: var(--muted); }
   @media (max-width: 780px) { .about { grid-template-columns: 1fr; gap: 0; } }
 </style>

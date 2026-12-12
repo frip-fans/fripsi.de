@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>物料风 · 吉祥物</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121110}
+a{color:#a8a297;text-decoration:none}a:hover{color:#f1ede2}
+h1,h2,p{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 700px; box-sizing: border-box; padding: 56px 72px; background: #121110; color: #f1ede2; font-family: 'Noto Sans SC', sans-serif; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid #f1ede2">
+    <h1 style="font-size: 32px; font-weight: 700; line-height: 1.1">吉祥物也是一件周边</h1>
+    <span style="margin-left: auto; font-family: {{fMono}}; font-size: 13px; color: #a8a297">徽章 / 手举票 / 探头</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; flex: 1; min-height: 0">
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">01 / 站点头像：缶徽章</h2>
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center">
+        <div style="width: 192px; height: 192px; box-sizing: border-box; padding: 8px; border-radius: 50%; background: {{paper}}; box-shadow: 8px 8px 0 #000; transform: rotate(-6deg)">
+          <img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="fripSi.de 吉祥物头像" style="display: block; width: 176px; height: 176px">
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 16px">
+        <span style="display: block; padding: 3px; border-radius: 50%; background: {{paper}}"><img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="" style="display: block; width: 48px; height: 48px"></span>
+        <span style="display: block; padding: 2px; border-radius: 50%; background: {{paper}}"><img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="" style="display: block; width: 36px; height: 36px"></span>
+        <span style="display: block; padding: 2px; border-radius: 50%; background: {{paper}}"><img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="" style="display: block; width: 24px; height: 24px"></span>
+        <span style="margin-left: auto; font-family: {{fMono}}; font-size: 12px; color: #a8a297">48 / 36 / 24</span>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.6">加一圈票纸色的边，像别在包上的吧唧。大尺寸可以歪一点、带硬阴影；导航里保持端正。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">02 / 桌面浮动邀请：手举票</h2>
+      <div style="flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px; background: #1c1a18">
+        <dc-import name="StageQuizInvite" accent="{{accent}}" paper="{{paper}}" hint-size="240px,176px"></dc-import>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.6">气泡换成她举着的一张小票，副券就是点击区。抛硬币照旧，闪光改成应援色和米白。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">03 / 手机头部入口</h2>
+      <div style="flex: 1; display: flex; flex-direction: column; padding: 0 12px; background: #121110; border: 1px solid #5c564e">
+        <div style="display: flex; align-items: center; gap: 8px; height: 68px; border-bottom: 2px solid #f1ede2">
+          <span style="display: block; padding: 2px; border-radius: 50%; background: {{paper}}"><img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="" style="display: block; width: 30px; height: 30px"></span>
+          <span style="font-family: {{fDisplay}}; font-weight: 700; font-size: 22px; letter-spacing: .02em">fripSi<span style="color: {{accent}}">.de</span></span>
+          <span style="position: relative; margin-left: auto">
+            <button type="button" aria-label="来测测你的 fS 厨力" style="width: 52px; height: 44px; border: 0; border-radius: 2px; background: {{paper}}; color: #151412; font-family: {{fMono}}; font-size: 12px; font-weight: 500; display: grid; place-items: center">QUIZ</button>
+            <span aria-hidden="true" style="position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 0 2px #121110"></span>
+          </span>
+          <button type="button" aria-label="打开菜单" style="width: 44px; height: 44px; border: 2px solid #f1ede2; border-radius: 2px; background: transparent; color: #f1ede2; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        </div>
+        <div style="display: flex; justify-content: flex-end; padding: 12px 44px 0 0">
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; background: {{accent}}; color: #151412; font-size: 13px; font-weight: 700; transform: rotate(-2deg)">来测测你的 fS 厨力<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.6">手机上不放浮窗。入口是一张小纸片按钮，提示条像一截应援色胶带，每天出现一次。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">04 / 收起状态：探头</h2>
+      <div style="flex: 1; position: relative; background: #1c1a18">
+        <div style="position: absolute; right: 16px; bottom: 0; width: 240px; display: flex; flex-direction: column">
+          <div style="position: relative; height: 56px; overflow: hidden">
+            <div style="position: absolute; left: 0; top: 0">
+              <dc-import name="StageQuizInvite" accent="{{accent}}" paper="{{paper}}" hint-size="240px,176px"></dc-import>
+            </div>
+          </div>
+          <button type="button" style="position: relative; min-height: 44px; padding: 0 12px; border: 0; border-top: 2px dashed #121110; background: {{paper}}; color: #151412; font-family: {{fMono}}; font-size: 12px; font-weight: 500; text-align: left">QUIZ / 厨力检定</button>
+        </div>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.6">关闭后她从票的上沿探出半个头，票边就是 44px 的点击区。</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#EA8142","options":["#EA8142","#FF4F7B","#35D0E6","#D8F23C"]},"paper":{"editor":"enum","default":"米色票纸","options":["米色票纸","白纸"]},"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#EA8142',
+      paper: (this.props.paper ?? '米色票纸') === '白纸' ? '#f7f6f2' : '#f1ede2',
+      fDisplay: "'Barlow Condensed', 'Noto Sans SC', sans-serif",
+      fMono: "'IBM Plex Mono', 'Noto Sans SC', monospace"
+    };
+  }
+}
+</script>
+</body>
+</html>

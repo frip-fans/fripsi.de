@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>物料风 · Tokens 与组件</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=M+PLUS+1:wght@500;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121110;font-synthesis:none}
+a{color:#a8a297;text-decoration:none}a:hover{color:#f1ede2}
+h1,h2,h3,p{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1400px; box-sizing: border-box; padding: 64px 72px; background: #121110; color: #f1ede2; font-family: {{fBody}}; display: flex; flex-direction: column; gap: 48px">
+  <div style="display: flex; align-items: flex-end; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid #f1ede2">
+    <img src="/_blob/74a81c585b1ce95be0e64667c90e8a21" alt="" style="width: 48px; height: 48px">
+    <h1 style="font-family: {{fDisplay}}; font-size: 56px; font-weight: 700; line-height: .9; letter-spacing: .01em">fripSi<span style="color: {{accent}}">.de</span> <span style="font-family: {{fDisplay}}; font-size: 30px; font-weight: 900">物料风 tokens</span></h1>
+    <span style="margin-left: auto; font-family: {{fMono}}; font-size: 13px; color: #a8a297">舞台黑 / 票纸 / 应援棒色</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 5fr 7fr; gap: 56px">
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">01 / 颜色</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px">
+        <sc-for list="{{colors}}" as="c" hint-placeholder-count="9">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="height: 72px; border: 1px solid #5c564e; background: {{c.value}}"></div>
+            <div style="font-size: 14px; font-weight: 700">{{c.name}}</div>
+            <div style="font-family: {{fMono}}; font-size: 12px; color: #a8a297">{{c.hex}}</div>
+            <div style="font-size: 12px; color: #a8a297; line-height: 1.5">{{c.use}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">02 / 字体与字号</h2>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid #5c564e">
+        <sc-for list="{{types}}" as="t" hint-placeholder-count="7">
+          <div style="display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid #5c564e">
+            <span style="width: 72px; flex: none; font-family: {{fMono}}; font-size: 12px; color: #a8a297">{{t.token}}</span>
+            <span style="width: 150px; flex: none; font-family: {{fMono}}; font-size: 12px; color: #a8a297">{{t.spec}}</span>
+            <span style="font-family: {{t.family}}; font-size: {{t.size}}; font-weight: {{t.weight}}; line-height: 1; white-space: nowrap">{{t.sample}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.7">数字、日期、英文曲名一律用窄体大字（Barlow Condensed）；日文公演名和场馆用黑体（M PLUS 1）；中文界面用 Noto Sans SC，中文大字用它的 900 字重；编号和元数据用等宽（IBM Plex Mono）。</p>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+    <section style="display: flex; flex-direction: column; gap: 18px; padding-top: 16px; border-top: 2px solid #f1ede2">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">03 / 票根（列表项）</h2>
+      <div style="display: flex; align-items: stretch; min-height: 96px; border-radius: 2px; background: {{paper}}; color: #151412">
+        <div style="flex: none; width: 104px; box-sizing: border-box; padding: 14px 0 12px 14px; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="font-family: {{fDisplay}}; font-size: 44px; font-weight: 700; line-height: .85">09.21</span>
+          <span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">2026 MON</span>
+        </div>
+        <div aria-hidden="true" style="flex: none; width: 0; border-left: 2px dashed #121110"></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+          <span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">单独公演 / ONE-MAN</span>
+          <span style="font-family: {{fTitle}}; font-size: 19px; font-weight: 700; line-height: 1.25">infinite Resonance 4 · 東京公演</span>
+        </div>
+        <div aria-hidden="true" style="flex: none; width: 0; border-left: 2px dashed #121110"></div>
+        <div style="flex: none; width: 76px; display: flex; align-items: baseline; justify-content: center; gap: 3px; padding-top: 26px; box-sizing: border-box; background: {{accent}}">
+          <span style="font-family: {{fDisplay}}; font-size: 44px; font-weight: 700; line-height: .85">21</span>
+          <span style="font-family: {{fDisplay}}; font-size: 14px; font-weight: 900">曲</span>
+        </div>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.7">单独公演的副券用应援色，拼盘出演保持票纸色。撕线用舞台黑的虚线，不加圆角和描边。</p>
+      <h3 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297; padding-top: 8px">盖章与标记</h3>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 18px 16px; background: {{paper}}">
+        <span style="padding: 4px 10px; background: {{accent}}; color: #151412; font-family: {{fDisplay}}; font-size: 15px; font-weight: 700; transform: rotate(-3deg)">首演</span>
+        <span style="padding: 3px 10px; border: 2px solid #151412; color: #151412; font-family: {{fDisplay}}; font-size: 15px; font-weight: 700; transform: rotate(2deg)">时隔 6.5 年</span>
+        <span style="padding: 3px 10px; border: 2px solid #8a5a00; color: #8a5a00; font-family: {{fDisplay}}; font-size: 15px; font-weight: 700">延期</span>
+        <span style="padding: 3px 10px; border: 2px solid #b3202f; color: #b3202f; font-family: {{fDisplay}}; font-size: 15px; font-weight: 700">取消</span>
+        <span style="padding: 3px 10px; color: #5a554c; font-family: {{fMono}}; font-size: 13px">已结束</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 18px; padding-top: 16px; border-top: 2px solid #f1ede2">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">04 / SET LIST 行</h2>
+      <div style="padding: 24px 24px 20px; background: #fbfaf6; color: #151412; display: flex; flex-direction: column">
+        <span style="font-family: {{fDisplay}}; font-size: 56px; font-weight: 700; line-height: .85; padding-bottom: 14px; border-bottom: 4px solid #151412">SET LIST</span>
+        <div style="display: flex; align-items: baseline; gap: 14px; padding: 10px 0 8px; border-bottom: 1px solid rgba(21,20,18,.28)">
+          <span style="flex: none; width: 40px; font-family: {{fMono}}; font-size: 13px; color: #5a554c">M01</span>
+          <span style="font-family: {{fDisplay}}; font-size: 28px; font-weight: 600; line-height: 1.05">black bullet</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 14px; padding: 10px 0 8px; border-bottom: 1px solid rgba(21,20,18,.28)">
+          <span style="flex: none; width: 40px; font-family: {{fMono}}; font-size: 13px; color: #5a554c">M02</span>
+          <span style="font-family: {{fDisplay}}; font-size: 28px; font-weight: 600; line-height: 1.05">[曲名]</span>
+          <span style="margin-left: auto; padding: 2px 8px; background: {{accent}}; font-family: {{fDisplay}}; font-size: 14px; font-weight: 700; transform: rotate(-3deg)">首演</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid rgba(21,20,18,.28)">
+          <span style="flex: none; width: 40px; font-family: {{fMono}}; font-size: 13px; color: #5a554c">MC</span>
+          <span aria-hidden="true" style="flex: 1; height: 0; border-top: 2px dashed #5a554c"></span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 14px; padding: 10px 0 8px">
+          <span style="flex: none; width: 40px; font-family: {{fMono}}; font-size: 13px; color: #5a554c">EN1</span>
+          <span style="font-family: {{fDisplay}}; font-size: 28px; font-weight: 600; line-height: 1.05">[安可曲名]</span>
+        </div>
+      </div>
+      <p style="font-size: 13px; color: #a8a297; line-height: 1.7">歌单永远是一张白纸：编号用 M01 / MC / EN1，曲名用窄体。首演、时隔多年这类信息以"盖章"贴在行尾。胶带只用在整张歌单的顶角。</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 18px; padding-top: 16px; border-top: 2px solid #f1ede2">
+      <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">05 / 控件</h2>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <button type="button" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 2px; background: {{accent}}; color: #151412; font: inherit; font-size: 14px; font-weight: 700">订阅日历</button>
+        <button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #f1ede2; border-radius: 2px; background: transparent; color: #f1ede2; font: inherit; font-size: 14px; font-weight: 700">查找全部活动</button>
+      </div>
+      <div style="display: flex; gap: 24px; font-size: 15px; font-weight: 700">
+        <a href="#" style="padding: 10px 0; color: #f1ede2; border-bottom: 3px solid {{accent}}">Live 歌单</a>
+        <a href="#" style="padding: 10px 0; border-bottom: 3px solid transparent">专辑</a>
+        <a href="#" style="padding: 10px 0; border-bottom: 3px solid transparent">全部歌曲</a>
+        <a href="#" style="padding: 10px 0; border-bottom: 3px solid transparent">巡演</a>
+      </div>
+      <label style="display: flex; align-items: center; gap: 10px; height: 48px; border-bottom: 2px solid #5c564e; color: #a8a297">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" aria-label="搜索" placeholder="搜索 Live、场地或歌曲" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f1ede2; font: inherit; font-size: 15px">
+      </label>
+      <h3 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297; padding-top: 8px">日历活动条</h3>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: stretch; background: {{paper}}; color: #151412">
+          <span style="flex: none; width: 60px; display: flex; align-items: center; justify-content: center; background: {{accent}}; font-family: {{fMono}}; font-size: 12px; font-weight: 500">LIVE</span>
+          <div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">17:00</span><span style="font-size: 13px; font-weight: 500; line-height: 1.4">infinite Resonance 4 · [场次]</span></div>
+        </div>
+        <div style="display: flex; align-items: stretch; background: {{paper}}; color: #151412">
+          <span style="flex: none; width: 60px; display: flex; align-items: center; justify-content: center; background: #151412; color: #f1ede2; font-family: {{fMono}}; font-size: 12px; font-weight: 500">EVENT</span>
+          <div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">全天</span><span style="font-size: 13px; font-weight: 500; line-height: 1.4">fripSide FAN MEETING in NARITA</span></div>
+        </div>
+        <div style="display: flex; align-items: stretch; background: {{paper}}; color: #151412">
+          <span style="flex: none; width: 60px; display: flex; align-items: center; justify-content: center; background: #cfc8b8; font-family: {{fMono}}; font-size: 12px; font-weight: 500">MEDIA</span>
+          <div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: {{fMono}}; font-size: 12px; color: #5a554c">20:00</span><span style="font-size: 13px; font-weight: 500; line-height: 1.4">「freakSide生放送」製作委員会の森 第32回</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px; padding-top: 16px; border-top: 2px solid #f1ede2">
+    <h2 style="font-family: {{fMono}}; font-size: 13px; font-weight: 500; color: #a8a297">06 / 规则</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 14px; line-height: 1.7">
+      <p><span style="font-weight: 700">只有纸和黑。</span>内容放在纸上，界面留在舞台黑上。不用半透明面板、模糊和描边卡片。</p>
+      <p><span style="font-weight: 700">圆角只有 0 和 2px。</span>纸是裁出来的，不是 App 图标。阴影只给贴在台上的歌单。</p>
+      <p><span style="font-weight: 700">应援色只做四件事。</span>胶带、单独公演副券、首演章、当前所在位置。</p>
+      <p><span style="font-weight: 700">数字要大。</span>日期、曲数、场次是粉丝最想看的，用窄体放到最大一档。</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#EA8142","options":["#EA8142","#FF4F7B","#35D0E6","#D8F23C"]},"paper":{"editor":"enum","default":"米色票纸","options":["米色票纸","白纸"]},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#EA8142';
+    const paper = (this.props.paper ?? '米色票纸') === '白纸' ? '#f7f6f2' : '#f1ede2';
+    const fDisplay = "'Barlow Condensed', 'Noto Sans SC', sans-serif";
+    const fTitle = "'Barlow Condensed', 'M PLUS 1', 'Noto Sans SC', sans-serif";
+    const fBody = "'Noto Sans SC', sans-serif";
+    const fMono = "'IBM Plex Mono', 'Noto Sans SC', monospace";
+    return {
+      accent, paper, fDisplay, fTitle, fBody, fMono,
+      colors: [
+        { name: '舞台黑', hex: '#121110', value: '#121110', use: '页面底色' },
+        { name: '台面', hex: '#1C1A18', value: '#1c1a18', use: '浮层、菜单' },
+        { name: '线', hex: '#5C564E', value: '#5c564e', use: '输入下划线、分隔' },
+        { name: '票纸', hex: paper.toUpperCase(), value: paper, use: '票根、暗底上的正文' },
+        { name: '歌单白', hex: '#FBFAF6', value: '#fbfaf6', use: '只给 SET LIST' },
+        { name: '墨', hex: '#151412', value: '#151412', use: '纸上的文字' },
+        { name: '灰字', hex: '#A8A297', value: '#a8a297', use: '暗底上的次要文字' },
+        { name: '铅笔灰', hex: '#5A554C', value: '#5a554c', use: '纸上的次要文字' },
+        { name: '应援色', hex: accent.toUpperCase(), value: accent, use: '胶带、副券、首演章' }
+      ],
+      types: [
+        { token: 'display', spec: 'Barlow Cond. 136 / 700', size: '104px', weight: 700, family: fDisplay, sample: 'SET LIST' },
+        { token: 'number', spec: 'Barlow Cond. 52 / 700', size: '52px', weight: 700, family: fDisplay, sample: '09.21 · 21 曲' },
+        { token: 'song', spec: 'Barlow Cond. 32 / 600', size: '32px', weight: 600, family: fDisplay, sample: 'only my railgun' },
+        { token: 'title', spec: 'M PLUS 1 21 / 700', size: '21px', weight: 700, family: fTitle, sample: '神奈川・横浜アリーナ' },
+        { token: 'body', spec: 'Noto Sans SC 15 / 400', size: '15px', weight: 400, family: fBody, sample: '首演 10 首，My Own Way 时隔 6.5 年' },
+        { token: 'meta', spec: 'IBM Plex Mono 13 / 500', size: '13px', weight: 500, family: fMono, sample: 'M01 / EN1 / 2026.11.21 SAT' },
+        { token: 'micro', spec: 'IBM Plex Mono 12 / 400', size: '12px', weight: 400, family: fMono, sample: '5 曲 / 拼盘出演' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

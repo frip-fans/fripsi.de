@@ -302,6 +302,19 @@ const dateBadge = (event: UpcomingEvent) => {
       </div>
     </div>
 
+    <div class="home-explore">
+      <a class="paper-card explore-card" href="/quiz">
+        <span class="paper-card-kind">{t(locale, "quiz.todayLabel")}</span>
+        <strong>{t(locale, "quiz.title")}</strong>
+        <span class="paper-card-sub">{t(locale, "quiz.description")}</span>
+      </a>
+      <a class="paper-card explore-card" href="/journey">
+        <span class="paper-card-kind">{t(locale, "nav.journey")}</span>
+        <strong translate="no">{t(locale, "journey.title")}</strong>
+        <span class="paper-card-sub">{t(locale, "journey.description")}</span>
+      </a>
+    </div>
+
     <nav class="library" aria-label={t(locale, "music.nav.label")}>
       <a href="/music/lives"><strong>{libraryStats.setlist_count}</strong><span>{t(locale, "music.nav.lives")}</span></a>
       <a href="/music/songs"><strong>{libraryStats.song_count}</strong><span>{t(locale, "music.nav.songs")}</span></a>
@@ -416,6 +429,8 @@ const dateBadge = (event: UpcomingEvent) => {
   .paper-card { display: grid; align-content: start; gap: .5rem; min-width: 0; padding: 1.125rem 1.25rem; color: var(--ink); background: var(--paper); border-radius: var(--radius-paper); text-decoration: none; }
   .paper-card:hover { background: var(--paper-white); }
   .paper-card-kind { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; color: var(--ink-muted); font-family: var(--font-mono); font-size: .75rem; }
+  .home-explore { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .paper-card-sub { color: var(--ink-muted); font-size: .8125rem; line-height: 1.5; }
   .paper-card > strong { font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
   .today-card { transform: rotate(-.6deg); }
 
@@ -473,6 +488,7 @@ const dateBadge = (event: UpcomingEvent) => {
     .feed-ticket .ticket-day { font-size: 1.875rem; }
     .feed-time { font-size: 1.375rem; }
     .top-song-row { grid-template-columns: 1.75rem minmax(0, 1fr) 3rem; }
+    .home-explore { grid-template-columns: minmax(0, 1fr); }
     .top-song-bar { display: none; }
     .top-song-item .cover-play { right: 3.25rem; }
     .top-song-item .cover-play { right: 3.25rem; }

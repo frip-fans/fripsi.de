@@ -66,6 +66,8 @@
   /* Tear: the stub loosens 4px along the perforation. */
   .ticket .ticket-stub, .ticket > .ticket-perf:last-of-type { transition: transform var(--motion-hover) var(--ease-paper); }
   .ticket:hover .ticket-stub { transform: translateX(4px); }
+  /* Pressed: the gap opens to 9px and the stub droops 1.6deg before the detail page opens. */
+  .ticket:active .ticket-stub { transform: translate(9px, 1px) rotate(1.6deg); transition-duration: var(--motion-press); }
 }
 .ticket:focus-visible { outline: 2px solid var(--cheer); outline-offset: 3px; }
 @media (max-width: 560px) {

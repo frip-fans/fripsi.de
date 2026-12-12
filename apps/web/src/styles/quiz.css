@@ -248,15 +248,17 @@
 
 /* Stage-merch: the invitation is a small ticket she holds up; the cheer stub carries the close button. */
 .quiz-invite { color: var(--ink); background: var(--paper); border: 0; border-radius: var(--radius-paper); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); transform: rotate(-2deg); }
-.quiz-invite::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 44px; background: var(--cheer); border-left: 2px dashed var(--stage); pointer-events: none; }
-.quiz-invite-open { position: relative; z-index: 1; padding-right: 3.5rem; color: var(--ink); }
+
+.quiz-invite-open { position: relative; z-index: 1; padding-right: 4.75rem; color: var(--ink); }
 .quiz-invite-open:hover { background: var(--paper-white); }
 .quiz-invite-text { color: var(--ink); font-size: .875rem; }
-.quiz-invite-cta { color: var(--cheer-on-paper); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }
-.quiz-invite-dismiss { z-index: 2; color: var(--cheer-ink); border-radius: 0; }
-.quiz-invite-dismiss:hover { color: var(--cheer-ink); background: rgba(0, 0, 0, .08); }
+/* The cheer stub on the right is the call to action: a big arrow over "take the test". */
+.quiz-invite-cta { position: absolute; top: 0; right: 0; bottom: 0; width: 3.75rem; flex-direction: column; justify-content: center; gap: .125rem; color: var(--cheer-ink); background: var(--cheer); border-left: 2px dashed var(--stage); font-family: var(--font-body); font-size: .6875rem; font-weight: 700; letter-spacing: 0; text-align: center; }
+.quiz-invite-cta svg { order: -1; width: 1.5rem; height: 1.5rem; stroke-width: 2; }
+/* Close sits just above the ticket, outside it. */
+.quiz-invite-dismiss { z-index: 2; top: -2.875rem; right: -.25rem; color: var(--stage-muted); border-radius: 0; }
+.quiz-invite-dismiss:hover { color: var(--stage-text); background: transparent; }
 .quiz-launcher-dock[data-tucked="true"] .quiz-invite { transform: none; }
-.quiz-launcher-dock[data-tucked="true"] .quiz-invite::after { display: none; }
 @media (max-width: 760px) {
   .quiz-header-bubble { color: var(--cheer-ink); background: var(--cheer); border-radius: 0; transform: rotate(-2deg); }
   .quiz-header-bubble::before { display: none; }
